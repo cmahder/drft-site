@@ -1,6 +1,6 @@
 // Buyer lookup on the home page. Figures from the DRFT Deal Tracker, updated December 14, 2026.
 (function () {
-  var T = "https://deals.drftadvisory.com/";
+  var T = "/industries/";
   var data = [
     { name: "Fire & Life Safety", deals: 88, buyers: 16, states: 27, note: "Pye-Barker Fire & Safety made 33 of 88 deals.", url: T + "fire-life-safety/" },
     { name: "Specialty Distribution", deals: 80, buyers: 34, states: 25, note: "Ferguson made 11 of 80 deals.", url: T + "specialty-distribution/" },

@@ -170,3 +170,22 @@ td small{display:block;color:var(--soft);font-size:14px}
 .hp{position:absolute;left:-9999px}
 .preview-flag{background:var(--gold);color:#14263f;font-size:13px;font-weight:600;text-align:center;padding:6px 16px}
 @media (max-width:720px){.wrap{padding:0 20px}.section{padding:64px 0}.hero{padding:24px 0 64px}.lookup-stats .big{font-size:76px}.tiles{gap:3px}.tile{font-size:10px}.tile b{font-size:11px}.strip a{margin-left:0}}
+
+/* category bars, industry hub */
+.bars{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.barrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.barrow .lab{flex:1 1 200px;font-weight:600;color:var(--navy)}
+.barrow .track{flex:1 1 180px;height:14px;background:var(--track);border-radius:3px;display:flex}
+.barrow .track i{display:block;background:var(--navy);border-radius:3px}
+.barrow b{flex:0 0 36px;text-align:right;font-size:18px;color:var(--navy)}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.icard{border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px;color:var(--ink);background:#fff}
+.icard>b{font-size:21px;color:var(--navy)}
+.icard .nums{display:flex;gap:24px;font-size:14px;color:var(--soft);border-top:2px solid var(--navy);padding-top:12px}
+.icard .nums b{display:block;font-size:28px;line-height:1.1;color:var(--navy)}
+.icard .take{font-size:15px;color:var(--soft)}
+.icard .go{font-weight:600;color:var(--navy);margin-top:auto}
+.icard:hover{border-color:var(--navy);color:var(--ink)}
+.site-header.light .nav a[aria-current] b{color:var(--navy)}
+td .takelink{display:block;font-size:14px;font-weight:600}
+.deal .takelink{font-size:inherit;font-weight:600}
