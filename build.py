@@ -493,7 +493,7 @@ def post_page(pp, others):
         elif t == "table": out.append(f'<div class="scroll">{el("table", inner)}</div>')
         elif t == "a": out.append(f'<p><a class="link" href="{fix(chr(104)+"ref=" + chr(34) + a.get("href", "") + chr(34))[6:-1]}">{fix(inner)}</a></p>')
         elif t == "p" and "data-loose" in a:
-            if text_of(inner) in ("#", "•") or text_of(inner).lower() == pp["title"].lower(): continue
+            if text_of(inner) in ("#", "•") or text_of(inner).lower() == pp["title"].lower() or text_of(inner).startswith("<"): continue
             out.append(el("p", inner, "note"))
         elif t == "h1": continue
         else: out.append(el(t, inner))

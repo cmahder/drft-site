@@ -261,3 +261,4 @@ figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)
 .prose,.wrap{min-width:0}
 .cta.long h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-1px;line-height:1.08}
 table{word-break:normal;overflow-wrap:anywhere}
+.prose p,.prose li,.note{overflow-wrap:anywhere}
