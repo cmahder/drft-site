@@ -11,4 +11,6 @@ Preview build of the redesigned DRFT Advisory site, for preview.drftadvisory.com
 - `content/airo.json` holds the copy captured from the current drftadvisory.com site (50 pages, 40 blog posts, FAQ answers). `build.py` turns it into the service, about, industry guide and blog pages at the same addresses as the old site.
 - Images inside those pages and posts still load from drftadvisory.com/airo-assets. Move them into `assets/img/` before the Airo site is retired. The logo, yard photo and headshot are already local.
 - `_redirects` sends the old /hvac, /plumbing and /electrical addresses to the combined page.
-- Forms (`buyer-list`, `contact`, `valuation`) are Netlify forms.
+- Forms (`buyer-list`, `contact`, `valuation`, `referral`, `lp-sell`, `lp-exit-readiness`) are Netlify forms.
+- `assets/js/popup.js` is the Exit Readiness slide-in. It shows once per visit after scrolling and stays away for 7 days once closed. Pages opt out with `data-nopop` on `<body>`.
+- `/lp/sell/` and `/lp/exit-readiness/` are ad landing pages with no menu.

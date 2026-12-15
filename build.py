@@ -43,11 +43,31 @@ STEPS = [("01", "Free Consultation And Valuation", "2&ndash;4 weeks"), ("02", "P
 CAVEATS = {"diesel": "<b>This is a floor, not a ceiling.</b> These are announced deals only. Most diesel and fleet repair shop sales are small, private and never announced, so the real number is likely much higher."}
 
 
+def HEADER(active):
+    return f"""<header class="site-header light">
+  <div class="wrap">
+    <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
+    <nav class="nav" aria-label="Main">
+      {navlink("/sell-side-advisory/", "Sell Your Business", active)}
+      {navlink("/industries/", "Industries", active)}
+      {navlink("/deal-tracker/", "Deal Tracker", active)}
+      {navlink("/blog/", "Insights", active)}
+      {navlink("/about/", "About", active)}
+      <a class="btn" href="{BOOK}">Book A Call</a>
+    </nav>
+  </div>
+</header>"""
+
+
 def navlink(href, label, active):
     return f'<a href="{href}" aria-current="page"><b>{label}</b></a>' if active == label else f'<a href="{href}">{label}</a>'
 
 
-def page(title, desc, body, path, active="Industries"):
+def page(title, desc, body, path, active="Industries", nopop=False, bare=False):
+    if bare:
+        header = f'<div class="lp-top"><div class="wrap"><a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="204" height="30"></a></div></div>'
+    else:
+        header = HEADER(active)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -61,21 +81,9 @@ def page(title, desc, body, path, active="Industries"):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body{" data-nopop" if nopop or bare else ""}>
 <div class="preview-flag">Preview build. Not the live DRFT Advisory site.</div>
-<header class="site-header light">
-  <div class="wrap">
-    <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
-    <nav class="nav" aria-label="Main">
-      {navlink("/sell-side-advisory/", "Sell Your Business", active)}
-      {navlink("/industries/", "Industries", active)}
-      <a href="{TRACKER}/">Deal Tracker</a>
-      {navlink("/blog/", "Insights", active)}
-      {navlink("/about/", "About", active)}
-      <a class="btn" href="{BOOK}">Book A Call</a>
-    </nav>
-  </div>
-</header>
+{header}
 {body}
 <footer class="site-footer on-navy">
   <div class="wrap">
@@ -87,12 +95,13 @@ def page(title, desc, body, path, active="Industries"):
       </div>
       <div class="col"><b>Sell Your Business</b><a href="/sell-side-advisory/">Sell-Side Advisory</a><a href="/exit-readiness/">Exit Readiness</a><a href="/business-valuation/">Confidential Valuation</a><a href="/buy-side-advisory/">For Buyers</a></div>
       <div class="col"><b>Industries</b>{"".join(f'<a href="/industries/#{slugify(g)}">{g}</a>' for g, _ in GROUPS)}</div>
-      <div class="col"><b>Insights</b><a href="{TRACKER}/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/industry-maps/">Industry Maps</a></div>
-      <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
+      <div class="col"><b>Insights</b><a href="/deal-tracker/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/deal-notes/">DRFT Deal Notes</a><a href="/industry-maps/">Industry Maps</a><a href="/resources/">Resources</a></div>
+      <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/referral-partners/">Referral Partners</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
     </div>
     <div class="legal">&copy; {YEAR} DRFT Biz Advisory LLC. All rights reserved. Not investment, legal or tax advice. Deal data updated {UPDATED}; deals are US acquisitions announced in {YEAR}, from company press releases and trade press.</div>
   </div>
 </footer>
+<script src="/assets/js/popup.js" defer></script>
 </body>
 </html>
 """
@@ -146,7 +155,7 @@ def industry_page(ind, deals, plats, s, posts):
     group = GROUP_OF[key]
     by_deal = {i: p for p in sorted(posts, key=lambda p: -len(p["deal_ids"])) for i in p["deal_ids"]}
     by_buyer = {b: p for p in reversed(posts) for b in p["buyers"]}
-    take = lambda p: f' <a class="takelink" href="{TRACKER}{p["url"]}">Read our take &rarr;</a>' if p else ""
+    take = lambda p: f' <a class="takelink" href="{local_post(p)}">Read our take &rarr;</a>' if p else ""
     brand = lambda b: (f'<small>Incl. {e(", ".join(s["brands"][b]))}</small>' if s["brands"].get(b) else "")
     rows = "".join(f'<tr><td><b>{e(b)}</b>{brand(b)}{take(by_buyer.get(b))}</td><td>{e(s["owner"].get(b, ""))}</td><td class="num">{n}</td></tr>' for b, n in s["ranked"][:10])
     hold_rows = ""
@@ -172,7 +181,7 @@ def industry_page(ind, deals, plats, s, posts):
     posts_html = ""
     if posts:
         items = "".join(
-            f'<a class="post" href="{TRACKER}{p["url"]}"><span class="d"><b>{datetime.date.fromisoformat(p["date"]).strftime("%d")}</b><span>{datetime.date.fromisoformat(p["date"]).strftime("%b")}</span></span>'
+            f'<a class="post" href="{local_post(p)}"><span class="d"><b>{datetime.date.fromisoformat(p["date"]).strftime("%d")}</b><span>{datetime.date.fromisoformat(p["date"]).strftime("%b")}</span></span>'
             f'<span class="b"><b>{e(p["title"])}</b><span>{e(p["summary"])}</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>' for p in posts[:4])
         posts_html = f'<section class="section" style="padding-top:0"><div class="wrap"><h2 class="h3">{e(name)} Deal Write-Ups</h2><div class="posts">{items}</div></div></section>'
     body = f"""<section class="page-hero">
@@ -251,7 +260,7 @@ def thanks():
     body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">Request Received</div><h1>Thanks. We Have Your Request.</h1>
 <p class="lead" style="max-width:720px">Chris will reply within one business day. If you would rather talk it through, book a 20-minute call.</p>
 <div class="actions"><a class="btn" href="{BOOK}">Book A Call</a><a class="btn btn-ghost" href="/industries/">Back To Industries</a></div></div></section>"""
-    return page("Thanks | DRFT Advisory", "Your request was received.", body, "/thanks/", active="")
+    return page("Thanks | DRFT Advisory", "Your request was received.", body, "/thanks/", active="", nopop=True)
 
 
 # ---------- pages converted from the old site's copy (content/airo.json) ----------
@@ -456,13 +465,18 @@ def content_page(p, all_stats, faq):
   <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="/industries/{ind[1]}/">See Who Is Buying</a></div>
 </div></div></section>"""
     body = hero + band
+    if url == "/exit-readiness":
+        body += """<section class="section tight" id="program"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">The Exit Readiness Program</h2>
+<div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for three months</div></div>
+<ul style="flex:1 1 420px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul>
+<a class="btn" href=\"""" + BOOK + """\">Book A Call To Start</a></div></div></section>"""
     if url == "/business-valuation":
         body += f'<section class="section tight" id="valuation-form"><div class="wrap narrow"><h2 class="h3">Start My Free Valuation</h2><p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers.</p>{contact_form("valuation", VAL_FIELDS)}</div></section>'
     rest = secs[1:]
     for k, sec in enumerate(rest):
         body += render_section(top(sec), p, k == len(rest) - 1)
     active = "Sell Your Business" if url in SERVICE_PAGES else "About" if url in ABOUT_PAGES else "Insights" if url in INSIGHT_PAGES else "Industries"
-    return page(p["title"], p["desc"], body, url + "/", active=active)
+    return page(p["title"], p["desc"], body, url + "/", active=active, nopop=(url == "/exit-readiness"))
 
 
 def post_parts(post):
@@ -544,7 +558,7 @@ def contact_page():
   <div>{contact_form("contact")}</div>
   <div><h2 class="h3">Prefer To Talk?</h2><p class="lead" style="font-size:17px">Call or text Chris: <a href="tel:6155415243"><b>(615) 541-5243</b></a></p><p><a href="mailto:chris@drftadvisory.com"><b>chris@drftadvisory.com</b></a></p><div><a class="btn" href="{BOOK}">Book A 15-Minute Call</a></div></div>
 </div></section>"""
-    return page("Contact | DRFT Advisory", "Contact DRFT Advisory for a free, confidential conversation about selling your business.", body, "/contact/", active="About")
+    return page("Contact | DRFT Advisory", "Contact DRFT Advisory for a free, confidential conversation about selling your business.", body, "/contact/", active="About", nopop=True)
 
 
 def write(path, text):
@@ -565,11 +579,158 @@ def build_content(all_stats):
     print(f"content pages {n}, posts {len(posts)}")
 
 
+# ---------- tracker write-ups: link to the same post on this site's blog when it exists ----------
+_BLOG = None
+def local_post(p):
+    global _BLOG
+    if _BLOG is None:
+        D = json.loads((HERE / "content" / "airo.json").read_text())
+        _BLOG = [(x["meta"][1], x["url"] + "/") for x in D["posts"]]
+    norm = lambda t: set(re.findall(r"[a-z0-9]+", t.lower())) - {"the", "a", "of", "and", "to", "for", "its", "in", "on"}
+    a = norm(p["title"])
+    best, score = None, 0
+    for title, url in _BLOG:
+        b = norm(title); sc = len(a & b) / max(1, len(a | b))
+        if sc > score: best, score = url, sc
+    return best if score >= 0.5 else TRACKER + p["url"]
+
+
+def deal_tracker_page(all_stats, all_deals, posts):
+    from collections import Counter
+    total = sum(s["total"] for _, s in all_stats)
+    buyers = Counter(); owner = {}; inds = {}
+    states = set()
+    for ind, s in all_stats:
+        for b, n in s["ranked"]:
+            buyers[b] += n; owner.setdefault(b, s["owner"].get(b, "")); inds.setdefault(b, []).append(ind[2])
+        states |= set(s["by_state"])
+    top = "".join(f'<tr><td><b>{e(b)}</b><small>{e(", ".join(inds[b]))}</small></td><td>{e(owner[b])}</td><td class="num">{n}</td></tr>' for b, n in buyers.most_common(15))
+    recent = sorted([(d, ind) for ind, ds in all_deals for d in ds if d["date_precision"] == "day"], key=lambda x: x[0]["announced"], reverse=True)[:20]
+    rec = "".join(
+        f'<div class="deal"><div><span>{dp.fmt_date(d)}</span> &nbsp;<b>{e(d["buyer"])}</b> bought {e(d["target"])}' + (f' ({e(", ".join(x for x in [d["city"], d["state"]] if x))})' if d["state"] else "")
+        + f'</div><div><a href="/industries/{ind[1]}/">{e(ind[2])}</a>' + (f' &middot; <a href="{e(d["source_url"])}" rel="nofollow noopener" target="_blank">Source</a>' if d["source_url"].startswith("http") else "") + "</div></div>" for d, ind in recent)
+    bars_html = '<div class="bars">' + "".join(
+        f'<a class="barrow" href="/industries/{ind[1]}/"><span class="lab">{e(ind[2])}</span><span class="track"><i style="width:{s["total"] / max(x["total"] for _, x in all_stats) * 100:.1f}%"></i></span><b>{s["total"]}</b></a>'
+        for ind, s in sorted(all_stats, key=lambda x: -x[1]["total"])) + "</div>"
+    items = "".join(
+        f'<a class="post" href="{local_post(p)}"><span class="d"><b>{datetime.date.fromisoformat(p["date"]).strftime("%d")}</b><span>{datetime.date.fromisoformat(p["date"]).strftime("%b")}</span></span>'
+        f'<span class="b"><b>{e(p["title"])}</b><span>{e(p["summary"])}</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>' for p in posts[:6])
+    body = f"""<section class="page-hero"><div class="wrap">
+    <div class="eyebrow">DRFT Deal Tracker &middot; {YEAR} Buyer Landscape</div>
+    <h1>Who Is Buying Businesses Like Yours?</h1>
+    <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers are acquiring service and industrial companies across the country. Pick your industry to see who is buying, where, and which buyers are likely paying up right now.</p>
+    <div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="/industries/">All {len(all_stats)} Industries</a></div>
+  </div></section>
+<section class="band on-navy"><div class="wrap"><div class="stats">
+  <div><b>{total}</b>Deals tracked in {YEAR}</div><div><b>{len(buyers)}</b>Active buyers</div><div><b>{len(states)}</b>States with a deal</div><div><b>{len(all_stats)}</b>Industries, updated weekly</div>
+</div></div></section>
+<section class="section"><div class="wrap two">
+  <div><h2 class="h3">Deals By Industry</h2><p class="lead" style="font-size:16px">Each row opens that industry's buyers, map and latest deals.</p>{bars_html}</div>
+  <div><h2 class="h3">Most Active Buyers</h2><p class="lead" style="font-size:16px">Across every industry we track, with who owns them.</p>
+  <div class="scroll"><table><thead><tr><th>Buyer</th><th>Owner</th><th class="num">Deals</th></tr></thead><tbody>{top}</tbody></table></div></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2 class="h3">Latest Deals</h2><div class="deals" style="margin-top:16px">{rec}</div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="row between"><h2 class="h3">Our Take On Recent Deals</h2><a href="/blog/"><b>All write-ups &rarr;</b></a></div><div class="posts">{items}</div></div></section>
+<section class="section on-navy" id="buyer-list"><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
+  <h2 class="h2">Get The Buyers Active In Your State</h2>
+  <p class="lead" style="max-width:760px">Tell us your industry and state and we'll send the buyers that have bought near you, who owns them, and how long they've held. Free, from an M&amp;A advisor who has closed 40+ deals.</p>
+  {lead_form(dp.INDUSTRIES[0][2], "deal-tracker")}
+  <a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>
+</div></section>
+<section class="section tight"><div class="wrap narrow"><p class="note">Updated {UPDATED}. Deals are US acquisitions announced in {YEAR} that DRFT Advisory found in company press releases and trade press; each one links to its source. Prices and multiples are rarely disclosed for these deals, so none are shown. A business that does more than one trade can appear under each industry it serves; totals count it once per industry. Not investment, legal or tax advice.</p></div></section>"""
+    return page(f"Who Is Buying Service and Industrial Businesses in {YEAR} | DRFT Deal Tracker", f"{total} US acquisitions tracked across {len(all_stats)} industries in {YEAR}: the most active buyers, where they are buying and the latest deals.", body, "/deal-tracker/", active="Deal Tracker")
+
+
+def simple_page(path, title, desc, eyebrow, h1, lead, sections, active="Insights", nopop=False, actions=""):
+    body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">{eyebrow}</div><h1>{h1}</h1><p class="lead" style="max-width:720px">{lead}</p>{f'<div class="actions">{actions}</div>' if actions else ''}</div></section>{sections}"""
+    return page(title, desc, body, path, active=active, nopop=nopop)
+
+
+def deal_notes_page(posts):
+    notes = [p for p in posts if p["title"].startswith("Deal Notes")]
+    cards = "".join(post_card(p) for p in notes)
+    secs = f"""<section class="section tight"><div class="wrap"><div class="prose"><h2 class="h3">What Is In Each Edition</h2>
+<ul><li><b>Real Human Opinions:</b> a few paragraphs from Chris on the most interesting deals of the period.</li><li>A summary of each announced deal across the industries DRFT covers, with the rationale.</li><li>Written for lower middle market business owners.</li></ul></div></div></section>
+<section class="section tight"><div class="wrap"><div class="filterbar"><h2>Editions</h2></div><div class="pgrid">{cards}</div></div></section>"""
+    return simple_page("/deal-notes/", "DRFT Deal Notes | DRFT Advisory", "DRFT Deal Notes: a roundup of announced deals across industrial and service industries, with DRFT's take.", "DRFT Deal Notes",
+                       "The Deals That Matter To Owners, In One Read", "A roundup of the deals announced across every industry we cover, with our take on the ones that matter most.", secs,
+                       actions='<a class="btn" href="https://www.linkedin.com/in/christopher-mahder-18b94654/">Follow On LinkedIn</a><a class="btn btn-ghost" href="/blog/">All Write-Ups</a>')
+
+
+def resources_page():
+    items = [("Deal Tracker", f"Who is buying in {len(dp.INDUSTRIES)} industries: the most active buyers, where they are buying and the latest deals.", "/deal-tracker/", "Open the tracker"),
+             ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "https://forms.drftadvisory.com/exit-readiness", "Take the scorecard"),
+             ("Confidential Valuation", "A confidential, high-level valuation based on how buyers in your industry price deals. No cost, no obligation.", "/business-valuation/", "Start my free valuation"),
+             ("Industry Maps", "Maps tracking private equity consolidation and geographic competition across industries we cover.", "/industry-maps/", "View the maps"),
+             ("DRFT Deal Notes", "A roundup of announced deals across the industries we cover, with our take.", "/deal-notes/", "Read the latest"),
+             ("Deal Write-Ups", "Perspectives on selling your business, what buyers look for, and how to maximize value when the time comes.", "/blog/", "Read the write-ups")]
+    cards = "".join(f'<a class="icard" href="{u}"><b>{e(t)}</b><span class="take">{e(d)}</span><span class="go">{e(g)} &rarr;</span></a>' for t, d, u, g in items)
+    secs = f"""<section class="section tight"><div class="wrap"><div class="icards">{cards}</div></div></section>
+<section class="section tight"><div class="wrap"><div class="prose"><h2 class="h3">Videos</h2><p>Video content is coming soon. In the meantime, explore our written insights or get in touch.</p></div></div></section>"""
+    return simple_page("/resources/", "Resources For Business Owners | DRFT Advisory", "Free tools and reading for owners thinking about a sale: deal tracker, exit readiness scorecard, valuation, industry maps and deal write-ups.",
+                       "Resources", "Tools And Reading For Owners", "Free tools and reading for owners thinking about a sale, now or in a few years.", secs)
+
+
+def referral_page():
+    secs = f"""<section class="section tight"><div class="wrap two">
+  <div><h2 class="h3">Who We Work With</h2><div class="prose"><p>We partner with owners of industrial and commercial businesses with more than $2 million in revenue. We focus on businesses in fragmented industries and know the value of a strong local brand.</p>
+  <p>We offer free 15-minute consultations and high-level valuations to confirm whether there is a fit.</p></div>
+  <div class="chips">{"".join(f'<a class="chip" href="{u}">{t}</a>' for t, u in [("Building Products", "/building-products/"), ("Home Services", "/home-services/"), ("Commercial Services", "/commercial-services/"), ("Specialty Distribution", "/specialty-distribution/")])}</div></div>
+  <div><h2 class="h3">Make An Introduction</h2>{contact_form("referral")}</div>
+</div></section>"""
+    return simple_page("/referral-partners/", "Referral Partners | DRFT Advisory", "DRFT Advisory works with accountants, attorneys and wealth managers who serve business owners.", "Referral Partners",
+                       "Know An Owner Thinking About Selling?", "We also work with referral partners including accountants, attorneys and wealth managers who serve business owners.", secs, active="About", nopop=True)
+
+
+def landing_page(path, form_name, src, D, extra=""):
+    p = next(x for x in D["pages"] if x["url"] == src)
+    secs = re.findall(r"<section>(.*?)</section>", p["html"], flags=re.S)
+    nodes = top(secs[0])
+    h1 = next(text_of(i) for t, a, i in nodes if t == "h1")
+    seen = False; lead = ""
+    for t, a, i in nodes:
+        if t == "h1": seen = True
+        elif seen and t == "p" and "data-loose" not in a and not lead: lead = fix(i)
+    bullets = ""
+    for sec in secs[1:]:
+        m = re.search(r"<ul>(.*?)</ul>", sec, flags=re.S)
+        if m: bullets = fix(m.group(1)); break
+    faq = "".join(f"<details><summary>{e(q)}</summary>{''.join(f'<p>{e(x)}</p>' for x in a.split(chr(10) * 2))}</details>" for q, a in D["faq"].get(src, [])[:3])
+    body = f"""<section class="page-hero"><div class="wrap two" style="align-items:flex-start">
+  <div><h1 style="font-size:clamp(34px,4.2vw,48px)">{e(h1)}</h1><p class="lead">{lead}</p>{extra}{f'<ul class="ticks">{bullets}</ul>' if bullets else ''}</div>
+  <div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:16px">Start With A Confidential Conversation</h2>{contact_form(form_name)}</div></div>
+</div></section>
+<section class="band on-navy"><div class="wrap"><div class="stats"><div><b>40+</b>M&amp;A transactions closed</div><div><b>{sum(1 for _ in dp.INDUSTRIES)}</b>Industries tracked</div><div><b>Free</b>15-minute consultation</div></div></div></section>
+{f'<section class="section tight"><div class="wrap narrow"><h2 class="h3">Frequently Asked Questions</h2><div class="faq">{faq}</div></div></section>' if faq else ''}"""
+    return page(p["title"], p["desc"], body, path, active="", bare=True)
+
+
+def not_found():
+    body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">Page Not Found</div><h1>That Page Has Moved Or Does Not Exist</h1>
+<p class="lead" style="max-width:720px">Try one of these instead.</p><div class="actions"><a class="btn" href="/">Home</a><a class="btn btn-ghost" href="/industries/">Industries</a><a class="btn btn-ghost" href="/blog/">Insights</a><a class="btn btn-ghost" href="/contact/">Contact</a></div></div></section>"""
+    return page("Page Not Found | DRFT Advisory", "Page not found.", body, "/404.html", active="", nopop=True)
+
+
+PROGRAM = """<div class="program" style="margin:8px 0 20px"><div><div class="price">$500</div><div>per month, for three months</div></div>
+<ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul></div>"""
+
+
+def build_extra(all_stats_list, all_deals, tracker_posts):
+    D = json.loads((HERE / "content" / "airo.json").read_text())
+    posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
+    write("/deal-tracker", deal_tracker_page(all_stats_list, all_deals, tracker_posts))
+    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/referral-partners", referral_page())
+    write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
+    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
+    (HERE / "404.html").write_text(not_found())
+    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /sell-side-advisory/#process 301\n/deals /deal-tracker/ 301\n")
+
+
 def main():
     posts = dp.load_posts()
-    all_stats = []
+    all_stats = []; all_deals = []
     for ind in dp.INDUSTRIES:
-        deals, plats = dp.load(ind[0])
+        deals, plats = dp.load(ind[0]); all_deals.append((ind, deals))
         s = dp.stats(deals, plats)
         all_stats.append((ind, s))
         d = HERE / "industries" / ind[1]; d.mkdir(parents=True, exist_ok=True)
@@ -578,6 +739,7 @@ def main():
     (HERE / "industries" / "index.html").write_text(hub(all_stats))
     (HERE / "thanks").mkdir(exist_ok=True); (HERE / "thanks" / "index.html").write_text(thanks())
     build_content({i[0]: st for i, st in all_stats})
+    build_extra(all_stats, all_deals, posts)
     print("total", sum(s["total"] for _, s in all_stats))
 
 

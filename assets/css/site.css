@@ -262,3 +262,26 @@ figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)
 .cta.long h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-1px;line-height:1.08}
 table{word-break:normal;overflow-wrap:anywhere}
 .prose p,.prose li,.note{overflow-wrap:anywhere}
+
+/* Exit Readiness slide-in */
+.erpop{position:fixed;right:20px;bottom:20px;z-index:50;width:min(380px,calc(100vw - 24px));background:#fff;color:var(--ink);border-radius:14px;border-top:5px solid var(--navy);box-shadow:0 24px 60px rgba(15,36,64,.32);padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;transform:translateY(24px);opacity:0;transition:transform .3s,opacity .3s}
+.erpop.in{transform:none;opacity:1}
+.erpop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--soft);cursor:pointer;border-radius:8px}
+.erpop-x:hover{background:var(--cream);color:var(--navy)}
+.erpop-h{font-size:28px;font-weight:700;line-height:1.1;color:var(--navy)}
+.erpop-p{font-size:18px}
+.erpop ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--soft)}
+.erpop-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.erpop .btn{font-size:15px;padding:11px 16px}
+@media (max-width:520px){.erpop{right:12px;bottom:12px;padding:20px}.erpop ul{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.erpop{transition:none}}
+.program{background:var(--cream);border-radius:12px;padding:32px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center}
+.program .price{font-size:44px;font-weight:700;line-height:1;color:var(--navy)}
+.program ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:17px}
+.lp-top{padding:20px 0;border-bottom:1px solid var(--line)}
+.lp-top img{height:30px;width:auto}
+.ticks{margin:20px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:17px}
+a.barrow{color:var(--ink)}
+a.barrow:hover .lab{color:var(--gold-deep)}
+td small{font-size:13px}
+th.num{white-space:nowrap}
