@@ -28,13 +28,26 @@ GROUPS = [
     ("Specialty Distribution", ["spec-dist", "food"]),
 ]
 BY_KEY = {i[0]: i for i in dp.INDUSTRIES}
+# Sell-side guide page (from the old site) for each tracker industry, and the reverse.
+GUIDE = {"fls": "/commercial-services/fire-life-safety", "hvac": "/home-services/hvac-plumbing-electrical", "plumbing": "/home-services/hvac-plumbing-electrical",
+         "electrical": "/home-services/hvac-plumbing-electrical", "rental": "/commercial-services/equipment-rental", "diesel": "/commercial-services/fleet-diesel-repair",
+         "bp-dist": "/building-products/distribution", "bp-mfg": "/building-products/manufacturing", "spec-dist": "/specialty-distribution",
+         "pest": "/home-services/pest-control", "garage": "/home-services/garage-service", "food": "/specialty-distribution/foodservice"}
+TRACK_FOR = [("/commercial-services/fire-life-safety", "fls"), ("/home-services/fire-safety", "fls"), ("/home-services/hvac-plumbing-electrical", "hvac"),
+             ("/commercial-services/equipment-rental", "rental"), ("/commercial-services/fleet-diesel-repair", "diesel"), ("/building-products/manufacturing", "bp-mfg"),
+             ("/building-products", "bp-dist"), ("/specialty-distribution/foodservice", "food"), ("/specialty-distribution", "spec-dist"),
+             ("/home-services/pest-control", "pest"), ("/commercial-services/pest-control", "pest"), ("/home-services/garage-service", "garage")]
 GROUP_OF = {k: g for g, ks in GROUPS for k in ks}
 STEPS = [("01", "Free Consultation And Valuation", "2&ndash;4 weeks"), ("02", "Preparation And Marketing Materials", "4&ndash;6 weeks"),
          ("03", "Buyer Outreach And Negotiation", "6&ndash;12 weeks"), ("04", "Due Diligence And Close", "About 3 months from signed LOI")]
 CAVEATS = {"diesel": "<b>This is a floor, not a ceiling.</b> These are announced deals only. Most diesel and fleet repair shop sales are small, private and never announced, so the real number is likely much higher."}
 
 
-def page(title, desc, body, path):
+def navlink(href, label, active):
+    return f'<a href="{href}" aria-current="page"><b>{label}</b></a>' if active == label else f'<a href="{href}">{label}</a>'
+
+
+def page(title, desc, body, path, active="Industries"):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -52,13 +65,13 @@ def page(title, desc, body, path):
 <div class="preview-flag">Preview build. Not the live DRFT Advisory site.</div>
 <header class="site-header light">
   <div class="wrap">
-    <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="222" height="32"></a>
+    <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
     <nav class="nav" aria-label="Main">
-      <a href="{MAIN}/sell-side-advisory">Sell Your Business</a>
-      <a href="/industries/" aria-current="page"><b>Industries</b></a>
+      {navlink("/sell-side-advisory/", "Sell Your Business", active)}
+      {navlink("/industries/", "Industries", active)}
       <a href="{TRACKER}/">Deal Tracker</a>
-      <a href="{MAIN}/blog">Insights</a>
-      <a href="{MAIN}/about">About</a>
+      {navlink("/blog/", "Insights", active)}
+      {navlink("/about/", "About", active)}
       <a class="btn" href="{BOOK}">Book A Call</a>
     </nav>
   </div>
@@ -68,14 +81,14 @@ def page(title, desc, body, path):
   <div class="wrap">
     <div class="cols">
       <div class="brand">
-        <img src="/assets/img/drft-logo-white.png" alt="DRFT Advisory" width="222" height="32">
+        <img src="/assets/img/drft-logo-white.png" alt="DRFT Advisory" width="218" height="32">
         <div style="color:rgba(255,255,255,.85);max-width:340px">M&amp;A advisory for owners of industrial and service businesses.</div>
         <div><a href="tel:6155415243">(615) 541-5243</a> &middot; <a href="mailto:chris@drftadvisory.com">chris@drftadvisory.com</a></div>
       </div>
-      <div class="col"><b>Sell Your Business</b><a href="{MAIN}/sell-side-advisory">Sell-Side Advisory</a><a href="https://forms.drftadvisory.com/exit-readiness">Exit Readiness</a><a href="{MAIN}/business-valuation">Confidential Valuation</a></div>
+      <div class="col"><b>Sell Your Business</b><a href="/sell-side-advisory/">Sell-Side Advisory</a><a href="/exit-readiness/">Exit Readiness</a><a href="/business-valuation/">Confidential Valuation</a><a href="/buy-side-advisory/">For Buyers</a></div>
       <div class="col"><b>Industries</b>{"".join(f'<a href="/industries/#{slugify(g)}">{g}</a>' for g, _ in GROUPS)}</div>
-      <div class="col"><b>Insights</b><a href="{TRACKER}/">Deal Tracker</a><a href="{TRACKER}/">Deal Write-Ups</a><a href="{MAIN}/industry-maps">Industry Maps</a></div>
-      <div class="col"><b>About</b><a href="{MAIN}/about">DRFT Advisory</a><a href="{MAIN}/chris-mahder">Chris Mahder</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
+      <div class="col"><b>Insights</b><a href="{TRACKER}/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/industry-maps/">Industry Maps</a></div>
+      <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
     </div>
     <div class="legal">&copy; {YEAR} DRFT Biz Advisory LLC. All rights reserved. Not investment, legal or tax advice. Deal data updated {UPDATED}; deals are US acquisitions announced in {YEAR}, from company press releases and trade press.</div>
   </div>
@@ -170,6 +183,7 @@ def industry_page(ind, deals, plats, s, posts):
     <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers announced {s['total']} US {e(noun)} acquisitions so far this year. {e(lead)}</p>
     {caveat}
     <div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="{BOOK}">Book A Call</a></div>
+    {f'<p><a href="{GUIDE[key]}/"><b>How buyers value {article(name).lower()} {e(name)} business, and how to prepare &rarr;</b></a></p>' if key in GUIDE else ""}
   </div>
 </section>
 <section class="band on-navy"><div class="wrap"><div class="stats">
@@ -182,7 +196,7 @@ def industry_page(ind, deals, plats, s, posts):
 </div></section>
 <section class="section on-navy"><div class="wrap two">
   <div><h2 class="h3" style="color:#fff">How DRFT Runs A Sale</h2><p class="lead">One advisor on your deal from the first call to closing. You see every offer, and we coordinate with your attorney and accountant.</p>
-  <div><a class="btn" href="{MAIN}/sell-side-advisory">How We Work</a></div></div>
+  <div><a class="btn" href="/sell-side-advisory/">How We Work</a></div></div>
   <div><div class="minis">{steps}</div></div>
 </div></section>
 <section class="section"><div class="wrap"><h2 class="h3">The Hold Clock</h2>
@@ -234,10 +248,321 @@ def hub(all_stats):
 
 
 def thanks():
-    body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">Request Received</div><h1>Thanks. Your Buyer List Is On Its Way.</h1>
-<p class="lead" style="max-width:720px">Chris will send the buyers active in your state within one business day. If you would rather talk it through, book a 20-minute call.</p>
+    body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">Request Received</div><h1>Thanks. We Have Your Request.</h1>
+<p class="lead" style="max-width:720px">Chris will reply within one business day. If you would rather talk it through, book a 20-minute call.</p>
 <div class="actions"><a class="btn" href="{BOOK}">Book A Call</a><a class="btn btn-ghost" href="/industries/">Back To Industries</a></div></div></section>"""
-    return page("Thanks | DRFT Advisory", "Your buyer list request was received.", body, "/thanks/")
+    return page("Thanks | DRFT Advisory", "Your request was received.", body, "/thanks/", active="")
+
+
+# ---------- pages converted from the old site's copy (content/airo.json) ----------
+import json, re
+from html.parser import HTMLParser
+
+OLD_IMG = "https://drftadvisory.com"
+LOCAL_IMG = {"/airo-assets/images/team/chris-mahder-founder": "/assets/img/chris-mahder.jpg", "/airo-assets/images/pages/home/hero": "/assets/img/yard.jpg"}
+VOID = {"img", "br"}
+SERVICE_PAGES = {"/sell-side-advisory", "/exit-readiness", "/business-valuation", "/buy-side-advisory"}
+ABOUT_PAGES = {"/about", "/chris-mahder"}
+INSIGHT_PAGES = {"/industry-maps"}
+
+
+class Top(HTMLParser):
+    """Split a fragment into its top-level elements: (tag, attrs dict, inner html)."""
+    def __init__(self):
+        super().__init__(convert_charrefs=False); self.nodes = []; self.depth = 0; self.buf = []; self.cur = None
+    def _raw(self, tag, attrs, close=False):
+        if close: return f"</{tag}>"
+        return "<" + tag + "".join(f' {k}="{html.escape(v or "", quote=True)}"' if v is not None else f" {k}" for k, v in attrs) + ">"
+    def handle_starttag(self, tag, attrs):
+        if self.depth == 0:
+            if tag in VOID: self.nodes.append((tag, dict(attrs), "")); return
+            self.cur = (tag, dict(attrs)); self.buf = []; self.depth = 1; return
+        self.buf.append(self._raw(tag, attrs))
+        if tag not in VOID: self.depth += 1
+    def handle_endtag(self, tag):
+        if self.depth == 0 or tag in VOID: return
+        self.depth -= 1
+        if self.depth == 0: self.nodes.append((self.cur[0], self.cur[1], "".join(self.buf))); self.cur = None
+        else: self.buf.append(self._raw(tag, (), True))
+    def handle_data(self, d):
+        if self.depth: self.buf.append(d)
+        elif d.strip(): self.nodes.append(("p", {"data-loose": None}, d.strip()))
+    def handle_entityref(self, n): self.handle_data(f"&{n};")
+    def handle_charref(self, n): self.handle_data(f"&#{n};")
+
+
+def top(fragment):
+    p = Top(); p.feed(fragment); p.close(); return p.nodes
+
+
+def text_of(inner):
+    return html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+
+
+def fix(inner):
+    """Rewrite links and image addresses inside a fragment."""
+    def href(m):
+        h = m.group(1)
+        if h in ("#contact", "/#contact"): h = "/contact/"
+        elif h.startswith("/") and not h.startswith("//"):
+            path, sep, frag = h.partition("#")
+            if path in ("/hvac", "/plumbing", "/electrical"): path = "/home-services/hvac-plumbing-electrical"
+            if path == "/youtube": path = "/blog"
+            path = {"/blog/accel-kkr-point-of-rental": "/blog/accel-kkr-point-of-rental-investment", "/blog/opifex-synergy-advantage-equipment-rental": "/blog/opifex-synergy-advantage-permian-deal-review",
+                    "/blog/qxo-deal-review-part-5": "/blog"}.get(path.rstrip("/"), path)
+            if path.startswith("/data/"): return f'href="{OLD_IMG}{h}"'
+            h = (path.rstrip("/") + "/" if path != "/" else "/") + (sep + frag if sep else "")
+        return f'href="{h}"'
+    inner = re.sub(r'href="([^"]*)"', href, inner)
+    def src(m):
+        s = m.group(1)
+        s = LOCAL_IMG.get(s, OLD_IMG + s if s.startswith("/airo-assets") else s)
+        return f'src="{s}" loading="lazy"'
+    return re.sub(r'src="([^"]*)"', src, inner)
+
+
+def el(tag, inner, cls=""):
+    return f'<{tag}{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{fix(inner)}</{tag}>'
+
+
+def img(attrs):
+    return f'<figure><img {fix(chr(115)+chr(114)+chr(99)+"=" + chr(34) + attrs.get("src", "") + chr(34))} alt="{e(attrs.get("alt", ""))}"></figure>'
+
+
+def contact_form(name, intro_fields=""):
+    return f"""<form class="form stack" name="{name}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="{name}">
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel"></div>
+{intro_fields}
+<div class="field wide"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" placeholder="Industry, location and anything else you want us to know"></textarea></div>
+<button class="btn" type="submit">Send</button>
+</form>"""
+
+
+VAL_FIELDS = """<div class="field"><label for="c-co">Company</label><input id="c-co" name="company" autocomplete="organization"></div>
+<div class="field"><label for="c-ind">Industry</label><input id="c-ind" name="industry"></div>
+<div class="field"><label for="c-rev">Annual Revenue (Approx.)</label><input id="c-rev" name="revenue"></div>"""
+
+
+def render_items(nodes):
+    """Group a section's nodes into an intro, a set of cards (each started by an h3 or a loose label) and loose trailing content."""
+    out, cards, cur = [], [], None
+    def flush():
+        nonlocal cur
+        if cur: cards.append(cur); cur = None
+    i = 0
+    n_h3 = sum(1 for t, a, _ in nodes if t == "h3" or (t == "p" and "data-loose" in a))
+    while i < len(nodes):
+        t, a, inner = nodes[i]
+        loose = t == "p" and "data-loose" in a
+        if n_h3 >= 2 and (t == "h3" or loose):
+            if loose and i + 1 < len(nodes) and nodes[i + 1][0] == "h3":
+                flush(); cur = [f'<div class="kicker">{fix(inner)}</div>', el("h3", nodes[i + 1][2])]; i += 2; continue
+            flush(); cur = [el("h3", inner)]; i += 1; continue
+        piece = (img(a) if t == "img" else f'<div class="scroll">{el("table", inner)}</div>' if t == "table"
+                 else f'<p>{el("a", inner).replace("<a ", chr(60) + "a class=" + chr(34) + "link" + chr(34) + " ", 1)}</p>' if t == "a"
+                 else el("p", inner, "note") if loose else el(t, inner))
+        if t == "a": piece = f'<p><a class="link" href="{fix(chr(104)+"ref=" + chr(34) + a.get("href", "") + chr(34))[6:-1]}">{fix(inner)}</a></p>'
+        (cur if cur is not None else out).append(piece)
+        i += 1
+    flush()
+    return out, cards
+
+
+def render_section(nodes, page, last):
+    tags = [t for t, a, _ in nodes]
+    h2s = [inner for t, a, inner in nodes if t == "h2"]
+    title = text_of(h2s[0]) if h2s else ""
+    # FAQ
+    if any(t == "h4" for t in tags):
+        qa = dict((q.strip(), a) for q, a in page.get("faq_click", []))
+        items = ""
+        i = 0
+        while i < len(nodes):
+            t, a, inner = nodes[i]
+            if t == "h4":
+                q = text_of(inner).rstrip("+−-").strip(); ans = ""
+                j = i + 1
+                while j < len(nodes) and nodes[j][0] == "p": ans += el("p", nodes[j][2]); j += 1
+                if not ans and qa.get(q): ans = "".join(f"<p>{e(x)}</p>" for x in qa[q].split("\n\n"))
+                if ans: items += f"<details><summary>{e(q)}</summary>{ans}</details>"
+                i = j; continue
+            i += 1
+        return f'<section class="section tight"><div class="wrap narrow"><h2 class="h3">{e(title or "Frequently Asked Questions")}</h2><div class="faq">{items}</div></div></section>' if items else ""
+    links = [(a.get("href", ""), inner) for t, a, inner in nodes if t == "a"]
+    body_tags = [t for t in tags if t not in ("a", "h2")]
+    # closing call to action
+    if h2s and links and len(body_tags) <= 2 and last and not any(t in ("h3", "ul", "ol", "table", "img") for t in tags):
+        ps = "".join(el("p", inner, "lead") for t, a, inner in nodes if t == "p")
+        btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for k, (h, inner) in enumerate(links))
+        return f'<section class="cta on-navy{" long" if len(title) > 28 else ""}"><div class="wrap"><div style="flex:1 1 520px"><h2>{e(title)}</h2><div style="margin-top:16px">{ps}</div></div><div class="side">{btns}</div></div></section>'
+    # link list ("Explore More")
+    if links and not any(t in ("h3", "ul", "ol", "table", "img") for t in tags) and len(links) >= 2 and len(body_tags) <= 1:
+        label = title or next((text_of(inner) for t, a, inner in nodes if t == "p"), "")
+        chips = "".join(f'<a class="chip" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for h, inner in links)
+        return f'<section class="section tight"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">{e(label)}</div><div class="chips">{chips}</div></div></section>'
+    rest = [n for n in nodes if not (n[0] == "h2" and n[2] == (h2s[0] if h2s else None))]
+    out, cards = render_items(rest)
+    grid = f'<div class="cardgrid">{"".join(f"<div class={chr(34)}card{chr(34)}>{chr(10).join(c)}</div>" for c in cards)}</div>' if cards else ""
+    head = f'<h2 class="h3">{fix(h2s[0])}</h2>' if h2s else ""
+    return f'<section class="section tight"><div class="wrap"><div class="prose">{head}{"".join(out)}</div>{grid}</div></section>'
+
+
+def crumbs_for(url, title):
+    parts = url.strip("/").split("/")
+    names = {"building-products": "Building Products", "home-services": "Home Services", "commercial-services": "Commercial Services",
+             "specialty-distribution": "Specialty Distribution", "manufacturing": "Manufacturing", "distribution": "Distribution"}
+    out, path = [], ""
+    for p in parts[:-1]:
+        path += "/" + p; out.append(f'<a href="{path}/">{names.get(p, p.replace("-", " ").title())}</a>')
+    return " &nbsp;/&nbsp; ".join(out + [e(title)]) if out else ""
+
+
+def content_page(p, all_stats, faq):
+    url = p["url"]
+    p["faq_click"] = faq.get(url, [])
+    secs = re.findall(r"<section>(.*?)</section>", p["html"], flags=re.S)
+    hero_nodes = top(secs[0]) if secs else []
+    h1 = next((text_of(inner) for t, a, inner in hero_nodes if t == "h1"), p["title"].split("|")[0].strip())
+    before, after, seen = [], [], False
+    for t, a, inner in hero_nodes:
+        if t == "h1": seen = True; continue
+        (after if seen else before).append((t, a, inner))
+    eyebrow = " &middot; ".join(fix(inner) for t, a, inner in before if t == "p" and text_of(inner))
+    leads = [inner for t, a, inner in after if t == "p" and "data-loose" not in a]
+    badges = [inner for t, a, inner in after if t == "p" and "data-loose" in a]
+    links = [(a.get("href", ""), inner) for t, a, inner in after if t == "a" and not text_of(inner).startswith("←")]
+    btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for k, (h, inner) in enumerate(links[:3]))
+    imgs = "".join(img(a) for t, a, inner in after if t == "img")
+    crumbs = crumbs_for(url, h1)
+    hero = f"""<section class="page-hero"><div class="wrap">
+    {f'<div class="crumbs">{crumbs}</div>' if crumbs else ''}
+    {f'<div class="eyebrow">{eyebrow}</div>' if eyebrow else ''}
+    <h1>{e(h1)}</h1>
+    {''.join(el('p', l, 'lead') if k == 0 else el('p', l) for k, l in enumerate(leads))}
+    {f'<div class="actions">{btns}</div>' if btns else ''}
+    {f'<div class="badges">{"".join(f"<span>{fix(b)}</span>" for b in badges)}</div>' if badges else ''}
+    {imgs}
+  </div></section>"""
+    band = ""
+    key = next((k for pre, k in TRACK_FOR if url == pre or url.startswith(pre + "/")), None)
+    if key and key in all_stats:
+        s = all_stats[key]; ind = BY_KEY[key]
+        band = f"""<section class="band on-navy"><div class="wrap"><div class="stats">
+  <div><b>{s['total']}</b>{e(ind[2])} deals announced in {YEAR}</div><div><b>{s['buyers']}</b>Active buyers</div><div><b>{s['states']}</b>States with a deal</div>
+  <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="/industries/{ind[1]}/">See Who Is Buying</a></div>
+</div></div></section>"""
+    body = hero + band
+    if url == "/business-valuation":
+        body += f'<section class="section tight" id="valuation-form"><div class="wrap narrow"><h2 class="h3">Start My Free Valuation</h2><p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers.</p>{contact_form("valuation", VAL_FIELDS)}</div></section>'
+    rest = secs[1:]
+    for k, sec in enumerate(rest):
+        body += render_section(top(sec), p, k == len(rest) - 1)
+    active = "Sell Your Business" if url in SERVICE_PAGES else "About" if url in ABOUT_PAGES else "Insights" if url in INSIGHT_PAGES else "Industries"
+    return page(p["title"], p["desc"], body, url + "/", active=active)
+
+
+def post_parts(post):
+    cat, title, summary, date = post["meta"][0], post["meta"][1], post["meta"][2], post["meta"][3]
+    read = next((m for m in post["meta"] if "min read" in m), "")
+    h = post["html"]
+    cut = h.find("<h3>Explore Topics</h3>")
+    if cut > 0: h = h[:cut]
+    h = re.sub(r"^\s*<a href=\"/blog\">Back to Blog</a>", "", h)
+    nodes = top(h)
+    lead_img = next((a for t, a, _ in nodes[:2] if t == "img"), None)
+    return dict(cat=cat.title().replace("&Amp;", "&"), title=title, summary=summary, date=date, read=read, nodes=nodes, img=lead_img, url=post["url"] + "/",
+                iso=datetime.datetime.strptime(date, "%b %d, %Y").date().isoformat())
+
+
+def post_card(pp):
+    tile = (f'<span class="tile-img"><img src="{fix(chr(115)+"rc=" + chr(34) + pp["img"]["src"] + chr(34))[5:-16]}" alt="" loading="lazy"></span>' if pp["img"]
+            else f'<span class="tile-img plain"><span>{e(pp["cat"])}</span></span>')
+    return (f'<a class="pcard" href="{pp["url"]}" data-cat="{e(pp["cat"])}">{tile}<span class="meta"><b>{e(pp["cat"])}</b><span>{e(pp["date"])}</span></span>'
+            f'<span class="ptitle">{e(pp["title"])}</span><span class="psum">{e(pp["summary"])}</span></a>')
+
+
+def post_page(pp, others):
+    out = []
+    nodes = pp["nodes"]
+    for k, (t, a, inner) in enumerate(nodes):
+        if t == "img": out.append(img(a))
+        elif t == "table": out.append(f'<div class="scroll">{el("table", inner)}</div>')
+        elif t == "a": out.append(f'<p><a class="link" href="{fix(chr(104)+"ref=" + chr(34) + a.get("href", "") + chr(34))[6:-1]}">{fix(inner)}</a></p>')
+        elif t == "p" and "data-loose" in a:
+            if text_of(inner) in ("#", "•") or text_of(inner).lower() == pp["title"].lower(): continue
+            out.append(el("p", inner, "note"))
+        elif t == "h1": continue
+        else: out.append(el(t, inner))
+    more = "".join(post_card(o) for o in others[:3])
+    schema = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":' + json.dumps(pp["title"]) + ',"datePublished":"' + pp["iso"]
+              + '","author":{"@type":"Person","name":"Chris Mahder"},"publisher":{"@type":"Organization","name":"DRFT Advisory"}}</script>')
+    body = f"""<article class="article"><div class="wrap narrow">
+  <div class="crumbs"><a href="/blog/">Insights</a> &nbsp;/&nbsp; {e(pp["cat"])}</div>
+  <div class="eyebrow" style="margin-top:20px">{e(pp["cat"])}</div>
+  <h1>{e(pp["title"])}</h1>
+  <div class="byline">{e(pp["date"])} &middot; Chris Mahder{f' &middot; {e(pp["read"])}' if pp["read"] else ''}</div>
+  <div class="prose">{"".join(out)}</div>
+  <p class="note" style="margin-top:28px">Not investment, legal or tax advice.</p>
+  <div class="callout on-navy"><div><b>Thinking about a sale in the next few years?</b><span>Get a read on what businesses like yours are trading for.</span></div><a class="btn" href="{BOOK}">Book A Call</a></div>
+</div></article>
+<section class="section on-navy"><div class="wrap"><h2 class="h3" style="color:#fff;margin-bottom:24px">More Deal Write-Ups</h2><div class="pgrid three">{more}</div></div></section>{schema}"""
+    return page(f'{pp["title"]} | DRFT Advisory', pp["summary"], body, pp["url"], active="Insights")
+
+
+def blog_index(posts):
+    cats = sorted({p["cat"] for p in posts})
+    pills = '<button type="button" class="pill" aria-pressed="true" data-f="">All</button>' + "".join(f'<button type="button" class="pill" aria-pressed="false" data-f="{e(c)}">{e(c)}</button>' for c in cats)
+    body = f"""<section class="page-hero" style="border-bottom:1px solid var(--line);padding-bottom:64px"><div class="wrap">
+  <div class="eyebrow">DRFT Insights</div>
+  <h1 style="font-weight:500;color:var(--ink)">Deal write-ups and analysis on M&amp;A in <em style="color:var(--gold-deep)">industrial and service businesses</em>.</h1>
+  <p class="lead" style="max-width:760px">Who is buying, what they paid for and why, written for the owners running these businesses.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="filterbar"><h2>Recent Deal Write-Ups</h2><div class="pills" id="filters">{pills}</div></div>
+  <div class="pgrid" id="posts">{"".join(post_card(p) for p in posts)}</div>
+</div></section>
+<section class="band on-navy" style="padding:56px 0"><div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px">
+  <div style="flex:1 1 420px"><div style="font-size:26px;font-weight:600">DRFT Deal Notes</div><div class="lead" style="font-size:17px">The week's deals across every industry we cover, with write-ups on two or three of them.</div></div>
+  <a class="btn" href="https://www.linkedin.com/in/christopher-mahder-18b94654/">Follow On LinkedIn</a>
+</div></section>
+<script>
+(function(){{var f=document.getElementById('filters'),cards=document.querySelectorAll('#posts .pcard');f.addEventListener('click',function(ev){{var b=ev.target.closest('button');if(!b)return;
+Array.prototype.forEach.call(f.children,function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});var c=b.getAttribute('data-f');
+Array.prototype.forEach.call(cards,function(k){{k.style.display=(!c||k.getAttribute('data-cat')===c)?'':'none'}})}})}})();
+</script>"""
+    return page("M&A Insights | Deal Write-Ups and Analysis | DRFT Advisory", "Deal write-ups and analysis on M&A in industrial and service businesses, written for owners.", body, "/blog/", active="Insights")
+
+
+def contact_page():
+    body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">Contact</div><h1>Start The Conversation</h1>
+<p class="lead" style="max-width:720px">Free, confidential and no obligation. Tell us a little about the business and Chris will reply within one business day.</p></div></section>
+<section class="section tight"><div class="wrap two">
+  <div>{contact_form("contact")}</div>
+  <div><h2 class="h3">Prefer To Talk?</h2><p class="lead" style="font-size:17px">Call or text Chris: <a href="tel:6155415243"><b>(615) 541-5243</b></a></p><p><a href="mailto:chris@drftadvisory.com"><b>chris@drftadvisory.com</b></a></p><div><a class="btn" href="{BOOK}">Book A 15-Minute Call</a></div></div>
+</div></section>"""
+    return page("Contact | DRFT Advisory", "Contact DRFT Advisory for a free, confidential conversation about selling your business.", body, "/contact/", active="About")
+
+
+def write(path, text):
+    d = HERE / path.strip("/"); d.mkdir(parents=True, exist_ok=True); (d / "index.html").write_text(text)
+
+
+def build_content(all_stats):
+    D = json.loads((HERE / "content" / "airo.json").read_text())
+    n = 0
+    for p in D["pages"]:
+        if not p.get("html"): continue
+        write(p["url"], content_page(p, all_stats, D["faq"])); n += 1
+    posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
+    for k, pp in enumerate(posts):
+        write(pp["url"], post_page(pp, [o for o in posts if o is not pp and o["cat"] == pp["cat"]] + [o for o in posts if o is not pp and o["cat"] != pp["cat"]]))
+    write("/blog", blog_index(posts)); write("/contact", contact_page())
+    (HERE / "_redirects").write_text("/hvac /home-services/hvac-plumbing-electrical/ 301\n/plumbing /home-services/hvac-plumbing-electrical/ 301\n/electrical /home-services/hvac-plumbing-electrical/ 301\n/youtube /blog/ 302\n")
+    print(f"content pages {n}, posts {len(posts)}")
 
 
 def main():
@@ -252,6 +577,7 @@ def main():
         print(f"{ind[2]}: {s['total']} deals, {s['buyers']} buyers, {s['states']} states")
     (HERE / "industries" / "index.html").write_text(hub(all_stats))
     (HERE / "thanks").mkdir(exist_ok=True); (HERE / "thanks" / "index.html").write_text(thanks())
+    build_content({i[0]: st for i, st in all_stats})
     print("total", sum(s["total"] for _, s in all_stats))
 
 

@@ -8,5 +8,7 @@ Preview build of the redesigned DRFT Advisory site, for preview.drftadvisory.com
 - The buyer-list form on each industry page is a Netlify form named `buyer-list`; turn on form detection for this Netlify site.
 - The buyer lookup figures are in `assets/js/lookup.js` (from the DRFT Deal Tracker, updated December 14, 2026).
 - Search engines are blocked while this is a preview (`robots.txt`, the `noindex` meta tag, and the header in `netlify.toml`). Remove all three at launch.
-- The yard photo and headshot load from the current drftadvisory.com site. Replace them with files in `assets/img/` before the Airo site is retired.
-- Menu links that have no page here yet point to the current live pages.
+- `content/airo.json` holds the copy captured from the current drftadvisory.com site (50 pages, 40 blog posts, FAQ answers). `build.py` turns it into the service, about, industry guide and blog pages at the same addresses as the old site.
+- Images inside those pages and posts still load from drftadvisory.com/airo-assets. Move them into `assets/img/` before the Airo site is retired. The logo, yard photo and headshot are already local.
+- `_redirects` sends the old /hvac, /plumbing and /electrical addresses to the combined page.
+- Forms (`buyer-list`, `contact`, `valuation`) are Netlify forms.
