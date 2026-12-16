@@ -126,6 +126,7 @@ a.svc:hover{color:inherit;transform:translateY(-2px);transition:transform .15s}
 .site-footer .col b{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .site-footer .col a,.site-footer .brand a{color:#fff}
 .site-footer .legal{margin-top:40px;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;font-size:13px;color:rgba(255,255,255,.75)}
+.site-footer .legal+.legal{margin-top:12px;border-top:0;padding-top:0}
 
 /* industry page */
 .crumbs{font-size:14px;color:var(--soft)}
