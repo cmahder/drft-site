@@ -312,3 +312,10 @@ th.num{white-space:nowrap}
 .vframe.soon img{opacity:.45}.vframe.soon span{position:absolute;left:12px;bottom:12px;background:var(--cream);color:var(--navy);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
 .vframe .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 20px;color:#fff;font-size:18px;font-weight:600;margin:0}.vframe .ph b{font-size:12px;letter-spacing:.1em;color:var(--gold)}
 .files{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:14px}.files li{border-left:3px solid var(--navy);padding-left:14px}.files b{display:block;color:var(--navy)}.files span{font-size:15px;color:var(--soft)}.files .soon{border-color:var(--gold);opacity:.8}
+
+/* live deal tracker links */
+.livelink{margin:22px 0 0}.livelink a{color:var(--cream);font-weight:600;border-bottom:1px solid rgba(244,236,220,.5)}.livelink a:hover{color:#fff;border-color:#fff}
+.trackbox{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:28px 0 0;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--cream);color:var(--ink)}
+.trackbox b{display:block;color:var(--navy);font-size:17px;margin-bottom:2px}.trackbox span{font-size:15px;color:var(--soft);flex:1 1 320px}.trackbox .go{flex:0 0 auto;font-weight:700;color:var(--navy);font-size:15px}.trackbox:hover{border-color:var(--navy);color:var(--ink)}
+.trackband{background:var(--cream);padding:64px 0}.trackband .wrap{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:space-between}.trackband .wrap>div:first-child{flex:1 1 560px;max-width:780px}.trackband .h2{margin:8px 0 12px}
+.trackband-go{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.trackband-go span{font-size:14px;color:var(--soft)}

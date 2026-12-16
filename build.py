@@ -51,7 +51,7 @@ def HEADER(active):
     <nav class="nav" aria-label="Main">
       {navlink("/sell-side-advisory/", "Sell Your Business", active)}
       {navlink("/industries/", "Industries", active)}
-      {navlink("/deal-tracker/", "Deal Tracker", active)}
+      {navlink(TRACKER + "/", "Deal Tracker", active)}
       {navlink("/blog/", "Insights", active)}
       {navlink("/about/", "About", active)}
       <a class="btn" href="{BOOK}">Book A Call</a>
@@ -117,7 +117,7 @@ def page(title, desc, body, path, active="Industries", nopop=False, bare=False):
       </div>
       <div class="col"><b>Sell Your Business</b><a href="/sell-side-advisory/">Sell-Side Advisory</a><a href="/exit-readiness/">Exit Readiness</a><a href="/business-valuation/">Confidential Valuation</a><a href="/buy-side-advisory/">For Buyers</a></div>
       <div class="col"><b>Industries</b>{"".join(f'<a href="/industries/#{slugify(g)}">{g}</a>' for g, _ in GROUPS)}</div>
-      <div class="col"><b>Insights</b><a href="/deal-tracker/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/deal-notes/">DRFT Deal Notes</a><a href="/industry-maps/">Industry Maps</a><a href="/resources/">Resources</a></div>
+      <div class="col"><b>Insights</b><a href="{TRACKER}/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/deal-notes/">DRFT Deal Notes</a><a href="/industry-maps/">Industry Maps</a><a href="/resources/">Resources</a></div>
       <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/referral-partners/">Referral Partners</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
     </div>
     <div class="legal">&copy; {YEAR} DRFT Biz Advisory LLC. All rights reserved. Not investment, legal or tax advice. Deal data updated {UPDATED}; deals are US acquisitions announced in {YEAR}, from company press releases and trade press.</div>
@@ -214,13 +214,13 @@ def industry_page(ind, deals, plats, s, posts):
     <h1>Selling {article(name)} {e(name)} Business</h1>
     <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers announced {s['total']} US {e(noun)} acquisitions so far this year. {e(lead)}</p>
     {caveat}
-    <div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="{BOOK}">Book A Call</a></div>
+    <div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="{TRACKER}/{slug}/">Open The Live {e(name)} Tracker</a></div>
     {f'<p><a href="{GUIDE[key]}/"><b>How buyers value {article(name).lower()} {e(name)} business, and how to prepare &rarr;</b></a></p>' if key in GUIDE else ""}
   </div>
 </section>
 <section class="band on-navy"><div class="wrap"><div class="stats">
   <div><b>{s['total']}</b>Deals announced in {YEAR}</div><div><b>{s['buyers']}</b>Active buyers</div><div><b>{s['states']}</b>States with a deal</div><div><b>{len(s['window'])}</b>Platforms in the 4&ndash;6 year exit window</div>
-</div></div></section>
+</div><p class="livelink"><a href="{TRACKER}/{slug}/">Every {e(name)} deal, updated as they are announced, on the live DRFT Deal Tracker &rarr;</a></p></div></section>
 <section class="section"><div class="wrap two">
   <div><h2 class="h3">Most Active Buyers</h2><p class="lead" style="font-size:16px">Ranked by {YEAR} deals, with who owns them.</p>
   <div class="scroll"><table><thead><tr><th>Buyer</th><th>Owner</th><th class="num">Deals</th></tr></thead><tbody>{rows}</tbody></table></div></div>
@@ -270,7 +270,7 @@ def hub(all_stats):
   </div></section>
 <section class="band on-navy"><div class="wrap"><div class="stats">
   <div><b>{total}</b>Deals tracked in {YEAR}</div><div><b>{len(all_stats)}</b>Industries</div><div><b>{len(GROUPS)}</b>Industry groups</div><div><b>{dp.AS_OF.strftime("%b %-d")}</b>Last updated</div>
-</div></div></section>
+</div><p class="livelink"><a href="{TRACKER}/">Open the live DRFT Deal Tracker for every deal as it is announced &rarr;</a></p></div></section>
 <section class="section"><div class="wrap" style="display:flex;flex-direction:column;gap:64px">{sections}</div></section>
 <section class="cta on-navy"><div class="wrap">
   <div style="flex:1 1 520px"><h2>Start The Conversation.</h2><p class="lead" style="margin-top:16px">Free, confidential and no obligation.</p></div>
@@ -534,6 +534,15 @@ def post_card(pp):
             f'<span class="ptitle">{e(pp["title"])}</span><span class="psum">{e(pp["summary"])}</span></a>')
 
 
+def tracker_callout(pp):
+    """Box on every write-up pointing to the live tracker, to the matching industry when the post's category names one."""
+    hay = (pp.get("cat", "") + " " + pp.get("title", "")).lower()
+    hit = next((i for i in dp.INDUSTRIES if i[2].lower() in hay), None)
+    href, label = (f"{TRACKER}/{hit[1]}/", f"See every {hit[2]} deal we track") if hit else (f"{TRACKER}/", "See every deal we track")
+    return (f'<a class="trackbox" href="{href}"><span><b>DRFT Deal Tracker</b>{e(label)}: buyers, maps and the latest announcements, updated as deals are announced.</span>'
+            f'<span class="go">Open the tracker &rarr;</span></a>')
+
+
 def post_page(pp, others):
     out = []
     nodes = pp["nodes"]
@@ -556,6 +565,7 @@ def post_page(pp, others):
   <div class="byline">{e(pp["date"])} &middot; Chris Mahder{f' &middot; {e(pp["read"])}' if pp["read"] else ''}</div>
   <div class="prose">{"".join(out)}</div>
   <p class="note" style="margin-top:28px">Not investment, legal or tax advice.</p>
+  {tracker_callout(pp)}
   <div class="callout on-navy"><div><b>Thinking about a sale in the next few years?</b><span>Get a read on what businesses like yours are trading for.</span></div><a class="btn" href="{BOOK}">Book A Call</a></div>
 </div></article>
 <section class="section on-navy"><div class="wrap"><h2 class="h3" style="color:#fff;margin-bottom:24px">More Deal Write-Ups</h2><div class="pgrid three">{more}</div></div></section>{schema}"""
@@ -723,7 +733,7 @@ def resources_page():
 <button class="btn" type="submit">Get The Templates</button>
 <p style="font-size:14px;color:var(--soft);margin:0;flex:1 1 100%">We'll only use this to send you DRFT Advisory resources. No spam. <a href="/privacy/">Privacy Policy</a>.</p>
 </form>"""
-    items = [("Deal Tracker", f"Who is buying in {len(dp.INDUSTRIES)} industries: the most active buyers, where they are buying and the latest deals.", "/deal-tracker/", "Open the tracker"),
+    items = [("Deal Tracker", f"Who is buying in {len(dp.INDUSTRIES)} industries: the most active buyers, where they are buying and the latest deals.", TRACKER + "/", "Open the live tracker"),
              ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "/exit-readiness-scorecard/", "Take the scorecard"),
              ("Confidential Valuation", "A confidential, high-level valuation based on how buyers in your industry price deals. No cost, no obligation.", "/business-valuation/", "Start my free valuation"),
              ("Industry Maps", "Maps tracking private equity consolidation and geographic competition across industries we cover.", "/industry-maps/", "View the maps"),
@@ -848,12 +858,11 @@ def scorecard_page():
 def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
-    write("/deal-tracker", deal_tracker_page(all_stats_list, all_deals, tracker_posts))
     write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/resources/thanks", resources_thanks()); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
-    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /sell-side-advisory/#process 301\n/deals /deal-tracker/ 301\n")
+    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /sell-side-advisory/#process 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 
 
 def main():
@@ -870,6 +879,10 @@ def main():
     (HERE / "thanks").mkdir(exist_ok=True); (HERE / "thanks" / "index.html").write_text(thanks())
     build_content({i[0]: st for i, st in all_stats})
     build_extra(all_stats, all_deals, posts)
+    # keep the hand-written home page's deal count in step with the tracker data
+    total = sum(s["total"] for _, s in all_stats); home = HERE / "index.html"
+    h = re.sub(r"\d+ deals tracked in " + str(YEAR), f"{total} deals tracked in {YEAR}", home.read_text())
+    home.write_text(re.sub(r"\d+ Deals Tracked In " + str(YEAR), f"{total} Deals Tracked In {YEAR}", h))
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
 

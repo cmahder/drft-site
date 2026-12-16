@@ -14,3 +14,5 @@ The DRFT Advisory site, live at drftadvisory.com (www redirects to it). preview.
 - Forms (`buyer-list`, `contact`, `valuation`, `referral`, `lp-sell`, `lp-exit-readiness`, `exit-readiness-scorecard`, `resources-download`) are Netlify forms.
 - `assets/js/popup.js` is the Exit Readiness slide-in. It shows once per visit after scrolling and stays away for 7 days once closed. Pages opt out with `data-nopop` on `<body>`.
 - `/lp/sell/` and `/lp/exit-readiness/` are ad landing pages with no menu.
+
+- The deal tracker lives at deals.drftadvisory.com (repo cmahder/drft-deal-pages). This site links to it from the menu, footer, home page band, every industry page and every write-up; /deal-tracker and /deals redirect there. Industry pages here are summaries built from the same data, so rebuild after big tracker updates.
