@@ -6,4 +6,6 @@
 /deals https://deals.drftadvisory.com/ 301
 /deal-tracker https://deals.drftadvisory.com/ 301
 /deal-tracker/* https://deals.drftadvisory.com/ 301
+/resources https://resources.drftadvisory.com/ 301
+/resources/* https://resources.drftadvisory.com/ 301
 /data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301

@@ -11,8 +11,9 @@ The DRFT Advisory site, live at drftadvisory.com (www redirects to it). preview.
 - `content/airo.json` holds the copy captured from the current drftadvisory.com site (50 pages, 40 blog posts, FAQ answers). `build.py` turns it into the service, about, industry guide and blog pages at the same addresses as the old site.
 - All page and post images are stored in `assets/img/site/` (WebP, max 1600px wide), copied from the old Airo site. Nothing loads from drftadvisory.com/airo-assets any more.
 - `_redirects` sends the old /hvac, /plumbing and /electrical addresses to the combined page.
-- Forms (`buyer-list`, `contact`, `valuation`, `referral`, `lp-sell`, `lp-exit-readiness`, `exit-readiness-scorecard`, `resources-download`) are Netlify forms.
+- Forms (`buyer-list`, `contact`, `valuation`, `referral`, `lp-sell`, `lp-exit-readiness`, `exit-readiness-scorecard`) are Netlify forms.
 - `assets/js/popup.js` is the Exit Readiness slide-in. It shows once per visit after scrolling and stays away for 7 days once closed. Pages opt out with `data-nopop` on `<body>`.
 - `/lp/sell/` and `/lp/exit-readiness/` are ad landing pages with no menu.
 
+- Resources (video series and templates) live at resources.drftadvisory.com (repo cmahder/drft-resources); this site links to it from the menu, footer, home page and service pages, and /resources redirects there.
 - The deal tracker lives at deals.drftadvisory.com (repo cmahder/drft-deal-pages). This site links to it from the menu, footer, home page band, every industry page and every write-up; /deal-tracker and /deals redirect there. Industry pages here are summaries built from the same data, so rebuild after big tracker updates.

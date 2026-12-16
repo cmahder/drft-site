@@ -18,6 +18,7 @@ sys.argv = _argv
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 TRACKER = "https://deals.drftadvisory.com"
+RESOURCES = "https://resources.drftadvisory.com"
 MAIN = "https://drftadvisory.com"
 BOOK = dp.BOOK
 YEAR = dp.AS_OF.year
@@ -53,6 +54,7 @@ def HEADER(active):
       {navlink("/industries/", "Industries", active)}
       {navlink(TRACKER + "/", "Deal Tracker", active)}
       {navlink("/blog/", "Insights", active)}
+      {navlink(RESOURCES + "/", "Resources", active)}
       {navlink("/about/", "About", active)}
       <a class="btn" href="{BOOK}">Book A Call</a>
     </nav>
@@ -65,7 +67,7 @@ def navlink(href, label, active):
 
 
 SITE = "https://drftadvisory.com"
-NOINDEX = ("/thanks/", "/resources/thanks/", "/lp/", "/404")
+NOINDEX = ("/thanks/", "/lp/", "/404")
 
 
 def robots_tag(path):
@@ -303,6 +305,7 @@ def local_img(s):
         rel = "assets/img/site/" + s[len(pre):].split("?")[0] + ".webp"
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), rel)): return "/" + rel
     return OLD_IMG + s if s.startswith("/airo-assets") else s
+RESOURCES_BOX = """<section class="section tight" style="padding-bottom:0"><div class="wrap narrow"><a class="trackbox" href="https://resources.drftadvisory.com/"><span><b>Free: Getting Your P&amp;L Ready</b>A short video series and Excel templates that walk your P&amp;L from Net Income to Adj. EBITDA, the way a buyer reads it.</span><span class="go">Watch the series &rarr;</span></a></div></section>"""
 SERVICE_PAGES = {"/sell-side-advisory", "/exit-readiness", "/business-valuation", "/buy-side-advisory"}
 ABOUT_PAGES = {"/about", "/chris-mahder"}
 INSIGHT_PAGES = {"/industry-maps"}
@@ -500,6 +503,8 @@ def content_page(p, all_stats, faq):
   <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="/industries/{ind[1]}/">See Who Is Buying</a></div>
 </div></div></section>"""
     body = hero + band
+    if url in SERVICE_PAGES:
+        body += RESOURCES_BOX
     if url == "/exit-readiness":
         body += """<section class="section tight" id="program"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">The Exit Readiness Program</h2>
 <div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for three months</div></div>
@@ -858,11 +863,11 @@ def scorecard_page():
 def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
-    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/resources/thanks", resources_thanks()); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
+    write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
-    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /sell-side-advisory/#process 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
+    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /sell-side-advisory/#process 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 
 
 def main():
@@ -879,6 +884,9 @@ def main():
     (HERE / "thanks").mkdir(exist_ok=True); (HERE / "thanks" / "index.html").write_text(thanks())
     build_content({i[0]: st for i, st in all_stats})
     build_extra(all_stats, all_deals, posts)
+    for f in HERE.rglob("*.html"):
+        t = f.read_text()
+        if 'href="/resources/' in t: f.write_text(t.replace('href="/resources/thanks/"', f'href="{RESOURCES}/thanks/"').replace('href="/resources/"', f'href="{RESOURCES}/"'))
     # keep the hand-written home page's deal count in step with the tracker data
     total = sum(s["total"] for _, s in all_stats); home = HERE / "index.html"
     h = re.sub(r"\d+ deals tracked in " + str(YEAR), f"{total} deals tracked in {YEAR}", home.read_text())
