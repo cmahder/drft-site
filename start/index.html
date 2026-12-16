@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://drftadvisory.com/start/">
+<title>Start Here | DRFT Advisory</title>
+<meta name="description" content="A quick overview of DRFT Advisory: who we are, deals we have closed, and free tools for owners of industrial and service businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+/* /start: overview page for cold call follow-up emails */
+.st-hero{padding:56px 0 64px;background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--cream) 100%)}
+.st-hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px 64px}
+.st-copy{flex:1 1 520px;display:flex;flex-direction:column;gap:22px}
+.st-copy h1{font-size:clamp(40px,5.6vw,68px);line-height:1;font-weight:700;letter-spacing:-2px;color:var(--navy)}
+.st-copy h1 em{font-style:normal;color:var(--gold-deep)}
+.st-copy .lead{max-width:560px}
+.st-facts{display:flex;flex-wrap:wrap;gap:16px 36px;padding-top:18px;border-top:1px solid var(--line);margin-top:6px}
+.st-facts div{font-size:14px;color:var(--soft)}
+.st-facts b{display:block;font-size:30px;line-height:1.1;color:var(--navy);letter-spacing:-.5px}
+.st-video{flex:0 1 320px;margin:0 auto}
+.st-video .vbox{aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(15,36,64,.22);background:var(--navy-deep)}
+.st-video .yt{height:100%;border-radius:0}
+.st-video iframe{width:100%;height:100%;border:0;display:block}
+.st-video .cap{margin-top:12px;font-size:14px;color:var(--soft);text-align:center}
+.st-video .cap b{display:block;color:var(--navy);font-size:15px}
+
+/* tombstones */
+.ts-sec{padding:72px 0 56px;background:var(--cream)}
+.ts-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:36px}
+.ts-head p{font-size:17px;color:var(--soft);max-width:620px}
+.ts-rail{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.ts-track{display:flex;gap:20px;width:max-content;padding:8px 0 16px;animation:ts-drift 70s linear infinite}
+.ts-rail:hover .ts-track,.ts-rail:focus-within .ts-track{animation-play-state:paused}
+@keyframes ts-drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 10px))}}
+.ts{flex:0 0 260px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(15,36,64,.06);transition:transform .2s,box-shadow .2s}
+.ts:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,36,64,.14)}
+.ts-tag{display:flex;white-space:nowrap;justify-content:space-between;align-items:center;gap:8px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;padding:8px 14px}
+.ts.sell .ts-tag{background:var(--gold-deep)}
+.ts-badge{background:var(--cream);color:var(--navy);border-radius:999px;padding:2px 8px;font-size:10px;letter-spacing:.8px}
+.ts-logo{height:104px;display:flex;align-items:center;justify-content:center;padding:18px 22px;border-bottom:1px solid #f0eadf}
+.ts-logo img{max-height:64px;max-width:100%;width:auto;object-fit:contain}
+.ts-wordmark{font-size:19px;font-weight:700;line-height:1.15;color:var(--navy);text-align:center}
+.ts-meta{padding:14px 16px 0;text-align:center}
+.ts-meta b{display:block;font-size:15px;line-height:1.25;color:var(--ink)}
+.ts-meta span{display:block;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.ts-by{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px;min-height:62px}
+.ts-by small{font-size:12px;color:var(--muted)}
+.ts-by img{max-height:32px;max-width:120px;width:auto;object-fit:contain}
+.ts-val{margin-top:auto;border-top:1px solid #f0eadf;padding:10px 16px;text-align:center;font-size:14px;font-weight:700;color:var(--navy)}
+.ts-note{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ts-track{animation:none}.ts-rail{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ts-track [aria-hidden="true"]{display:none}}
+
+/* tiles */
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:32px}
+.st-tile{display:flex;flex-direction:column;gap:12px;padding:30px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);transition:transform .15s,border-color .15s}
+.st-tile:hover{transform:translateY(-3px);border-color:var(--gold);color:var(--ink)}
+.st-tile .num{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep)}
+.st-tile h3{font-size:24px;line-height:1.2;color:var(--navy)}
+.st-tile p{font-size:16px;color:var(--soft)}
+.st-tile .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy)}
+.st-tile.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.st-tile.primary h3{color:#fff}.st-tile.primary p{color:rgba(255,255,255,.86)}.st-tile.primary .num{color:var(--gold)}.st-tile.primary .go{color:var(--cream)}
+
+/* about + steps */
+.st-about{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:center}
+.st-about img{width:180px;height:180px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:4px solid var(--cream)}
+.st-about .txt{flex:1 1 420px;display:flex;flex-direction:column;gap:14px}
+.st-about ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.st-about li{font-size:17px;color:var(--soft);padding-left:22px;position:relative}
+.st-about li:before{content:"";position:absolute;left:0;top:10px;width:10px;height:2px;background:var(--gold)}
+.st-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:28px}
+.st-steps div{border-top:2px solid var(--navy);padding-top:16px}
+.st-steps b{display:block;font-size:40px;line-height:1;color:var(--gold-deep);margin-bottom:10px}
+.st-steps h3{font-size:20px;color:var(--navy);margin-bottom:6px}
+.st-steps p{font-size:16px;color:var(--soft)}
+
+/* follow-along booking button */
+.st-float{position:fixed;right:24px;bottom:24px;z-index:50;box-shadow:0 10px 30px rgba(15,36,64,.3);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.st-float.on{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .st-hero{padding:32px 0 48px}
+  .st-float{left:16px;right:16px;bottom:16px}
+  .ts{flex-basis:240px}
+  .ts-tag{padding:8px 10px;letter-spacing:1px}
+  .st-video{flex-basis:240px;max-width:240px}
+  .st-tile{padding:24px}
+  .st-about img{width:120px;height:120px}
+}
+</style>
+</head>
+<body data-nopop>
+
+<header class="site-header light">
+  <div class="wrap">
+    <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/sell-side-advisory/">Sell Your Business</a>
+      <a href="/industries/">Industries</a>
+      <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
+      <a href="/blog/">Insights</a>
+      <a href="https://resources.drftadvisory.com/">Resources</a>
+      <a href="/about/">About</a>
+      <a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A Call</a>
+    </nav>
+  </div>
+</header>
+
+<section class="st-hero" id="top">
+  <div class="wrap">
+    <div class="st-copy">
+      <div class="eyebrow">Thanks For Taking Our Call</div>
+      <h1>DRFT Advisory, <em>In Two Minutes.</em></h1>
+      <p class="lead">We help owners of industrial and service businesses sell to the right buyer, at the right price. Watch the short intro from Chris, then look around. Everything on this page is free to use, whether you are selling next year or just curious.</p>
+      <div class="actions">
+        <a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A 15-Minute Call</a>
+        <a class="btn btn-ghost" href="/business-valuation/">Get A Confidential Valuation</a>
+      </div>
+      <div class="st-facts">
+        <div><b>40+</b>M&amp;A transactions closed</div>
+        <div><b>$10Bn+</b>in deal value</div>
+        <div><b>688</b>deals tracked in 2026</div>
+        <div><b>16</b>industries covered</div>
+      </div>
+    </div>
+    <div class="st-video">
+      <div class="vbox"><button type="button" class="yt yt-short" data-yt="nxAN681X_o8" data-title="Meet Chris Mahder" aria-label="Play video: Meet Chris Mahder"><img src="https://i.ytimg.com/vi/nxAN681X_o8/hqdefault.jpg" alt=""><span class="yt-play" aria-hidden="true"></span></button></div>
+      <div class="cap"><b>&#9654; Meet Chris Mahder</b>Managing Partner, DRFT Advisory</div>
+    </div>
+  </div>
+</section>
+
+<section class="ts-sec" aria-labelledby="ts-h">
+  <div class="wrap ts-head">
+    <div class="eyebrow">Transaction Experience</div>
+    <h2 class="h2" id="ts-h">Deals We&#x27;ve Closed</h2>
+    <p>A selection of the 40+ transactions Chris has closed, on both sides of the table, from portable sanitation and diesel repair to multi-billion-dollar building products deals.</p>
+  </div>
+  <div class="ts-rail">
+    <div class="ts-track" id="ts-track">
+<article class="ts sell">
+  <div class="ts-tag"><span>Sell-Side &middot; 2026</span><span class="ts-badge">Repeat Client</span></div>
+  <div class="ts-logo"><span class="ts-wordmark">Sumner County Truck &amp; Trailer Repair</span></div>
+  <div class="ts-meta"><span>Diesel Repair</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/gritworks.webp" alt="Gritworks Diesel Repair" loading="lazy"></div>
+  <div class="ts-val">Undisclosed</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2024</span><span class="ts-badge">Repeat Client</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/maxwell-septic.webp" alt="Maxwell Septic" loading="lazy"></div>
+  <div class="ts-meta"><b>Maxwell Septic</b><span>Septic Services</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/fusionsite.webp" alt="FusionSite" loading="lazy"></div>
+  <div class="ts-val">Undisclosed</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2025</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/sarabias.webp" alt="Sarabia&#x27;s" loading="lazy"></div>
+  <div class="ts-meta"><b>Sarabia&#x27;s</b><span>Portable Sanitation</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/fusionsite.webp" alt="FusionSite" loading="lazy"></div>
+  <div class="ts-val">Undisclosed</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2025</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/event-solutions.webp" alt="Event Solutions" loading="lazy"></div>
+  <div class="ts-meta"><b>Event Solutions</b><span>Restroom Trailers</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/fusionsite.webp" alt="FusionSite" loading="lazy"></div>
+  <div class="ts-val">Undisclosed</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2025</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/a1-porta-potty.webp" alt="A1 Porta Potty" loading="lazy"></div>
+  <div class="ts-meta"><b>A1 Porta Potty</b><span>Portable Sanitation</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/fusionsite.webp" alt="FusionSite" loading="lazy"></div>
+  <div class="ts-val">Undisclosed</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2025</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/rent-a-can.webp" alt="Rent-A-Can Site Services" loading="lazy"></div>
+  <div class="ts-meta"><b>Rent-A-Can Site Services</b><span>Site Services</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/fusionsite.webp" alt="FusionSite" loading="lazy"></div>
+  <div class="ts-val">Undisclosed</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2022</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/cornerstone.webp" alt="Cornerstone Building Brands" loading="lazy"></div>
+  <div class="ts-meta"><b>Cornerstone Building Brands</b><span>Building Products</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/cdr.webp" alt="CD&amp;R" loading="lazy"></div>
+  <div class="ts-val">$5.8Bn</div>
+</article>
+<article class="ts sell">
+  <div class="ts-tag"><span>Sell-Side &middot; 2022</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/barrette.webp" alt="Barrette Outdoor Living" loading="lazy"></div>
+  <div class="ts-meta"><b>Barrette Outdoor Living</b><span>Outdoor Living Products</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/crh.webp" alt="CRH" loading="lazy"></div>
+  <div class="ts-val">$1.9Bn</div>
+</article>
+<article class="ts">
+  <div class="ts-tag"><span>Buy-Side &middot; 2021</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/aquacentral.webp" alt="AquaCentral" loading="lazy"></div>
+  <div class="ts-meta"><b>AquaCentral</b><span>Pool Supply Distribution</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/srs.webp" alt="SRS Distribution" loading="lazy"></div>
+  <div class="ts-val">$1.3Bn</div>
+</article>
+<article class="ts sell">
+  <div class="ts-tag"><span>Sell-Side &middot; 2021</span></div>
+  <div class="ts-logo"><img src="/assets/img/deals/diversitech.webp" alt="DiversiTech" loading="lazy"></div>
+  <div class="ts-meta"><b>DiversiTech</b><span>HVAC Components</span></div>
+  <div class="ts-by"><small>Acquired by</small><img src="/assets/img/deals/partners-group.webp" alt="Partners Group" loading="lazy"></div>
+  <div class="ts-val">$2.2Bn</div>
+</article>
+    </div>
+  </div>
+  <div class="wrap"><p class="ts-note">Includes transactions completed at prior firms. Maxwell Septic&#x27;s owners later hired Chris to sell Sumner County Truck &amp; Trailer Repair.</p></div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Look Around</div>
+    <h2 class="h2" style="margin-top:12px">Start Wherever Makes Sense</h2>
+    <div class="st-tiles">
+      <a class="st-tile primary" href="/sell-side-advisory/"><span class="num">01 &middot; Selling</span><h3>Sell-Side Advisory</h3><p>Thinking about selling in the next year or two? We run a confidential process, bring the right buyers to the table and negotiate for you through closing.</p><span class="go">How a sale works &rarr;</span></a>
+      <a class="st-tile" href="/business-valuation/"><span class="num">02 &middot; Value</span><h3>Confidential Valuation</h3><p>Answer a few questions about your business and get a range for what it could be worth today. No obligation.</p><span class="go">Get your range &rarr;</span></a>
+      <a class="st-tile" href="/exit-readiness/"><span class="num">03 &middot; Not Ready Yet</span><h3>Exit Readiness</h3><p>Work with Chris for three months at $500 a month to get your numbers and story buyer-ready. If you hire us later, the fees are credited.</p><span class="go">See the program &rarr;</span></a>
+      <a class="st-tile" href="https://deals.drftadvisory.com/"><span class="num">04 &middot; Who&#x27;s Buying</span><h3>DRFT Deal Tracker</h3><p>688 deals announced in 2026 across 16 industries, with 322 active buyers. See who is buying businesses like yours, and where.</p><span class="go">Open the tracker &rarr;</span></a>
+      <a class="st-tile" href="https://resources.drftadvisory.com/"><span class="num">05 &middot; Learn</span><h3>Free Videos &amp; Templates</h3><p>Short videos on how a buyer reads your P&amp;L, how to get to Adj. EBITDA and which add-backs hold up. Plus Excel templates for your own numbers.</p><span class="go">Watch the series &rarr;</span></a>
+      <a class="st-tile" href="/blog/"><span class="num">06 &middot; Insights</span><h3>Deal Write-Ups</h3><p>Our take on recent acquisitions in your industry: who bought whom, and why it matters to owners thinking about a sale.</p><span class="go">Read the latest &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="st-about">
+      <img src="/assets/img/chris-mahder.jpg" alt="Chris Mahder" loading="lazy">
+      <div class="txt">
+        <div class="eyebrow">Who You&#x27;ll Talk To</div>
+        <h2 class="h3" style="font-size:30px;color:var(--navy)">Chris Mahder, Managing Partner</h2>
+        <ul>
+          <li>7+ years in banking, including M&amp;A at Barclays covering building products and industrials</li>
+          <li>About three years as VP of M&amp;A at FusionSite, buying founder-owned businesses</li>
+          <li>Has sat on the buyer&#x27;s side of the table, and knows what buyers pay for</li>
+          <li>Duke University, Fuqua School of Business</li>
+        </ul>
+        <a class="link" href="/chris-mahder/" style="font-weight:600">Full background &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:64px">
+  <div class="wrap">
+    <div class="eyebrow">What Happens Next</div>
+    <h2 class="h2" style="margin-top:12px">No Pressure, No Commitment</h2>
+    <div class="st-steps">
+      <div><b>1</b><h3>A 15-minute call</h3><p>Tell us about your business and what you are thinking. We will be straight with you about whether we can help.</p></div>
+      <div><b>2</b><h3>A look at your market</h3><p>We show you who has been buying in your industry and region, and a rough range for what your business could be worth.</p></div>
+      <div><b>3</b><h3>You decide the timing</h3><p>Sell now, prepare for later or do nothing at all. It is your call, and the first conversation is free.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta on-navy">
+  <div class="wrap">
+    <div style="flex:1 1 520px"><h2>Let&#x27;s Find 15 Minutes.</h2><p class="lead" style="margin-top:14px">Pick a time that works, or call Chris directly.</p></div>
+    <div class="side">
+      <a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A Call</a>
+      <a class="btn btn-ghost" href="tel:6155415243">(615) 541-5243</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer on-navy">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <img src="/assets/img/drft-logo-white.png" alt="DRFT Advisory" width="218" height="32">
+        <div style="color:rgba(255,255,255,.85);max-width:340px">M&amp;A advisory for owners of industrial and service businesses.</div>
+        <div><a href="tel:6155415243">(615) 541-5243</a> &middot; <a href="mailto:chris@drftadvisory.com">chris@drftadvisory.com</a></div>
+      </div>
+      <div class="col"><b>Sell Your Business</b><a href="/sell-side-advisory/">Sell-Side Advisory</a><a href="/exit-readiness/">Exit Readiness</a><a href="/business-valuation/">Confidential Valuation</a><a href="/buy-side-advisory/">For Buyers</a></div>
+      <div class="col"><b>Industries</b><a href="/industries/#building-products">Building Products</a><a href="/industries/#home-and-trade-services">Home And Trade Services</a><a href="/industries/#commercial-and-site-services">Commercial And Site Services</a><a href="/industries/#specialty-distribution">Specialty Distribution</a></div>
+      <div class="col"><b>Insights</b><a href="https://deals.drftadvisory.com/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/deal-notes/">DRFT Deal Notes</a><a href="/industry-maps/">Industry Maps</a><a href="https://resources.drftadvisory.com/">Resources</a></div>
+      <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/referral-partners/">Referral Partners</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
+    </div>
+    <div class="legal">&copy; 2026 DRFT Biz Advisory LLC. All rights reserved. Not investment, legal or tax advice. Transactions shown include deals completed at prior firms. Deal data updated December 14, 2026.</div>
+    <div class="legal">DRFT Biz Advisory LLC ("DRFT Advisory") is not a registered broker-dealer or investment adviser and is not a member of FINRA or SIPC. DRFT Advisory provides M&amp;A advisory services solely in connection with the transfer of ownership of eligible privately held companies, in reliance on the federal M&amp;A broker exemption under Section 15(b)(13) of the Securities Exchange Act of 1934. Nothing on this website is an offer to sell or a solicitation of an offer to buy any security, or constitutes investment, legal, tax or accounting advice.</div>
+  </div>
+</footer>
+
+<a class="btn st-float" id="st-float" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A 15-Minute Call</a>
+
+<script>
+(function () {
+  // Duplicate the tombstones once so the strip loops without a gap.
+  var t = document.getElementById("ts-track");
+  [].slice.call(t.children).forEach(function (c) {
+    var k = c.cloneNode(true); k.setAttribute("aria-hidden", "true");
+    [].forEach.call(k.querySelectorAll("img"), function (i) { i.alt = ""; });
+    t.appendChild(k);
+  });
+  // Show the booking button once the hero has scrolled away.
+  var f = document.getElementById("st-float"), hero = document.getElementById("top");
+  function chk() { f.classList.toggle("on", hero.getBoundingClientRect().bottom < 0); }
+  window.addEventListener("scroll", chk, { passive: true }); chk();
+})();
+</script>
+<script src="/assets/js/video.js" defer></script>
+</body>
+</html>
