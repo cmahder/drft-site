@@ -96,7 +96,7 @@ def page(title, desc, body, path, active="Industries", nopop=False, bare=False):
       <div class="col"><b>Sell Your Business</b><a href="/sell-side-advisory/">Sell-Side Advisory</a><a href="/exit-readiness/">Exit Readiness</a><a href="/business-valuation/">Confidential Valuation</a><a href="/buy-side-advisory/">For Buyers</a></div>
       <div class="col"><b>Industries</b>{"".join(f'<a href="/industries/#{slugify(g)}">{g}</a>' for g, _ in GROUPS)}</div>
       <div class="col"><b>Insights</b><a href="/deal-tracker/">Deal Tracker</a><a href="/blog/">Deal Write-Ups</a><a href="/deal-notes/">DRFT Deal Notes</a><a href="/industry-maps/">Industry Maps</a><a href="/resources/">Resources</a></div>
-      <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/referral-partners/">Referral Partners</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
+      <div class="col"><b>About</b><a href="/about/">DRFT Advisory</a><a href="/chris-mahder/">Chris Mahder</a><a href="/referral-partners/">Referral Partners</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="https://www.linkedin.com/in/christopher-mahder-18b94654/">LinkedIn</a></div>
     </div>
     <div class="legal">&copy; {YEAR} DRFT Biz Advisory LLC. All rights reserved. Not investment, legal or tax advice. Deal data updated {UPDATED}; deals are US acquisitions announced in {YEAR}, from company press releases and trade press.</div>
   </div>
@@ -715,11 +715,45 @@ PROGRAM = """<div class="program" style="margin:8px 0 20px"><div><div class="pri
 <ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul></div>"""
 
 
+def privacy_page():
+    """Same policy text as deals.drftadvisory.com/privacy/."""
+    secs = """<section class="section tight"><div class="wrap narrow"><div class="prose">
+<p>DRFT Biz Advisory LLC, doing business as DRFT Advisory ("DRFT," "we," "us"), respects your privacy. This policy explains what we collect, how we use it and the choices you have. It applies to drftadvisory.com, deals.drftadvisory.com, our online forms and our lead forms on Facebook and Instagram.</p>
+<h2>What We Collect</h2>
+<ul><li>Information you give us: your name, email, phone number, company, industry, state, and details about your business such as sales range and sale timing.</li>
+<li>Information collected automatically: pages visited, device and browser type, and referring links, gathered through cookies and the Meta pixel.</li></ul>
+<h2>How We Use It</h2>
+<ul><li>To respond to your request, schedule calls and assess whether our services fit your business.</li>
+<li>To send the materials you asked for, such as buyer lists, valuations and scorecards.</li>
+<li>To follow up about DRFT services. You can opt out at any time.</li>
+<li>To measure and improve our website and advertising.</li></ul>
+<h2>How We Share It</h2>
+<ul><li>We do not sell your personal information.</li>
+<li>We do not share your business information with buyers or investors without your permission.</li>
+<li>We use service providers to run our forms, website, scheduling, email and advertising, including Meta, Netlify, Tally and Calendly. They process information on our behalf under their own privacy terms.</li>
+<li>We may disclose information if required by law.</li></ul>
+<h2>Cookies and Advertising</h2>
+<p>We use the Meta pixel to understand how visitors use our site and to show relevant ads on Facebook and Instagram. You can limit this through your browser settings and your Meta ad preferences.</p>
+<h2>Retention and Security</h2>
+<p>We keep your information for as long as needed for the purposes above and take reasonable steps to protect it. No method of storage or transmission is completely secure.</p>
+<h2>Your Choices</h2>
+<p>To access, correct or delete your information, or to stop receiving emails from us, contact <a href="mailto:chris@drftadvisory.com">chris@drftadvisory.com</a>.</p>
+<h2>Children</h2>
+<p>Our services are for business owners and are not directed to anyone under 18.</p>
+<h2>Changes</h2>
+<p>We may update this policy and will post the new effective date here.</p>
+<h2>Contact</h2>
+<p>DRFT Advisory · <a href="mailto:chris@drftadvisory.com">chris@drftadvisory.com</a></p>
+</div></div></section>"""
+    return simple_page("/privacy/", "Privacy Policy | DRFT Advisory", "How DRFT Advisory collects, uses and shares information from its website and forms.", "Privacy",
+                       "DRFT Advisory Privacy Policy", "Effective December 15, 2026", secs, active="About", nopop=True)
+
+
 def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
     write("/deal-tracker", deal_tracker_page(all_stats_list, all_deals, tracker_posts))
-    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/referral-partners", referral_page())
+    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/referral-partners", referral_page()); write("/privacy", privacy_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
