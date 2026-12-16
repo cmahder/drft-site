@@ -17,3 +17,4 @@ The DRFT Advisory site, live at drftadvisory.com (www redirects to it). preview.
 
 - Resources (video series and templates) live at resources.drftadvisory.com (repo cmahder/drft-resources); this site links to it from the menu, footer, home page and service pages, and /resources redirects there.
 - The deal tracker lives at deals.drftadvisory.com (repo cmahder/drft-deal-pages). This site links to it from the menu, footer, home page band, every industry page and every write-up; /deal-tracker and /deals redirect there. Industry pages here are summaries built from the same data, so rebuild after big tracker updates.
+- Videos: `videos.py` lists the YouTube videos placed on the Business Valuation, Exit Readiness, Sell-Side Advisory, Fire & Life Safety and About pages (the home page video is in index.html). Players load YouTube only when clicked (`assets/js/video.js`).

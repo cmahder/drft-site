@@ -884,6 +884,20 @@ def main():
     (HERE / "thanks").mkdir(exist_ok=True); (HERE / "thanks" / "index.html").write_text(thanks())
     build_content({i[0]: st for i, st in all_stats})
     build_extra(all_stats, all_deals, posts)
+    import videos
+    for rel, items in videos.PLACEMENTS.items():
+        f = HERE / rel; t = f.read_text()
+        for heading, where, block in items:
+            t, ok = videos.place(t, heading, block, where)
+            if not ok: print("VIDEO SPOT NOT FOUND:", rel, heading)
+        f.write_text(t.replace("</body>", '<script src="/assets/js/video.js" defer></script>\n</body>', 1))
+    about = HERE / "about" / "index.html"; t = about.read_text()
+    fig = '<figure><img src="/assets/img/chris-mahder.jpg" loading="lazy" alt="Chris Mahder, Managing Partner at DRFT Advisory"></figure>'
+    if fig in t:
+        vid = videos.player(*videos.INTRO, short=True)
+        t = t.replace(fig, f'<div class="vabout">{fig}<div>{vid}<div class="vabout-cap">&#9654; Meet Chris Mahder</div></div></div>', 1)
+        about.write_text(t.replace("</body>", '<script src="/assets/js/video.js" defer></script>\n</body>', 1))
+    else: print("VIDEO SPOT NOT FOUND: about headshot")
     for f in HERE.rglob("*.html"):
         t = f.read_text()
         if 'href="/resources/' in t: f.write_text(t.replace('href="/resources/thanks/"', f'href="{RESOURCES}/thanks/"').replace('href="/resources/"', f'href="{RESOURCES}/"'))
