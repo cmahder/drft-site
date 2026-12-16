@@ -658,7 +658,37 @@ def deal_notes_page(posts):
                        actions='<a class="btn" href="https://www.linkedin.com/in/christopher-mahder-18b94654/">Follow On LinkedIn</a><a class="btn btn-ghost" href="/blog/">All Write-Ups</a>')
 
 
+# The video series, templates and download form are the same as resources.drftadvisory.com.
+VIDEOS = [(1, "Presentation Matters", "J5BtTLE_W2E", "part1.jpg", "Same numbers, presented two ways. Why a clean P&L and revenue chart shape a buyer's first impression."),
+          (2, "How A Buyer Reads Your P&L", "PDeTEc0o1l8", "part2.jpg", "The questions a buyer asks, line by line, before they ever talk about price."),
+          (3, "From Net Income To Adj. EBITDA", "4rjru8O52b0", "", "The most important number in a sale, and how Dummy Plumbing Co. finds $254k its P&L doesn't show."),
+          (4, "Personal Add-Backs", "", "", "The truck, the kitchen remodel, the trip to Italy: which personal costs a buyer will actually believe."),
+          (5, "Owner Comp And Rent", "", "", "Resetting your pay and your rent to market, and why both can cut either way."),
+          (6, "One-Time Items", "", "", "When a big, ugly expense really was one-time, and when a buyer won't agree."),
+          (7, "Non-Operating Items", "", "", "Why good news like an insurance payout comes out of Adj. EBITDA."),
+          (8, "What Makes It Worth More", "", "", "Same earnings, a million dollars apart. The eight drivers behind your multiple.")]
+DUMMY_NOTE = "Dummy Plumbing Co. is a fictional company and all figures are illustrative. These videos and templates are educational and are not a valuation, offer, or accounting, tax, legal or investment advice."
+
+
 def resources_page():
+    vids = ""
+    for part, title, yt, img, blurb in VIDEOS:
+        if yt:
+            media = f'<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{yt}" title="{e(title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+        else:
+            inner = f'<img src="/assets/img/resources/{img}" alt="">' if img else f'<p class="ph"><b>PART {part}</b>{e(title)}</p>'
+            media = f'<div class="vframe soon">{inner}<span>Coming soon</span></div>'
+        vids += f'<article class="vid">{media}<p class="part">PART {part}</p><h3>{e(title)}</h3><p>{e(blurb)}</p></article>'
+    form = """<form class="form stack" name="resources-download" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/resources/thanks/">
+<input type="hidden" name="form-name" value="resources-download">
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field wide"><label for="r-name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
+<div class="field wide"><label for="r-email">Email</label><input id="r-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="r-co">Company</label><input id="r-co" name="company" autocomplete="organization"></div>
+<div class="field wide"><label for="r-timing">Thinking about selling?</label><select id="r-timing" name="timing"><option value="">Choose one</option><option>In the next 12 months</option><option>In 1 to 3 years</option><option>3+ years out</option><option>Just learning</option></select></div>
+<button class="btn" type="submit">Get The Templates</button>
+<p style="font-size:14px;color:var(--soft);margin:0;flex:1 1 100%">We'll only use this to send you DRFT Advisory resources. No spam. <a href="/privacy/">Privacy Policy</a>.</p>
+</form>"""
     items = [("Deal Tracker", f"Who is buying in {len(dp.INDUSTRIES)} industries: the most active buyers, where they are buying and the latest deals.", "/deal-tracker/", "Open the tracker"),
              ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "/exit-readiness-scorecard/", "Take the scorecard"),
              ("Confidential Valuation", "A confidential, high-level valuation based on how buyers in your industry price deals. No cost, no obligation.", "/business-valuation/", "Start my free valuation"),
@@ -666,10 +696,33 @@ def resources_page():
              ("DRFT Deal Notes", "A roundup of announced deals across the industries we cover, with our take.", "/deal-notes/", "Read the latest"),
              ("Deal Write-Ups", "Perspectives on selling your business, what buyers look for, and how to maximize value when the time comes.", "/blog/", "Read the write-ups")]
     cards = "".join(f'<a class="icard" href="{u}"><b>{e(t)}</b><span class="take">{e(d)}</span><span class="go">{e(g)} &rarr;</span></a>' for t, d, u, g in items)
-    secs = f"""<section class="section tight"><div class="wrap"><div class="icards">{cards}</div></div></section>
-<section class="section tight"><div class="wrap"><div class="prose"><h2 class="h3">Videos</h2><p>Video content is coming soon. In the meantime, explore our written insights or get in touch.</p></div></div></section>"""
-    return simple_page("/resources/", "Resources For Business Owners | DRFT Advisory", "Free tools and reading for owners thinking about a sale: deal tracker, exit readiness scorecard, valuation, industry maps and deal write-ups.",
-                       "Resources", "Tools And Reading For Owners", "Free tools and reading for owners thinking about a sale, now or in a few years.", secs)
+    secs = f"""<section class="section tight" id="videos"><div class="wrap"><h2 class="h3">The Series</h2><p class="lead" style="font-size:17px;margin:8px 0 24px">Watch in order. Each part is a few minutes long.</p><div class="vgrid">{vids}</div></div></section>
+<section class="section tight" id="downloads" style="background:var(--cream);padding:64px 0;margin-top:64px"><div class="wrap two">
+  <div><h2 class="h3">Free Templates</h2><p class="lead" style="font-size:17px">Enter your name and email and we'll take you straight to the downloads.</p>
+  <ul class="files"><li><b>Adj. EBITDA Calculator</b><span>Walk your P&amp;L from Net Income to EBITDA to Adj. EBITDA. Blank version plus one pre-filled with Dummy Plumbing Co.</span></li>
+  <li><b>Worked examples</b><span>Dummy Plumbing Co.'s personal add-backs and owner comp and rent files from Parts 4 and 5.</span></li>
+  <li class="soon"><b>Value Drivers Scorecard</b><span>Score your business on the eight things buyers use to set your multiple. Coming with Part 8.</span></li></ul></div>
+  <div>{form}</div>
+</div></section>
+<section class="section tight" style="padding-top:64px"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">More Tools And Reading</h2><div class="icards">{cards}</div>
+<p style="font-size:14px;color:var(--soft);margin:28px 0 0;max-width:860px">{DUMMY_NOTE}</p></div></section>"""
+    return simple_page("/resources/", "Getting Your P&L Ready | DRFT Advisory Resources", "Free videos and Excel templates from DRFT Advisory to help business owners get their P&L ready for a sale, from Net Income to Adj. EBITDA.",
+                       "Free Video Series + Templates", "Getting Your P&amp;L Ready",
+                       "Short videos for business owners thinking about selling. Learn how a buyer reads your P&amp;L, how to get from Net Income to Adj. EBITDA, and which add-backs will hold up. Every example uses Dummy Plumbing Co., a fictional $5.0mm plumbing company.",
+                       secs, actions='<a class="btn" href="#downloads">Get The Free Templates</a>')
+
+
+def resources_thanks():
+    files = [("DRFT-Adj-EBITDA-Calculator-Blank.xlsx", "Adj. EBITDA Calculator (blank)", "Excel · your numbers, from Net Income to Adj. EBITDA"),
+             ("DRFT-Adj-EBITDA-Calculator-Example.xlsx", "Adj. EBITDA Calculator (Dummy Plumbing Co. example)", "Excel · the version used in Part 3"),
+             ("Example-Personal-Add-Backs.xlsx", "Worked example: personal add-backs", "Excel · from Part 4"),
+             ("Example-Owner-Comp-and-Rent.xlsx", "Worked example: owner comp and rent", "Excel · from Part 5")]
+    dl = "".join(f'<a class="icard" href="/downloads/{f}" download><b style="font-size:18px">{e(t)}</b><span class="take">{e(d)}</span><span class="go">Download &darr;</span></a>' for f, t, d in files)
+    secs = f"""<section class="section tight"><div class="wrap"><div class="icards">{dl}</div>
+<p style="margin:28px 0 8px">Not sure which of your add-backs will hold up? <a href="{BOOK}">Book a free 15-minute call</a>.</p><p><a href="/resources/">&larr; Back to the videos</a></p>
+<p style="font-size:14px;color:var(--soft);margin:20px 0 0;max-width:860px">Dummy Plumbing Co. is a fictional company and all figures are illustrative. Educational only; not a valuation, offer, or accounting, tax, legal or investment advice.</p></div></section>"""
+    return simple_page("/resources/thanks/", "Your Templates | DRFT Advisory Resources", "Download the DRFT Advisory templates.", "Thanks", "Here Are Your Templates",
+                       "Start with the pre-filled calculator to see how it works, then type your own numbers over the blue cells in the blank one.", secs, nopop=True)
 
 
 def referral_page():
@@ -762,7 +815,7 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
     write("/deal-tracker", deal_tracker_page(all_stats_list, all_deals, tracker_posts))
-    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
+    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/resources/thanks", resources_thanks()); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
