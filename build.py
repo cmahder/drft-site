@@ -312,6 +312,7 @@ def fix(inner):
     """Rewrite links and image addresses inside a fragment."""
     def href(m):
         h = m.group(1)
+        if h.startswith("https://forms.drftadvisory.com/exit-readiness"): h = "/exit-readiness-scorecard/"
         if h in ("#contact", "/#contact"): h = "/contact/"
         elif h.startswith("/") and not h.startswith("//"):
             path, sep, frag = h.partition("#")
@@ -659,7 +660,7 @@ def deal_notes_page(posts):
 
 def resources_page():
     items = [("Deal Tracker", f"Who is buying in {len(dp.INDUSTRIES)} industries: the most active buyers, where they are buying and the latest deals.", "/deal-tracker/", "Open the tracker"),
-             ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "https://forms.drftadvisory.com/exit-readiness", "Take the scorecard"),
+             ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "/exit-readiness-scorecard/", "Take the scorecard"),
              ("Confidential Valuation", "A confidential, high-level valuation based on how buyers in your industry price deals. No cost, no obligation.", "/business-valuation/", "Start my free valuation"),
              ("Industry Maps", "Maps tracking private equity consolidation and geographic competition across industries we cover.", "/industry-maps/", "View the maps"),
              ("DRFT Deal Notes", "A roundup of announced deals across the industries we cover, with our take.", "/deal-notes/", "Read the latest"),
@@ -749,11 +750,19 @@ def privacy_page():
                        "DRFT Advisory Privacy Policy", "Effective December 15, 2026", secs, active="About", nopop=True)
 
 
+def scorecard_page():
+    import scorecard
+    return simple_page("/exit-readiness-scorecard/", "Exit Readiness Scorecard | DRFT Advisory", "Answer a few quick questions and get your Exit Readiness Score out of 100, plus where buyers would see risk.",
+                       "Exit Readiness Scorecard", "What Would Buyers Think Of Your Business?",
+                       "Answer a few quick questions and get your Exit Readiness Score out of 100, plus where buyers would see risk. About 3 minutes. Your answers are confidential and never shared.",
+                       scorecard.sections(), active="Sell Your Business", nopop=True)
+
+
 def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
     write("/deal-tracker", deal_tracker_page(all_stats_list, all_deals, tracker_posts))
-    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/referral-partners", referral_page()); write("/privacy", privacy_page())
+    write("/deal-notes", deal_notes_page(posts)); write("/resources", resources_page()); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())

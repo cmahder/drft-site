@@ -1,0 +1,136 @@
+"""Exit Readiness Scorecard as a Netlify form.
+
+Questions, answer choices, points, score bands and result copy are the same as
+the Tally form "DRFT Exit Readiness Scorecard" that this page replaces.
+Each choice is (label, points). Points of None mean the question is not scored.
+"""
+from html import escape as e
+
+BOOK = "https://calendly.com/chris-drftadvisory/drft-intro"
+
+INDUSTRIES = ["Building Products – Manufacturing", "Building Products – Roofing, Windows & Siding Distribution",
+              "Building Products – Lumber & Building Materials (LBM)", "Building Products – Installation (Roofing, Insulation, Flooring, etc.)",
+              "Distribution – Plumbing, HVAC & Electrical Supply", "Distribution – Industrial, MRO & Fasteners",
+              "Distribution – Hardscape, Landscape & Irrigation Supply", "Distribution – Other",
+              "Commercial Services – Fire & Life Safety", "Commercial Services – Equipment Rental", "Commercial Services – Diesel & Fleet Repair",
+              "Commercial Services – Site Services (Portable Restrooms, Fencing, Storage)",
+              "Home Services – HVAC", "Home Services – Plumbing", "Home Services – Electrical", "Home Services – Pest Control", "Home Services – Other",
+              "Other Industry"]
+
+STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia",
+          "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota",
+          "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina",
+          "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah",
+          "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
+
+# (step title, [(field name, question, help text, [(choice, points)])])
+STEPS = [
+    ("About Your Business", [
+        ("annual_sales", "Roughly what are your annual sales?", "",
+         [("Under $2mm", None), ("$2mm to $5mm", None), ("$5mm to $10mm", None), ("$10mm to $25mm", None), ("$25mm+", None)]),
+        ("ebitda", "Roughly what is your annual profit (EBITDA)?",
+         "Profit before interest, taxes, depreciation and amortization, plus anything personal you run through the business. A rough guess is fine.",
+         [("Under $500K", None), ("$500K to $1mm", None), ("$1mm to $3mm", None), ("$3mm+", None), ("Not sure", None)]),
+        ("sale_timing", "When might you consider selling?", "",
+         [("Within 1 year", None), ("1 to 3 years", None), ("3+ years", None), ("Just curious", None)]),
+    ]),
+    ("Financials And Revenue", [
+        ("financials", "How are your financial statements prepared?", "",
+         [("CPA-reviewed or audited for 3+ years, and they match my tax returns", 10), ("Prepared in-house, or they don't cleanly match my tax returns", 5),
+          ("Mainly just tax returns / Not sure", 0)]),
+        ("trend", "Over the last 3 years, your sales and profit have been...", "",
+         [("Growing", 10), ("Roughly flat", 5), ("Declining, or up and down", 0)]),
+        ("recurring_revenue", "What share of your revenue repeats every year?", "Contracts, regular customers, service agreements.",
+         [("Over 50%", 10), ("20% to 50%", 5), ("Under 20% / Don't know", 0)]),
+    ]),
+    ("Customers And Suppliers", [
+        ("largest_customer", "How much of your revenue comes from your largest customer?", "",
+         [("Under 10%", 10), ("10% to 25%", 5), ("Over 25%", 0)]),
+        ("supplier_dependence", "How dependent are you on your key suppliers or product lines?", "",
+         [("Diversified, and the lines would stay with the business after a sale", 10), ("Somewhat dependent, or not sure they'd stay", 5),
+          ("Heavily reliant on one supplier or line", 0)]),
+    ]),
+    ("Team And Operations", [
+        # Scored together with stay_after_sale: see RUN_STAY below.
+        ("run_without_owner", "Could the business run for a month without you?", "",
+         [("Yes, customers wouldn't notice", None), ("Yes, with a few calls from me", None), ("No", None)]),
+        ("day_to_day", "Who runs day-to-day operations?", "",
+         [("A general manager or leadership team", 10), ("A few key people, with me involved", 5), ("Mostly me", 0)]),
+        ("stay_after_sale", "Would you be willing to stay on after a sale?", "Most buyers ask the owner to help with the transition for a period after closing.",
+         [("Yes, for a year or more if needed", None), ("Yes, for a short transition (up to 6 months)", None), ("No, I want to step away at closing", None),
+          ("Not sure yet", None)]),
+        ("processes", "How are your processes and systems?", "",
+         [("Written down and run on solid software", 10), ("Some are documented", 5), ("Mostly in people's heads", 0)]),
+    ]),
+    ("Legal And Personal", [
+        ("legal", "Licenses, leases, contracts and legal matters are...", "",
+         [("All current, documented and clean", 10), ("Mostly fine, a few loose ends", 5), ("There are open issues", 0)]),
+        ("owner_alignment", "Do all owners agree on selling and timing?", "",
+         [("Yes, and I know what I need from a sale", 10), ("Somewhat, or we haven't fully discussed it", 5), ("No, or there are disagreements", 0)]),
+    ]),
+]
+
+# Points for "run without you" (row) by "stay on after a sale" (column), in the order the choices are listed above.
+RUN_STAY = [[10, 10, 10, 10], [10, 8, 5, 6], [7, 4, 0, 2]]
+
+BANDS = [(80, "Ready", "Your business should hold up well in front of buyers. Next steps: get a current valuation, think about timing, and consider a quality of earnings report before going to market."),
+         (60, "Nearly ready", "You're close, but a few gaps could lower your price or slow a deal. Start with your weakest area. Most owners in this range are 6 to 18 months from being market-ready."),
+         (40, "Work to do", "Buyers would likely discount for risk or ask for an earnout. Focus on clean financials and building a team that runs the business without you. Plan on 1 to 3 years of preparation for the best outcome."),
+         (0, "Early stage", "Selling today would likely leave money on the table. Start with clean, accountant-prepared financials and a plan to reduce how much the business depends on you.")]
+
+FORM = "exit-readiness-scorecard"
+
+
+def _question(name, q, help_text, choices):
+    opts = "".join(f'<label class="sc-opt"><input type="radio" name="{name}" value="{e(c)}" required'
+                   f'{"" if p is None else f" data-p={p}"}><span>{e(c)}</span></label>' for c, p in choices)
+    return f'<fieldset class="sc-q"><legend>{e(q)}</legend>{f"<p class=sc-help>{e(help_text)}</p>" if help_text else ""}<div class="sc-opts">{opts}</div></fieldset>'
+
+
+def sections():
+    total = len(STEPS) + 1
+    steps = []
+    for i, (title, qs) in enumerate(STEPS):
+        first = ""
+        if i == 0:
+            first = (f'<div class="sc-q"><label class="sc-label" for="sc-industry">What does your company do?</label><select id="sc-industry" name="industry" required>'
+                     f'<option value="">Select one</option>{"".join(f"<option>{e(x)}</option>" for x in INDUSTRIES)}</select></div>')
+        back = '<button class="btn btn-ghost" type="button" data-back>Back</button>' if i else ""
+        steps.append(f'<section class="sc-step" data-step{"" if i == 0 else " hidden"}><p class="sc-count">Step {i + 1} of {total}</p><h2 class="h3">{e(title)}</h2>'
+                     f'{first}{"".join(_question(*q) for q in qs)}<div class="sc-nav">{back}<button class="btn" type="button" data-next>Next</button></div></section>')
+    contact = f"""<section class="sc-step" data-step hidden><p class="sc-count">Step {total} of {total}</p><h2 class="h3">Where Should We Send Your Score?</h2>
+<p class="sc-help"><b>Your score is ready.</b> Tell us where to send it. Your results are confidential.</p>
+<div class="sc-fields">
+<div class="field"><label for="sc-first">First name</label><input id="sc-first" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="sc-last">Last name</label><input id="sc-last" name="last_name" required autocomplete="family-name"></div>
+<div class="field"><label for="sc-co">Company name</label><input id="sc-co" name="company" required autocomplete="organization"></div>
+<div class="field"><label for="sc-email">Email</label><input id="sc-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field"><label for="sc-phone">Phone (optional)</label><input id="sc-phone" type="tel" name="phone" autocomplete="tel"></div>
+<div class="field"><label for="sc-state">State</label><select id="sc-state" name="state" required><option value="">Select your state</option>{"".join(f"<option>{e(x)}</option>" for x in STATES)}</select></div>
+</div>
+<p class="sc-help">Your answers go to DRFT Advisory only. <a href="/privacy/">Privacy Policy</a>.</p>
+<div class="sc-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn" type="submit">See My Score</button></div></section>"""
+    hidden = "".join(f'<input type="hidden" name="{n}">' for n in ("score", "band", "qualified", "utm_source", "utm_campaign", "utm_content"))
+    bands = "".join(f'<template data-band="{lo}" data-name="{e(n)}">{e(m)}</template>' for lo, n, m in BANDS)
+    return f"""<section class="section tight"><div class="wrap narrow">
+<form class="sc" id="scorecard" name="{FORM}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/" data-run-stay="{e(str(RUN_STAY))}" novalidate>
+<input type="hidden" name="form-name" value="{FORM}">{hidden}
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="sc-bar" aria-hidden="true"><i></i></div>
+{"".join(steps)}{contact}
+<p class="sc-error" role="alert" hidden>Please answer each question on this step.</p>
+</form>
+{bands}
+<div class="sc-result" id="sc-result" hidden tabindex="-1">
+<div class="eyebrow">Your Exit Readiness Score</div>
+<div class="sc-score"><b id="sc-num">0</b><span>/ 100</span></div>
+<h2 class="h3" id="sc-band"></h2><p class="lead" id="sc-msg" style="font-size:18px"></p>
+<div class="sc-video"><iframe src="https://www.youtube-nocookie.com/embed/nxAN681X_o8" title="A message from Chris Mahder" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<h3 class="h3" style="font-size:22px">Want A Second Opinion?</h3>
+<p>DRFT Advisory offers a free, confidential Exit Readiness Review. We'll look at your business the way a buyer would, give you a high-level value range, and show you what would raise it. No obligation.</p>
+<p><a class="btn" href="{BOOK}">Book A Free 15-Minute Call With Chris</a></p>
+<p>Or call Chris Mahder at <a href="tel:6155415243">(615) 541-5243</a>.</p>
+<p class="sc-help">This scorecard is a general self-assessment and is not a valuation, or tax, legal or financial advice.</p>
+</div>
+</div></section>
+<script src="/assets/js/scorecard.js" defer></script>"""

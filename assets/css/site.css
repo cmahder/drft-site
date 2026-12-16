@@ -285,3 +285,20 @@ a.barrow{color:var(--ink)}
 a.barrow:hover .lab{color:var(--gold-deep)}
 td small{font-size:13px}
 th.num{white-space:nowrap}
+
+/* exit readiness scorecard */
+.sc{display:block}.sc-bar{height:6px;background:var(--track);border-radius:3px;overflow:hidden;margin:0 0 28px}.sc-bar i{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}
+.sc-count{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px}
+.sc-q{border:0;padding:0;margin:26px 0 0;min-width:0}.sc-q legend,.sc-label{display:block;font-size:18px;font-weight:600;color:var(--ink);padding:0;margin:0 0 6px}
+.sc-help{font-size:15px;color:var(--soft);margin:0 0 10px}
+.sc-opts{display:grid;gap:8px;margin-top:8px}
+.sc-opt{display:flex;align-items:flex-start;gap:12px;border:1px solid #9ca3af;border-radius:8px;padding:13px 14px;cursor:pointer;background:#fff;font-size:16px;line-height:1.4}
+.sc-opt:hover{border-color:var(--navy)}.sc-opt input{margin:3px 0 0;accent-color:var(--navy);flex:0 0 auto;width:16px;height:16px}
+.sc-opt:has(input:checked){border-color:var(--navy);background:var(--cream);box-shadow:inset 0 0 0 1px var(--navy)}
+.sc select{width:100%;border:1px solid #9ca3af;border-radius:6px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}
+.sc-fields{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 16px}.sc-fields .field{flex:1 1 260px}
+.sc-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.sc-error{color:#9b1c1c;font-weight:600;margin:16px 0 0}
+.sc-result{outline:0}.sc-score{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}.sc-score b{font-size:clamp(64px,12vw,104px);line-height:1;color:var(--navy);letter-spacing:-.03em}.sc-score span{font-size:24px;color:var(--soft);font-weight:600}
+.sc-video{position:relative;aspect-ratio:16/9;margin:26px 0;border-radius:10px;overflow:hidden;background:var(--navy-deep)}.sc-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sc-result p{margin:0 0 14px}
+.sc[hidden],.sc [hidden],.sc-result[hidden]{display:none!important}
