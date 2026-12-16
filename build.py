@@ -64,6 +64,27 @@ def navlink(href, label, active):
     return f'<a href="{href}" aria-current="page"><b>{label}</b></a>' if active == label else f'<a href="{href}">{label}</a>'
 
 
+SITE = "https://drftadvisory.com"
+NOINDEX = ("/thanks/", "/resources/thanks/", "/lp/", "/404")
+
+
+def robots_tag(path):
+    """Live site: canonical address on drftadvisory.com; thank-you, ad landing and 404 pages stay out of search."""
+    if path.startswith(NOINDEX): return '<meta name="robots" content="noindex">'
+    return f'<link rel="canonical" href="{SITE}{path}">'
+
+
+def write_sitemap():
+    urls = []
+    for f in sorted(HERE.rglob("index.html")):
+        rel = "/" + str(f.parent.relative_to(HERE)).replace("\\", "/") + "/"
+        rel = "/" if rel == "/./" else rel
+        if rel.startswith(NOINDEX) or "/." in rel or rel.startswith(("/content/", "/assets/", "/downloads/")): continue
+        urls.append(f"<url><loc>{SITE}{rel}</loc></url>")
+    (HERE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
+    return len(urls)
+
+
 def page(title, desc, body, path, active="Industries", nopop=False, bare=False):
     if bare:
         header = f'<div class="lp-top"><div class="wrap"><a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="204" height="30"></a></div></div>'
@@ -74,7 +95,7 @@ def page(title, desc, body, path, active="Industries", nopop=False, bare=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{robots_tag(path)}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +104,7 @@ def page(title, desc, body, path, active="Industries", nopop=False, bare=False):
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body{" data-nopop" if nopop or bare else ""}>
-<div class="preview-flag">Preview build. Not the live DRFT Advisory site.</div>
+
 {header}
 {body}
 <footer class="site-footer on-navy">
@@ -849,6 +870,7 @@ def main():
     (HERE / "thanks").mkdir(exist_ok=True); (HERE / "thanks" / "index.html").write_text(thanks())
     build_content({i[0]: st for i, st in all_stats})
     build_extra(all_stats, all_deals, posts)
+    print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
 
 

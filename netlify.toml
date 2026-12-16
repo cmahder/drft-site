@@ -1,12 +1,6 @@
 [build]
   publish = "."
 
-# Preview site: keep search engines out until launch. Remove this block at launch.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
 [[headers]]
   for = "/downloads/*"
   [headers.values]
