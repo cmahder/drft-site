@@ -890,6 +890,9 @@ def main():
         for heading, where, block in items:
             t, ok = videos.place(t, heading, block, where)
             if not ok: print("VIDEO SPOT NOT FOUND:", rel, heading)
+        if rel == "exit-readiness/index.html":
+            card = "can protect your price.</p></div>"
+            t = t.replace(card, 'can protect your price.</p><p><a class="link" href="#concentration">&#9654; Watch: Your biggest customer could cost you</a></p></div>', 1)
         f.write_text(t.replace("</body>", '<script src="/assets/js/video.js" defer></script>\n</body>', 1))
     about = HERE / "about" / "index.html"; t = about.read_text()
     fig = '<figure><img src="/assets/img/chris-mahder.jpg" loading="lazy" alt="Chris Mahder, Managing Partner at DRFT Advisory"></figure>'
