@@ -1,3 +1,4 @@
+import os
 """Build the industry pages for the DRFT Advisory preview site from the deal tracker data.
 
 Usage: python3 build.py <path to drft-deal-pages clone> <as_of YYYY-MM-DD>
@@ -271,6 +272,16 @@ from html.parser import HTMLParser
 OLD_IMG = "https://drftadvisory.com"
 LOCAL_IMG = {"/airo-assets/images/team/chris-mahder-founder": "/assets/img/chris-mahder.jpg", "/airo-assets/images/pages/home/hero": "/assets/img/yard.jpg"}
 VOID = {"img", "br"}
+
+
+def local_img(s):
+    """Old-site image path -> the copy kept in this repo (assets/img/site, WebP)."""
+    if s in LOCAL_IMG: return LOCAL_IMG[s]
+    pre = "/airo-assets/images/"
+    if s.startswith(pre):
+        rel = "assets/img/site/" + s[len(pre):].split("?")[0] + ".webp"
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), rel)): return "/" + rel
+    return OLD_IMG + s if s.startswith("/airo-assets") else s
 SERVICE_PAGES = {"/sell-side-advisory", "/exit-readiness", "/business-valuation", "/buy-side-advisory"}
 ABOUT_PAGES = {"/about", "/chris-mahder"}
 INSIGHT_PAGES = {"/industry-maps"}
@@ -321,13 +332,14 @@ def fix(inner):
             if path == "/youtube": path = "/blog"
             path = {"/blog/accel-kkr-point-of-rental": "/blog/accel-kkr-point-of-rental-investment", "/blog/opifex-synergy-advantage-equipment-rental": "/blog/opifex-synergy-advantage-permian-deal-review",
                     "/blog/qxo-deal-review-part-5": "/blog"}.get(path.rstrip("/"), path)
+            if path.startswith("/data/Deal%20Notes%20-%20Late%20November%202026"): return 'href="/downloads/DRFT-Deal-Notes-Late-November-2026.pdf"'
             if path.startswith("/data/"): return f'href="{OLD_IMG}{h}"'
             h = (path.rstrip("/") + "/" if path != "/" else "/") + (sep + frag if sep else "")
         return f'href="{h}"'
     inner = re.sub(r'href="([^"]*)"', href, inner)
     def src(m):
         s = m.group(1)
-        s = LOCAL_IMG.get(s, OLD_IMG + s if s.startswith("/airo-assets") else s)
+        s = local_img(s)
         return f'src="{s}" loading="lazy"'
     return re.sub(r'src="([^"]*)"', src, inner)
 
