@@ -44,6 +44,35 @@ def more(heading, items):
     return f'<section class="section tight"><div class="wrap narrow"><h2 class="h3">{e(heading)}</h2><div class="faq">{rows}</div></div></section>'
 
 
+def side(html, heading, vid, title, short=False, caption="", through=None):
+    """Put a player to the right of the section whose h2 contains heading.
+    With through, the following sections up to the one holding that heading join the same block, so the video sits beside all of them."""
+    i = html.find(heading)
+    if i < 0: return html, False
+    s = html.rfind("<section", 0, i); t = html.find("</section>", i)
+    if through:
+        j = html.find(through, t)
+        if j < 0: return html, False
+        end = html.find("</section>", j)
+        # drop the tags that close one section's wrap and open the next, so the sections share one wrap
+        joined = html[s:end].replace('</div></section><section class="section tight"><div class="wrap">', '')
+        html = html[:s] + joined + html[end:]
+        t = html.find("</section>", s)
+    w = html.find('<div class="wrap">', s)
+    inner_start = w + len('<div class="wrap">'); inner_end = html.rfind("</div>", s, t)
+    media = f'<div class="vside-media{" short" if short else ""}">{player(vid, title, short)}{f"<p class=vside-cap>&#9654; {e(caption)}</p>" if caption else ""}</div>'
+    new = html[:w] + '<div class="wrap vside"><div class="vside-text">' + html[inner_start:inner_end] + '</div>' + media + html[inner_end:]
+    return new, True
+
+
+SIDE = {
+    "sell-side-advisory/index.html": [
+        ("Why Sell-Side Advisory Matters", "e7ZwumACI5w", "An LOI After One Phone Call? You Don't Have to Sign It", True,
+         "Got an unsolicited offer? You don't have to sign it.", "Who This is For"),
+    ],
+}
+
+
 def place(html, heading, block, where):
     """Put block before or after the <section> whose h2 contains heading. Returns (html, found)."""
     i = html.find(heading)
@@ -80,10 +109,6 @@ PLACEMENTS = {
             ("Book A Call", BOOK), short=True).replace('class="section tight vfeature', 'id="concentration" class="section tight vfeature', 1)),
     ],
     "sell-side-advisory/index.html": [
-        ("Who This is For", "after", feature(
-            "e7ZwumACI5w", "An LOI After One Phone Call? You Don't Have to Sign It", "Already Received An Offer?", "Have An Offer? Let's Review It Together.",
-            "An unsolicited letter of intent can arrive after a single call. Before you sign anything, it is worth knowing what you would be agreeing to and what else the market might pay.",
-            ("Book A Call", BOOK), short=True)),
         ("The Process, With Timelines and Deliverables", "after", feature(
             "fApFim205rw", "Cash Is King: Ranking Every Piece of a Purchase Price", "Comparing Offers", "A $10 Million Offer Isn't Always Worth $10 Million.",
             "Cash at close, seller notes, earnouts and rollover equity are not worth the same. Chris ranks every piece of a purchase price, so you can compare letters of intent on what you will actually receive.",

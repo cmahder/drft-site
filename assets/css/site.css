@@ -355,3 +355,22 @@ th.num{white-space:nowrap}
 .vhome{flex:0 1 300px;display:flex;flex-direction:column;gap:12px}.vhome .yt{box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .vhome-cap{display:flex;flex-direction:column;gap:2px;font-size:15px}.vhome-cap span{color:rgba(255,255,255,.8);font-size:14px}
 @media (max-width:720px){.vhome{flex-basis:100%;max-width:300px}}
+
+/* service page hero: content left, valuation + free series cards right */
+.page-hero.split .wrap{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:32px 56px}
+.page-hero.split .hero-main{flex:1 1 600px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero-aside{flex:0 1 360px;display:flex;flex-direction:column;gap:14px}
+.hcard{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:10px;background:var(--cream);border:1px solid var(--line);color:var(--ink)}
+.hcard b{font-size:19px;color:var(--navy);line-height:1.25}.hcard span{font-size:15px;color:var(--soft)}
+.hcard .hk{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
+.hcard .go{font-weight:700;color:var(--navy);margin-top:4px}.hcard:hover{border-color:var(--navy);color:var(--ink)}
+.hcard.navy{background:var(--navy);border-color:var(--navy)}.hcard.navy b{color:#fff}.hcard.navy span{color:rgba(255,255,255,.85)}
+.hcard.navy .hk{color:var(--gold)}.hcard.navy .go{color:var(--cream)}.hcard.navy:hover{background:var(--mid)}
+@media (max-width:1000px){.hero-aside{flex-basis:100%;flex-direction:row;flex-wrap:wrap}.hcard{flex:1 1 280px}}
+/* section with a video on the right */
+.vside{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:flex-start}
+.vside-text{flex:1 1 520px;min-width:0}.vside-media{flex:0 1 480px}.vside-media.short{flex:0 1 270px;max-width:270px}
+.vside-media iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px}.vside-media.short iframe{aspect-ratio:9/16}
+.vside-cap{font-size:14px;font-weight:600;color:var(--navy);margin:10px 0 0}
+.page-hero.split{padding-bottom:24px}
+.vside-text .prose + .prose{margin-top:40px}

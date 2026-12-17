@@ -305,7 +305,17 @@ def local_img(s):
         rel = "assets/img/site/" + s[len(pre):].split("?")[0] + ".webp"
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), rel)): return "/" + rel
     return OLD_IMG + s if s.startswith("/airo-assets") else s
-RESOURCES_BOX = """<section class="section tight" style="padding-bottom:0"><div class="wrap narrow"><a class="trackbox" href="https://resources.drftadvisory.com/"><span><b>Free: Getting Your P&amp;L Ready</b>A short video series and Excel templates that walk your P&amp;L from Net Income to Adj. EBITDA, the way a buyer reads it.</span><span class="go">Watch the series &rarr;</span></a></div></section>"""
+UNUSED_RESOURCES_BOX = """<section class="section tight" style="padding-bottom:0"><div class="wrap narrow"><a class="trackbox" href="https://resources.drftadvisory.com/"><span><b>Free: Getting Your P&amp;L Ready</b>A short video series and Excel templates that walk your P&amp;L from Net Income to Adj. EBITDA, the way a buyer reads it.</span><span class="go">Watch the series &rarr;</span></a></div></section>"""
+def hero_aside(url):
+    """Right-hand column of the service page heroes: the free P&L series, plus the confidential valuation where it is not the page itself."""
+    cards = ['<a class="hcard" href="https://resources.drftadvisory.com/"><span class="hk">Free Video Series</span><b>Getting Your P&amp;L Ready</b>'
+             '<span>Short videos and Excel templates that walk your P&amp;L from Net Income to Adj. EBITDA, the way a buyer reads it.</span><span class="go">Watch the series &rarr;</span></a>']
+    if url != "/business-valuation":
+        cards.insert(0, '<a class="hcard navy" href="/business-valuation/"><span class="hk">Free And Confidential</span><b>What Is Your Business Worth?</b>'
+                        '<span>A high-level value range based on how buyers in your industry price deals. Nothing is shared with buyers.</span><span class="go">Get a confidential valuation &rarr;</span></a>')
+    return f'<aside class="hero-aside">{"".join(cards)}</aside>'
+
+
 SERVICE_PAGES = {"/sell-side-advisory", "/exit-readiness", "/business-valuation", "/buy-side-advisory"}
 ABOUT_PAGES = {"/about", "/chris-mahder"}
 INSIGHT_PAGES = {"/industry-maps"}
@@ -485,7 +495,10 @@ def content_page(p, all_stats, faq):
     btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for k, (h, inner) in enumerate(links[:3]))
     imgs = "".join(img(a) for t, a, inner in after if t == "img")
     crumbs = crumbs_for(url, h1)
-    hero = f"""<section class="page-hero"><div class="wrap">
+    if url == "/sell-side-advisory":
+        btns += '<a class="btn btn-ghost" href="/business-valuation/">Get A Confidential Valuation</a>'
+    aside = hero_aside(url) if url in SERVICE_PAGES else ""
+    hero = f"""<section class="page-hero{' split' if aside else ''}"><div class="wrap">{'<div class="hero-main">' if aside else ''}
     {f'<div class="crumbs">{crumbs}</div>' if crumbs else ''}
     {f'<div class="eyebrow">{eyebrow}</div>' if eyebrow else ''}
     <h1>{e(h1)}</h1>
@@ -493,7 +506,7 @@ def content_page(p, all_stats, faq):
     {f'<div class="actions">{btns}</div>' if btns else ''}
     {f'<div class="badges">{"".join(f"<span>{fix(b)}</span>" for b in badges)}</div>' if badges else ''}
     {imgs}
-  </div></section>"""
+  {'</div>' + aside if aside else ''}</div></section>"""
     band = ""
     key = next((k for pre, k in TRACK_FOR if url == pre or url.startswith(pre + "/")), None)
     if key and key in all_stats:
@@ -503,8 +516,6 @@ def content_page(p, all_stats, faq):
   <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="/industries/{ind[1]}/">See Who Is Buying</a></div>
 </div></div></section>"""
     body = hero + band
-    if url in SERVICE_PAGES:
-        body += RESOURCES_BOX
     if url == "/exit-readiness":
         body += """<section class="section tight" id="program"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">The Exit Readiness Program</h2>
 <div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for three months</div></div>
@@ -889,6 +900,9 @@ def main():
         f = HERE / rel; t = f.read_text()
         for heading, where, block in items:
             t, ok = videos.place(t, heading, block, where)
+            if not ok: print("VIDEO SPOT NOT FOUND:", rel, heading)
+        for heading, vid, title, short, cap, through in videos.SIDE.get(rel, []):
+            t, ok = videos.side(t, heading, vid, title, short, cap, through)
             if not ok: print("VIDEO SPOT NOT FOUND:", rel, heading)
         if rel == "exit-readiness/index.html":
             card = "can protect your price.</p></div>"
