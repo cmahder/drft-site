@@ -67,7 +67,7 @@ def navlink(href, label, active):
 
 
 SITE = "https://drftadvisory.com"
-NOINDEX = ("/thanks/", "/lp/", "/404")
+NOINDEX = ("/thanks/", "/lp/", "/404", "/business-valuation/results/")
 
 
 def robots_tag(path):
@@ -382,6 +382,34 @@ def el(tag, inner, cls=""):
     return f'<{tag}{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{fix(inner)}</{tag}>'
 
 
+def stack_table(inner):
+    """Label each cell with its column heading so wide tables stack into cards on phones."""
+    heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", inner, re.S)]
+    rows = re.findall(r"<tr>(.*?)</tr>", inner.split("</thead>", 1)[-1], re.S)
+    if not heads or not rows:
+        return "", inner
+    width = max(len(re.findall(r"<td", r)) for r in rows)
+    if width < 3:
+        return "", inner
+    def label(m):
+        cells = re.findall(r"<td([^>]*)>(.*?)</td>", m.group(1), re.S)
+        off = len(cells) - len(heads)
+        out = []
+        for i, (a, c) in enumerate(cells):
+            j = i - off if off > 0 else i
+            lab = heads[j] if 0 <= j < len(heads) and not (off > 0 and i == 0) else ""
+            out.append(f'<td{a} data-label="{html.escape(lab)}">{c}</td>' if lab else f'<td{a}>{c}</td>')
+        return "<tr>" + "".join(out) + "</tr>"
+    head, sep, body = inner.partition("</thead>")
+    body = re.sub(r"<tr>(.*?)</tr>", label, body, flags=re.S)
+    return "stack", head + sep + body
+
+
+def table(inner):
+    cls, inner = stack_table(inner)
+    return f'<div class="scroll">{el("table", inner, cls)}</div>'
+
+
 def img(attrs):
     return f'<figure><img {fix(chr(115)+chr(114)+chr(99)+"=" + chr(34) + attrs.get("src", "") + chr(34))} alt="{e(attrs.get("alt", ""))}"></figure>'
 
@@ -419,7 +447,7 @@ def render_items(nodes):
             if loose and i + 1 < len(nodes) and nodes[i + 1][0] == "h3":
                 flush(); cur = [f'<div class="kicker">{fix(inner)}</div>', el("h3", nodes[i + 1][2])]; i += 2; continue
             flush(); cur = [el("h3", inner)]; i += 1; continue
-        piece = (img(a) if t == "img" else f'<div class="scroll">{el("table", inner)}</div>' if t == "table"
+        piece = (img(a) if t == "img" else table(inner) if t == "table"
                  else f'<p>{el("a", inner).replace("<a ", chr(60) + "a class=" + chr(34) + "link" + chr(34) + " ", 1)}</p>' if t == "a"
                  else el("p", inner, "note") if loose else el(t, inner))
         if t == "a": piece = f'<p><a class="link" href="{fix(chr(104)+"ref=" + chr(34) + a.get("href", "") + chr(34))[6:-1]}">{fix(inner)}</a></p>'
@@ -478,6 +506,19 @@ def crumbs_for(url, title):
     return " &nbsp;/&nbsp; ".join(out + [e(title)]) if out else ""
 
 
+def VAL_SECTION():
+    """The valuation survey (moved here from deals.drftadvisory.com/valuation). Form and scripts live in content/valuation-form.html."""
+    form = (HERE / "content" / "valuation-form.html").read_text()
+    return ('<section class="section tight" id="valuation-form"><div class="wrap narrow vtool" id="vf-box"><h2 class="h3">Start My Free Valuation</h2>'
+            '<p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers. About 4 minutes, and estimates are fine.</p>'
+            + form + '</div></section>')
+
+
+def valuation_results_page():
+    body = '<div class="vtool vres">' + (HERE / "content" / "valuation-results.html").read_text() + '</div>'
+    return page("Your Valuation Range | DRFT Advisory", "Your indicative business value range from DRFT Advisory.", body, "/business-valuation/results/", active="Sell Your Business", nopop=True)
+
+
 def content_page(p, all_stats, faq):
     url = p["url"]
     p["faq_click"] = faq.get(url, [])
@@ -522,7 +563,7 @@ def content_page(p, all_stats, faq):
 <ul style="flex:1 1 420px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul>
 <a class="btn" href=\"""" + BOOK + """\">Book A Call To Start</a></div></div></section>"""
     if url == "/business-valuation":
-        body += f'<section class="section tight" id="valuation-form"><div class="wrap narrow"><h2 class="h3">Start My Free Valuation</h2><p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers.</p>{contact_form("valuation", VAL_FIELDS)}</div></section>'
+        body += VAL_SECTION()
     rest = secs[1:]
     for k, sec in enumerate(rest):
         body += render_section(top(sec), p, k == len(rest) - 1)
@@ -564,7 +605,7 @@ def post_page(pp, others):
     nodes = pp["nodes"]
     for k, (t, a, inner) in enumerate(nodes):
         if t == "img": out.append(img(a))
-        elif t == "table": out.append(f'<div class="scroll">{el("table", inner)}</div>')
+        elif t == "table": out.append(table(inner))
         elif t == "a": out.append(f'<p><a class="link" href="{fix(chr(104)+"ref=" + chr(34) + a.get("href", "") + chr(34))[6:-1]}">{fix(inner)}</a></p>')
         elif t == "p" and "data-loose" in a:
             if text_of(inner) in ("#", "•") or text_of(inner).lower() == pp["title"].lower() or text_of(inner).startswith("<"): continue
@@ -874,7 +915,7 @@ def scorecard_page():
 def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
-    write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page())
+    write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page()); write("/business-valuation/results", valuation_results_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
