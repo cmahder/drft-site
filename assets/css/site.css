@@ -453,3 +453,8 @@ table.stack td:first-child[data-label]::after{content:""}
 .vf .mix .row{align-items:end}
 @media (max-width:520px){.vf .mix .row{grid-template-columns:1fr}}
 .vf .mix label small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.35}
+.vr-flag{background:var(--cream);border-left:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:0 0 28px}
+.vr-flag p{margin:0 0 10px;color:var(--ink)}
+.vr-flag p:last-child{margin:0}
+.vr-flag .vr-flag-h{font-weight:700;color:var(--navy);font-size:18px}
+.vtool a.btn:not(.ghost){color:#fff}
