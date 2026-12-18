@@ -441,3 +441,4 @@ table.stack td:first-child[data-label]::after{content:""}
 .vr-cta p{color:#dbe4ef;margin:0}
 .vr-cta .btn{background:#fff;color:var(--navy)!important}
 .vr-cta .btn:hover{background:var(--cream)}
+@media (max-width:640px){.vf-short .vf-media,.vside-media.short{max-width:240px;margin-left:auto;margin-right:auto}}

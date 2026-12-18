@@ -66,6 +66,10 @@ def side(html, heading, vid, title, short=False, caption="", through=None):
 
 
 SIDE = {
+    "business-valuation/index.html": [
+        ("What Moves Your Value Up or Down", "LhBCRwm_x7w", "Your Biggest Customer Built Your Business. Now It Could Cost You.", True,
+         "Is one customer too big a share of your sales?", None),
+    ],
     "sell-side-advisory/index.html": [
         ("Why Sell-Side Advisory Matters", "e7ZwumACI5w", "An LOI After One Phone Call? You Don't Have to Sign It", True,
          "Got an unsolicited offer? You don't have to sign it.", "Who This is For"),
@@ -94,6 +98,10 @@ PLACEMENTS = {
             ("Understanding Adj. EBITDA", "4rjru8O52b0", "From Net Income to Adj. EBITDA"),
             ("Personal expenses and adjustments", "BfeE0dDJtAE", "Personal Add-Backs"),
             ("Normalizing owner compensation", "M9po7lE0m04", "Owner Comp and Rent")])),
+        ("Frequently Asked Questions", "before", feature(
+            "e7ZwumACI5w", "An LOI After One Phone Call? You Don't Have to Sign It", "Unsolicited Offers", "Got An Offer You Didn't Ask For?",
+            "A buyer who sends a letter of intent after one phone call is pricing your business before they really know it. Know what your business is worth before you respond, and don't sign anything on the first call.",
+            ("Get My Free Valuation", "#valuation-form"), short=True)),
     ],
     "exit-readiness/index.html": [
         ("The seven areas buyers look at", "after", series(
