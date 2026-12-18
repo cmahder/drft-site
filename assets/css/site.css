@@ -442,3 +442,14 @@ table.stack td:first-child[data-label]::after{content:""}
 .vr-cta .btn{background:#fff;color:var(--navy)!important}
 .vr-cta .btn:hover{background:var(--cream)}
 @media (max-width:640px){.vf-short .vf-media,.vside-media.short{max-width:240px;margin-left:auto;margin-right:auto}}
+.vf .mix{display:grid;gap:8px}
+.vf .mix-h{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.vf .mix-h span{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.vf .mix .row{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.vf .mix .money input{padding-left:12px;padding-right:30px}
+.vf .mix .money i:first-child{left:auto;right:12px}
+.vf .mix label b{font-weight:600}
+.vf .mix .row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.vf .mix .row{align-items:end}
+@media (max-width:520px){.vf .mix .row{grid-template-columns:1fr}}
+.vf .mix label small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.35}
