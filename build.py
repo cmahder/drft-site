@@ -1129,6 +1129,7 @@ def _no_dash_text(t, start_of_block):
 
 
 CURLY = {"\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'", "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"',
+         "\u2013": "-", "&ndash;": "-", "&#8211;": "-", "\u2212": "-", "&minus;": "-", "\u00f7": "/",   # keyboard characters only
          "&lsquo;": "'", "&rsquo;": "'", "&ldquo;": '"', "&rdquo;": '"', "&#8216;": "'", "&#8217;": "'", "&#8220;": '"', "&#8221;": '"'}
 
 
@@ -1158,7 +1159,7 @@ def no_em_dash(html):
     return "".join(parts)
 
 
-# Spell out the less common abbreviations once per page (first use in paragraph or list text). Common ones (M&A, EBITDA, HVAC, CEO) stay as is.
+# (Not used: spell_out was tried and reverted.) Spell out the less common abbreviations once per page (first use in paragraph or list text). Common ones (M&A, EBITDA, HVAC, CEO) stay as is.
 SPELL_OUT = [
     ("PE", "private equity"), ("LOI", "letter of intent"), ("LOIs", "letters of intent"), ("QoE", "quality of earnings"),
     ("LBM", "lumber and building materials"), ("R&R", "repair and remodel"), ("MRO", "maintenance, repair and operations"),
@@ -1202,6 +1203,36 @@ def spell_out(html):
     head, body = html[:body_at], html[body_at:]
     body = re.sub(r"<(p|li)\b[^>]*>.*?</\1>", fix_block, body, flags=re.S)
     return head + body
+
+
+# Expand about one in five contractions (every fifth one per page) in paragraph and list text, for a slightly more formal read.
+CONTRACTIONS = {"don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+    "weren't": "were not", "won't": "will not", "can't": "cannot", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not",
+    "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "it's": "it is", "that's": "that is", "there's": "there is",
+    "here's": "here is", "what's": "what is", "you're": "you are", "we're": "we are", "they're": "they are", "i'm": "I am",
+    "you'll": "you will", "we'll": "we will", "they'll": "they will", "it'll": "it will", "i'll": "I will", "you've": "you have",
+    "we've": "we have", "they've": "they have", "i've": "I have", "you'd": "you would", "we'd": "we would", "i'd": "I would"}
+_APOS = r"(?:'|&#x27;|&#39;)"
+_CON_RE = re.compile(r"\b(" + "|".join(re.escape(k.split("'")[0]) + _APOS + re.escape(k.split("'")[1]) for k in sorted(CONTRACTIONS, key=len, reverse=True)) + r")\b", re.I)
+
+
+def expand_contractions(html, share=5):
+    """Expand about 1 in `share` contractions in paragraph and list text. The pick depends only on the sentence's own words, so rebuilds give the same result."""
+    import zlib
+    def fix_text(x):
+        k = [0]
+        def one(m):
+            k[0] += 1
+            if zlib.crc32(f"{x.strip()[:80]}|{k[0]}".encode()) % share:
+                return m.group(0)
+            w = m.group(0); full = CONTRACTIONS[re.sub(_APOS, "'", w).lower()]
+            return full[0].upper() + full[1:] if w[0].isupper() else full
+        return _CON_RE.sub(one, x)
+    def fix_block(m):
+        parts = re.split(r"(<[^>]+>)", m.group(0))
+        return "".join(x if x.startswith("<") else fix_text(x) for x in parts)
+    body_at = html.find("<body")
+    return html[:body_at] + re.sub(r"<(p|li)\b[^>]*>.*?</\1>", fix_block, html[body_at:], flags=re.S)
 
 
 TRACK_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;"
@@ -1310,7 +1341,7 @@ def main():
         t = f.read_text(); thanks_pg = f.parts[-2:] == ("thanks", "index.html")
         if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
             t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
-        t2 = add_tracking(spell_out(no_em_dash(fix_links(t))), thanks_pg)
+        t2 = add_tracking(expand_contractions(no_em_dash(fix_links(t))), thanks_pg)
         if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
