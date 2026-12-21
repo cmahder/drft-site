@@ -504,3 +504,9 @@ table.stack td:first-child[data-label]::after{content:""}
 .hero-v2 .vhome{order:2;flex:none;width:240px;margin:14px auto}
 .hero-v2 .hero-cv{order:3}
 }
+
+/* Two-step valuation */
+.vf[hidden]{display:none}
+#vf2-slot{margin:24px 0 32px}
+.vf .money.pct input{padding-left:12px}
+.vf .money.pct i:first-child,.vf .money.pct i:last-child{left:auto;right:12px}

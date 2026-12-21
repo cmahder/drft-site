@@ -626,7 +626,7 @@ def VAL_SECTION():
     """The valuation survey (moved here from deals.drftadvisory.com/valuation). Form and scripts live in content/valuation-form.html."""
     form = (HERE / "content" / "valuation-form.html").read_text()
     return ('<section class="section tight" id="valuation-form"><div class="wrap narrow vtool" id="vf-box"><h2 class="h3">Start My Free Valuation</h2>'
-            '<p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers. About 4 minutes, and estimates are fine.</p>'
+            '<p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers. About a minute, and rough numbers are fine.</p>'
             + form + '</div></section>')
 
 
