@@ -1074,7 +1074,7 @@ LINK_FIXES = [
     (r'\s*<a class="link" href="/chris-mahder/">Career &amp; Transaction Highlights</a>', ""),
 ]
 ALWAYS_FIXES = [
-    (r'href="/(?:sell-side-advisory|contact)/">Request a Confidential Valuation', 'href="/business-valuation/">Request a Confidential Valuation'),
+    (r'href="/(?:sell-side-advisory|contact)/"([^>]*)>(Request a confidential valuation)', r'href="/business-valuation/"\1>\2'),
     (r'<a([^>]*?)href="[^"]*"([^>]*)>Get a Free 15-Minute Consultation(?: ?(?:&rarr;|→))?</a>', r'<a\1href="/start/"\2>Learn More</a>'),
     (r'>Book a free consultation</a>', '>Get a confidential valuation</a>'),
     (r'href="/#lumber"', 'href="/building-products/lumber-distribution/"'),
@@ -1088,7 +1088,7 @@ ALWAYS_FIXES = [
 
 def fix_links(html):
     for a, b in ALWAYS_FIXES + (LINK_FIXES if ABOUT_HIDDEN else []):
-        html = re.sub(a, b, html)
+        html = re.sub(a, b, html, flags=re.I)
     return html
 
 
