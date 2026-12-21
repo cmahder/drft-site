@@ -1092,6 +1092,72 @@ def fix_links(html):
     return html
 
 
+# DRFT style: no em dashes anywhere. Paired dashes become commas, a short label before a dash gets a colon, others a comma.
+def _dash_sentence(sent):
+    D = "\u2014"
+    pieces = re.split(r"\s*" + D + r"\s*", sent)
+    if len(pieces) == 1:
+        return sent
+    out = pieces[0]; k = 1
+    while k < len(pieces):
+        if k + 1 < len(pieces):                       # a pair: "A — B — C"
+            inner, after = pieces[k], pieces[k + 1]
+            out += (" (" + inner + ") " if "," in inner else ", " + inner + ", ") + after
+            k += 2
+        else:                                         # a single dash
+            rest = pieces[k]
+            out += (": " if rest.count(",") >= 2 else ", ") + rest
+            k += 1
+    out = re.sub(r"\(\s+", "(", out); out = re.sub(r"\s+\)", ")", out)
+    out = re.sub(r"\)\s+([,.;:!?])", r")\1", out)
+    out = re.sub(r",\s*([,.;:!?])", r"\1", out)
+    return out
+
+
+def _no_dash_text(t, start_of_block):
+    t = t.replace("&mdash;", "\u2014").replace("&#8212;", "\u2014").replace("&#x2014;", "\u2014")
+    if "\u2014" not in t:
+        return t
+    s0 = t.lstrip()
+    if s0.startswith("\u2014"):                                     # attribution line, e.g. "— John Wooden"
+        t = t[: len(t) - len(s0)] + s0[1:].lstrip()
+    if start_of_block:
+        m = re.match(r"^(\s*[^\u2014,.;:!?]{1,40}?)\s*\u2014\s*", t)
+        if m and len(m.group(1).split()) <= 5 and t.count("\u2014") == 1 and not re.search(r"[.!?]", t[m.end():].rstrip()[:-1] or ""):
+            return m.group(1) + ": " + t[m.end():]
+    return "".join(_dash_sentence(x) for x in re.split(r"((?<=[.!?])\s+)", t))
+
+
+CURLY = {"\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'", "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"',
+         "&lsquo;": "'", "&rsquo;": "'", "&ldquo;": '"', "&rdquo;": '"', "&#8216;": "'", "&#8217;": "'", "&#8220;": '"', "&#8221;": '"'}
+
+
+def _straight(t, in_attr=False):
+    for k, v in CURLY.items():
+        if k in t:
+            t = t.replace(k, "&quot;" if (in_attr and v == '"') else v)
+    return t
+
+
+def no_em_dash(html):
+    """DRFT style on every page: no em dashes, and straight quotes only (no curly quotes). Text and attributes only, never scripts."""
+    if not any(x in html for x in ("\u2014", "&mdash;", "&#8212;", *CURLY)):
+        return html
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", html, flags=re.S | re.I)
+    prev_tag = ""
+    for i, part in enumerate(parts):
+        if not part:
+            continue
+        if part.startswith("<"):
+            if not re.match(r"<(script|style)\b", part, re.I):
+                parts[i] = re.sub(r'((?:content|alt|title|aria-label|placeholder)=")([^"]*)"', lambda m: m.group(1) + _straight(_no_dash_text(m.group(2), False), True) + '"', part)
+            prev_tag = part
+            continue
+        block = bool(re.match(r"<(?:h[1-6]|p|li|div|td|th|summary|b|strong|span|dt|dd|figcaption|blockquote|title)\b", prev_tag, re.I))
+        parts[i] = _straight(_no_dash_text(part, block))
+    return "".join(parts)
+
+
 TRACK_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;"
             "var h=a.getAttribute('href');if(/calendly\\.com/.test(h))fbq('track','Contact',{method:'calendly'});"
             "else if(/^tel:/.test(h))fbq('track','Contact',{method:'phone'});else if(/^mailto:/.test(h))fbq('track','Contact',{method:'email'})},true);</script>")
@@ -1198,7 +1264,7 @@ def main():
         t = f.read_text(); thanks_pg = f.parts[-2:] == ("thanks", "index.html")
         if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
             t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
-        t2 = add_tracking(fix_links(t), thanks_pg)
+        t2 = add_tracking(no_em_dash(fix_links(t)), thanks_pg)
         if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
