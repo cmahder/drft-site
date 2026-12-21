@@ -475,3 +475,5 @@ table.stack td:first-child[data-label]::after{content:""}
 .buyers-copy p{font-size:18px;color:var(--soft);max-width:460px}
 .buyers-band .lookup{box-shadow:0 18px 48px rgba(15,36,64,.14)}
 @media (max-width:760px){.hero-v2 .vhome{max-width:240px;margin:0 auto}.buyers-band{padding:48px 0}}
+.hero-v2 p.hero-sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.82);max-width:640px;margin:0}
+.hero-v2 .hero-copy{gap:18px}
