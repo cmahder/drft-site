@@ -251,7 +251,7 @@ def core_not_yet(key):
 
 
 # One bio used everywhere (same words as the homepage hero).
-BIO = "DRFT brings larger-company M&amp;A quality to small business owners and takes on a limited number of engagements at a time. Chris most recently led acquisitions of founder-owned businesses as VP of M&amp;A for a highly acquisitive site services and waste company. He has sat on the buyer&#x27;s side of the table, and he knows what buyers look for."
+BIO = "DRFT brings larger-company M&amp;A quality to small business owners and takes on a limited number of engagements at a time. Chris most recently led acquisitions of founder-owned businesses as VP of M&amp;A for a highly acquisitive site services and waste company. He has sat on the buyer&#x27;s side of the table and knows what buyers look for."
 
 
 def core_faq(key, name):
