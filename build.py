@@ -245,7 +245,7 @@ def core_drivers(key, name):
 def core_not_yet(key):
     cards = "".join(f'<div class="card" style="background:#fff"><h3>{t}</h3><p>{d}</p><a class="link" href="{h}"><b>{l} &rarr;</b></a></div>' for t, d, h, l in NOT_YET)
     return f"""<section class="section" id="not-yet" style="background:var(--cream)"><div class="wrap"><h2 class="h3">Not Selling Yet? Know Your Number Like PE Owners Do</h2>
-  <p class="lead" style="font-size:16px;max-width:760px">Private equity and corporate owners get a valuation read every quarter and see how their numbers compare with competitors, so they know when to push, fix or sell. Independent owners rarely get either. Start here.</p>
+  <p class="lead" style="font-size:16px;max-width:760px">Private equity and corporate owners get a valuation read at least once a year and see how their numbers compare with competitors, so they know when to push, fix or sell. Independent owners rarely get either. Start here.</p>
   <div class="cardgrid">{cards}</div>
 </div></section>"""
 
