@@ -488,3 +488,11 @@ table.stack td:first-child[data-label]::after{content:""}
 .exec-card li{position:relative;padding-left:26px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.86)}
 .exec-card li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:2px;background:var(--gold)}
 .exec-card li b{color:#fff}
+
+/* Homepage hero: experience and education */
+.hero-cv{display:grid;grid-template-columns:3fr 2fr;gap:18px 32px;max-width:660px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+.hero-cv h2{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.hero-cv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hero-cv li{font-size:15px;line-height:1.4;color:rgba(255,255,255,.75)}
+.hero-cv li b{display:block;color:#fff;font-weight:600}
+@media (max-width:560px){.hero-cv{grid-template-columns:1fr}}
