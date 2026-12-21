@@ -250,13 +250,18 @@ def core_not_yet(key):
 </div></section>"""
 
 
+# One bio used everywhere (same words as the homepage hero).
+BIO = "DRFT brings larger-company M&amp;A quality to small business owners and takes on a limited number of engagements at a time. Chris most recently led acquisitions of founder-owned businesses as VP of M&amp;A for a highly acquisitive site services and waste company. He has sat on the buyer&#x27;s side of the table, and he knows what buyers look for."
+
+
 def core_faq(key, name):
     c = CORE[key]
     qs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c["faq"])
     return f"""<section class="section" style="padding-top:0"><div class="wrap two">
   <div><h2 class="h3">Owner Questions</h2><div class="faq">{qs}</div></div>
-  <div><h2 class="h3">Why Work With Chris</h2><p class="lead" style="font-size:16px">{c["proof"]} Before that, leveraged loan underwriting at Allied Irish Banks. 7+ years in banking and 40+ buy-side and sell-side transactions closed, including deals done at prior firms.</p>
-  <div class="actions"><a class="btn" href="/start/">See How A Sale Works With DRFT</a><a class="btn btn-ghost" href="/chris-mahder/">About Chris</a></div></div>
+  <div><h2 class="h3">Why Work With Chris</h2><p class="lead" style="font-size:16px">{BIO}</p>
+  <p style="margin-top:12px"><b style="color:var(--gold-deep);font-size:20px">40+</b> M&amp;A transactions closed &nbsp;&middot;&nbsp; <b style="color:var(--gold-deep);font-size:20px">$10Bn+</b> in deal value</p>
+  <div class="actions"><a class="btn" href="/start/">Learn More</a></div></div>
 </div></section>"""
 
 
