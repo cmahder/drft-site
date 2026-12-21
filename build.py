@@ -20,7 +20,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 TRACKER = "https://deals.drftadvisory.com"
 RESOURCES = "https://resources.drftadvisory.com"
 MAIN = "https://drftadvisory.com"
-BOOK = dp.BOOK
+BOOK = "https://calendly.com/chris-drftadvisory/drft-intro"  # every BOOK link is rewritten to Learn More -> /start/ by calendly_to_start()
 YEAR = dp.AS_OF.year
 UPDATED = dp.AS_OF.strftime("%B %-d, %Y")
 GROUPS = [
@@ -1056,6 +1056,39 @@ def calendly_to_start(html):
     return CAL_RE.sub(sub, html)
 
 
+
+def refresh_home_data(all_stats, all_deals):
+    """Top strip (date, buyers, states) and the buyer lookup figures on the hand-written home page follow the tracker data."""
+    grp = lambda d: (d.get("parent") or "").strip() or d["buyer"]
+    buyers = len({grp(d) for _, ds in all_deals for d in ds})
+    states = len({d["state"] for _, ds in all_deals for d in ds if d["state"] in dp.GRID})
+    home = HERE / "index.html"; t = home.read_text()
+    t = re.sub(r"(<b>DRFT Deal Tracker</b> &nbsp;Updated )[A-Z][a-z]+ \d+, \d{4}", lambda m: m.group(1) + UPDATED, t)
+    t = re.sub(r"<span>\d+ active buyers</span>", f"<span>{buyers} active buyers</span>", t)
+    t = re.sub(r"<span>\d+ states</span>", f"<span>{states} states</span>", t)
+    by_slug = {ind[1]: s for ind, s in all_stats}
+    lk = HERE / "assets" / "js" / "lookup.js"; js = lk.read_text()
+    js = re.sub(r"updated [A-Z][a-z]+ \d+, \d{4}\.", f"updated {UPDATED}.", js, count=1)
+    def row(m):
+        slug = m.group(2); s = by_slug.get(slug)
+        if not s: return m.group(0)
+        if len(s["leaders"]) == 1 and s["top_n"] > 1: note = f"{s['leaders'][0]} made {s['top_n']} of {s['total']} deals."
+        elif s["top_n"] <= 1: note = f"{s['buyers']} buyers across {s['states']} states."
+        else: note = f"No buyer made more than {s['top_n']}; the field is wide open."
+        return (f'{m.group(1)}deals: {s["total"]}, buyers: {s["buyers"]}, states: {s["states"]}, note: {json.dumps(note)}, url: T + "{slug}/" }}')
+    js = re.sub(r'(\{ name: "[^"]+", )deals: \d+, buyers: \d+, states: \d+, note: "(?:[^"\\]|\\.)*", url: T \+ "([^"/]+)/" \}', lambda m: row(m) if True else None, js)
+    lk.write_text(js)
+    # first pill's figures are also baked into the page for no-JS visitors
+    first = re.search(r'url: T \+ "([^"/]+)/"', js)
+    if first and first.group(1) in by_slug:
+        s0 = by_slug[first.group(1)]
+        t = re.sub(r'(data-k="deals">)\d+', lambda m: m.group(1) + str(s0["total"]), t)
+        t = re.sub(r'(data-k="buyers">)\d+', lambda m: m.group(1) + str(s0["buyers"]), t)
+        t = re.sub(r'(data-k="states">)\d+', lambda m: m.group(1) + str(s0["states"]), t)
+        n0 = re.search(r'note: ("(?:[^"\\]|\\.)*")', js)
+        if n0: t = re.sub(r'(data-k="note">)[^<]*', lambda m: m.group(1) + html.escape(json.loads(n0.group(1)), quote=False), t)
+    home.write_text(t)
+
 def main():
     posts = dp.load_posts()
     all_stats = []; all_deals = []
@@ -1097,6 +1130,7 @@ def main():
     total = sum(s["total"] for _, s in all_stats); home = HERE / "index.html"
     h = re.sub(r"\d+ deals tracked in " + str(YEAR), f"{total} deals tracked in {YEAR}", home.read_text())
     home.write_text(re.sub(r"\d+ Deals Tracked In " + str(YEAR), f"{total} Deals Tracked In {YEAR}", h))
+    refresh_home_data(all_stats, all_deals)
     for sp in ("sell-side-advisory", "lp/sell"):
         f = HERE / sp / "index.html"
         if f.exists() and 'id="process"' not in f.read_text():
