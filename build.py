@@ -1270,6 +1270,23 @@ def add_tracking(html, is_thanks=False):
     extra = "<script>fbq('track','Lead');</script>" if is_thanks else ""
     return html.replace("</head>", dp.PIXEL_TAG + TRACK_JS + extra + "\n</head>", 1)
 
+UTM_JS = '<script src="/assets/js/utm.js" defer></script>'
+
+
+def add_utm(html):
+    """Campaign tags: assets/js/utm.js on every page, and hidden utm_* fields in every Netlify form that lacks them."""
+    if "</body>" not in html:
+        return html
+    def form(m):
+        f = m.group(0)
+        if 'name="utm_source"' in f:
+            return f
+        return re.sub(r'(<input type="hidden" name="form-name" value="[^"]*">)',
+                      r'\1<input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">', f, count=1)
+    html = re.sub(r"<form\b.*?</form>", form, html, flags=re.S)
+    return html if UTM_JS in html else html.replace("</body>", UTM_JS + "\n</body>", 1)
+
+
 def refresh_home_data(all_stats, all_deals):
     """Top strip (date, buyers, states) and the buyer lookup figures on the hand-written home page follow the tracker data."""
     grp = lambda d: (d.get("parent") or "").strip() or d["buyer"]
@@ -1369,7 +1386,7 @@ def main():
         t = f.read_text(); thanks_pg = f.parts[-2:] == ("thanks", "index.html")
         if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
             t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
-        t2 = add_tracking(expand_contractions(no_em_dash(fix_links(t))), thanks_pg)
+        t2 = add_utm(add_tracking(expand_contractions(no_em_dash(fix_links(t))), thanks_pg))
         if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))

@@ -13,6 +13,7 @@ The DRFT Advisory site, live at drftadvisory.com (www redirects to it). preview.
 - `_redirects` (written by `build.py`) sends the old `/industries/<slug>/` addresses and the retired Home Services, Commercial Services and guide pages to the matching industry page. See `RETIRED` in `build.py`.
 - `outlook.py` holds the Industry Outlook section (third-party outlook, tailwinds, headwinds, sources) for each industry page. Update it when the sources publish new forecasts.
 - Forms (`buyer-list`, `contact`, `valuation`, `valuation-details`, `referral`, `lp-sell`, `lp-exit-readiness`, `exit-readiness-start`, `exit-readiness-scorecard`) are Netlify forms.
+- `assets/js/utm.js` keeps ad tags (`utm_source`, `utm_campaign`, `utm_content`) for the visit and fills them into every form and Calendly link. `add_utm()` in `build.py` adds the script and the hidden fields to every page.
 - `assets/js/popup.js` is the Exit Readiness slide-in. It shows once per visit after scrolling and stays away for 7 days once closed. Pages opt out with `data-nopop` on `<body>`.
 - `/lp/sell/` and `/lp/exit-readiness/` are ad landing pages with no menu.
 
