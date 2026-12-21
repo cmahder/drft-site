@@ -1063,6 +1063,35 @@ def calendly_to_start(html):
 
 
 
+# While /about/ and /chris-mahder/ redirect to /start/ (see _redirects), keep links from pointing at them.
+ABOUT_HIDDEN = True
+LINK_FIXES = [
+    (r'\s*<a href="/about/"(?: aria-current="page")?>(?:<b>)?About(?:</b>)?</a>', ""),                  # nav item (Learn More already goes to /start/)
+    (r'<a href="/chris-mahder/">Chris Mahder</a>', ""),                                                    # footer
+    (r'<a href="/about/">DRFT Advisory</a>', '<a href="/start/">DRFT Advisory</a>'),                       # footer
+    (r'<a class="btn( btn-ghost)?" href="/about/">(?:About DRFT Advisory|More About Us)</a>', r'<a class="btn\1" href="/start/">Learn More</a>'),
+    (r'\s*<a class="chip" href="/about/">About DRFT</a>', ""),
+    (r'\s*<a class="link" href="/chris-mahder/">Career &amp; Transaction Highlights</a>', ""),
+]
+ALWAYS_FIXES = [
+    (r'href="/(?:sell-side-advisory|contact)/">Request a Confidential Valuation', 'href="/business-valuation/">Request a Confidential Valuation'),
+    (r'<a([^>]*?)href="[^"]*"([^>]*)>Get a Free 15-Minute Consultation(?: ?(?:&rarr;|→))?</a>', r'<a\1href="/start/"\2>Learn More</a>'),
+    (r'>Book a free consultation</a>', '>Get a confidential valuation</a>'),
+    (r'href="/#lumber"', 'href="/building-products/lumber-distribution/"'),
+    (r'href="/#millwork-cabinets"', 'href="/building-products/millwork-cabinets/"'),
+    (r'href="/#specialty-distribution"', 'href="/specialty-distribution/"'),
+    (r'href="/#heavy-building-materials"', 'href="/building-products/manufacturing/"'),
+    (r'href="/#(?:exterior-building-products|installed-services)"', 'href="/building-products/"'),
+    (r'href="/#contact"', 'href="/start/"'),
+]
+
+
+def fix_links(html):
+    for a, b in ALWAYS_FIXES + (LINK_FIXES if ABOUT_HIDDEN else []):
+        html = re.sub(a, b, html)
+    return html
+
+
 TRACK_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;"
             "var h=a.getAttribute('href');if(/calendly\\.com/.test(h))fbq('track','Contact',{method:'calendly'});"
             "else if(/^tel:/.test(h))fbq('track','Contact',{method:'phone'});else if(/^mailto:/.test(h))fbq('track','Contact',{method:'email'})},true);</script>")
@@ -1169,7 +1198,7 @@ def main():
         t = f.read_text(); thanks_pg = f.parts[-2:] == ("thanks", "index.html")
         if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
             t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
-        t2 = add_tracking(t, thanks_pg)
+        t2 = add_tracking(fix_links(t), thanks_pg)
         if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
