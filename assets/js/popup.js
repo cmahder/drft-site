@@ -14,7 +14,7 @@
     '<li>You send me your numbers each month.</li>' +
     '<li>At month end, we sit down and go through the results the way a buyer would.</li></ul>' +
     '<div class="erpop-a"><a class="btn" href="/exit-readiness/#program">See How It Works</a>' +
-    '<a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A Call</a></div>';
+    '<a class="btn btn-ghost" href="/start/">Learn More</a></div>';
   var shown = false;
   function close() { box.classList.remove("in"); try { localStorage.setItem(KEY, Date.now()); sessionStorage.setItem(KEY, "1"); } catch (e) {} setTimeout(function () { box.remove(); }, 300); document.removeEventListener("keydown", esc); }
   function esc(ev) { if (ev.key === "Escape") close(); }

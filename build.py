@@ -1033,6 +1033,29 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 
 
+CAL_RE = re.compile(r'<a([^>]*?)href="https://calendly\.com/[^"]*"([^>]*)>(.*?)</a>', re.S)
+
+
+def calendly_to_start(html):
+    """Booking lives only on /start/. Every other Calendly link becomes a Learn More link to /start/."""
+    def sub(m):
+        pre, post, inner = m.group(1), m.group(2), m.group(3)
+        attrs = pre + post
+        text = re.sub(r"<[^>]+>", "", inner).strip()
+        if not text:
+            new_inner = inner
+        elif 'class="btn' in attrs or "class='btn" in attrs:
+            new_inner = "Learn More"
+        elif text[:1].islower():
+            new_inner = "start here"
+        else:
+            new_inner = "Learn more &rarr;"
+            if inner.lstrip().startswith("<b>"):
+                new_inner = "<b>" + new_inner + "</b>"
+        return f'<a{pre}href="/start/"{post}>{new_inner}</a>'
+    return CAL_RE.sub(sub, html)
+
+
 def main():
     posts = dp.load_posts()
     all_stats = []; all_deals = []
@@ -1082,6 +1105,12 @@ def main():
     st = HERE / "start" / "index.html"
     st_t = re.sub(r"\d+ deals (tracked|announced) in " + str(YEAR), lambda m: f"{total} deals {m.group(1)} in {YEAR}", st.read_text())
     st.write_text(re.sub(r"<b>\d+</b>deals tracked in " + str(YEAR), f"<b>{total}</b>deals tracked in {YEAR}", st_t))
+    for f in HERE.rglob("*.html"):
+        if ".git" in f.parts or f.parts[-2:] == ("start", "index.html"):
+            continue
+        t = f.read_text()
+        if "calendly.com" in t:
+            f.write_text(calendly_to_start(t))
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
 
