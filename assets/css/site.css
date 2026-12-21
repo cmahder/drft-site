@@ -477,3 +477,5 @@ table.stack td:first-child[data-label]::after{content:""}
 @media (max-width:760px){.hero-v2 .vhome{max-width:240px;margin:0 auto}.buyers-band{padding:48px 0}}
 .hero-v2 p.hero-sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.82);max-width:640px;margin:0}
 .hero-v2 .hero-copy{gap:18px}
+.hero-v2 p.hero-lead{font-size:19px;line-height:1.5;color:rgba(255,255,255,.9);max-width:660px;margin:0}
+.hero-v2 p.hero-ind{font-size:15px;color:rgba(255,255,255,.75);max-width:660px;margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
