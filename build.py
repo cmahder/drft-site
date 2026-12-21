@@ -1030,7 +1030,7 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
-    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
+    with open(HERE / "_redirects", "a") as f: f.write("/about /start/ 302!\n/chris-mahder /start/ 302!\n/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 
 
 CAL_RE = re.compile(r'<a([^>]*?)href="https://calendly\.com/[^"]*"([^>]*)>(.*?)</a>', re.S)
