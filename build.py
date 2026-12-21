@@ -675,7 +675,7 @@ def content_page(p, all_stats, faq):
     body = hero + band
     if url == "/exit-readiness":
         body += """<section class="section tight" id="program"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">The Exit Readiness Program</h2>
-<div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for three months</div></div>
+<div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for six months</div></div>
 <ul style="flex:1 1 420px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul>
 <a class="btn" href=\"""" + BOOK + """\">Book A Call To Start</a></div></div></section>"""
     if url == "/business-valuation":
@@ -982,7 +982,7 @@ def not_found():
     return page("Page Not Found | DRFT Advisory", "Page not found.", body, "/404.html", active="", nopop=True)
 
 
-PROGRAM = """<div class="program" style="margin:8px 0 20px"><div><div class="price">$500</div><div>per month, for three months</div></div>
+PROGRAM = """<div class="program" style="margin:8px 0 20px"><div><div class="price">$500</div><div>per month, for six months</div></div>
 <ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul></div>"""
 
 

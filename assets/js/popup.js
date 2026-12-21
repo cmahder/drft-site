@@ -9,7 +9,7 @@
     '<button type="button" class="erpop-x" aria-label="Close">&times;</button>' +
     '<div class="eyebrow">Not Ready To Sell Yet?</div>' +
     '<div class="erpop-h">Exit Readiness</div>' +
-    '<div class="erpop-p"><b>$500 per month</b>, for three months.</div>' +
+    '<div class="erpop-p"><b>$500 per month</b>, for six months.</div>' +
     '<ul><li>Call, text, or email me anytime about what\'s going on in the business.</li>' +
     '<li>You send me your numbers each month.</li>' +
     '<li>At month end, we sit down and go through the results the way a buyer would.</li></ul>' +
