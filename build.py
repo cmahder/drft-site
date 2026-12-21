@@ -162,6 +162,104 @@ def bars(by_cat):
         f'<div class="barrow"><span class="lab">{e(c)}</span><span class="track"><i style="width:{n / mx * 100:.1f}%"></i></span><b>{n}</b></div>' for c, n in rows) + "</div>"
 
 
+
+# ---------- core-sector additions (Dec 2026 landing page plan) ----------
+CORE = {
+ "bp-dist": {
+  "drivers": [("Repeat Demand Over Project Work", "Maintenance, repair and replacement orders that come back every year are worth more than one-off project volume. Track the split."),
+              ("Customer Concentration", "Buyers discount a business when one contractor or builder is a big share of sales. Know your top-10 customer share."),
+              ("Value-Added Services", "Cutting, kitting, fabrication and installation earn higher margins and make customers stickier. Report that revenue separately."),
+              ("Supplier Relationships", "Buyers ask what happens if a key supplier changes terms or a line moves. Approved alternates protect value."),
+              ("Normalized Margins", "Tariff and commodity swings can flatter or hurt one year. Buyers price steady-state Adj. EBITDA, so show the normal margin."),
+              ("Local Contractor Relationships", "National distributors pay for relationships they can run through their own purchasing. Know which customers buy only from you.")],
+  "faq": [("Should I sell to a national distributor or a PE-backed platform?", "It depends on what you want after closing. Strategic distributors often pay for purchasing savings and fold the business into their brand. PE platforms more often keep your name and team and may offer a share of future growth through rollover equity. Running both in the same process shows you which matters more in price and terms."),
+          ("How do tariffs affect what my business is worth?", "Buyers look through one-time price spikes and dips. If tariffs lifted margins this year, expect them to normalize Adj. EBITDA back to a steady level. If tariffs squeezed margins, document the cost increase so you can make the case to add it back."),
+          ("What if one customer is a big share of sales?", "It is common, and it does not stop a sale, but buyers price the risk. Contracts, long tenure and a plan to diversify all help. It is better to address it a year or two before going to market."),
+          ("Will a buyer keep my brand and people?", "Many do, especially platforms building in a new region. It is a term you can negotiate, and it should be settled before you sign a letter of intent.")],
+  "proof": "At Barclays, Chris covered building products and distribution companies in M&amp;A, debt and equity advisory."},
+ "bp-mfg": {
+  "drivers": [("Channel And Customer Concentration", "Heavy dependence on one big-box retailer or national dealer is the first risk buyers price. Know your share by channel."),
+              ("Price Versus Volume", "Buyers separate growth from price increases and growth from more units sold. Volume growth is valued more."),
+              ("Normalized Margins", "Commodity and tariff swings move margins year to year. Buyers value steady-state Adj. EBITDA, not the best year."),
+              ("Plant Condition And Capex", "Deferred maintenance and capacity limits show up in diligence and in price. Know what the plant needs over the next few years."),
+              ("Product Niche And Specification", "Products that are specified by architects or engineers, or hard to substitute, earn higher multiples than commodity lines."),
+              ("End-Market Mix", "Repair and remodel demand is steadier than new construction. Buyers ask for the split.")],
+  "faq": [("Who buys building products manufacturers?", "Larger strategic manufacturers adding product lines or regions, and private equity platforms building a group of related brands. Our live tracker shows who has been active this year."),
+          ("Should I add new product lines before a sale?", "Be careful. Buyers usually value a business off one multiple. Adding a commodity line to a niche business can blur the story and lower the multiple on the whole company."),
+          ("How do buyers treat a big-box customer?", "As both an asset and a risk. Long tenure and steady programs help; heavy concentration or recent program changes get discounted."),
+          ("Do I need audited financials?", "Not always, but clean monthly financials and a quality-of-earnings review before going to market protect your price.")],
+  "proof": "At Barclays, Chris covered building products and distribution companies in M&amp;A, debt and equity advisory."},
+ "rental": {
+  "drivers": [("Time Utilization", "How much of the fleet is on rent drives revenue per dollar of equipment. Buyers ask for it by category."),
+              ("Fleet Age And Liquidation Value", "An older fleet means capex ahead. Buyers look at average age and what the fleet would sell for."),
+              ("Specialty Versus General Rental", "Specialty niches like pumps, power, trench and climate control earn higher margins and attract more buyers."),
+              ("Repeat Accounts", "Contractors and industrial customers who rent every year are worth more than one-time rentals."),
+              ("Branch Density", "Locations near a buyer's existing footprint are worth more to that buyer. Know who operates near you."),
+              ("Fleet Debt At Closing", "Equipment loans are paid off at closing, so what you take home depends on debt as much as on price.")],
+  "faq": [("How do buyers value an older fleet?", "They look at earnings and at the fleet itself. An older fleet means more capex soon, which buyers take into account in price. Records of maintenance and a clear replacement plan help."),
+          ("Do I need an equipment appraisal?", "Often yes for larger fleets, because buyers and lenders lean on liquidation value. Getting one early avoids surprises in diligence."),
+          ("What happens to my fleet loans when I sell?", "They are typically paid off from the purchase price at closing. Know your payoff amounts so you can compare offers on what you actually take home."),
+          ("Will the national rental companies make an offer?", "They are active buyers, especially of specialty businesses near their branches. Private equity platforms are also active. Our tracker shows who bought this year.")],
+  "proof": "Chris spent three years leading acquisitions for a PE-backed services company, on the buyer's side of the table."},
+ "diesel": {
+  "drivers": [("Recurring Preventive Maintenance", "Scheduled PM work for fleets is steadier than one-off repairs, and buyers value it more."),
+              ("Fleet Contract Concentration", "A few large fleet customers can be a strength or a risk. Buyers ask whether contracts survive a change of owner."),
+              ("Technician Bench", "Good techs are the scarcest asset in this industry. Tenure, certifications and retention plans all show up in price."),
+              ("Mobile Service", "Mobile trucks extend reach without new buildings, and buyers building fleet networks look for them."),
+              ("Owner Dependence", "Many owners are still turning wrenches. The less the shop depends on you day to day, the more it is worth."),
+              ("Shop Real Estate", "Owning the building gives you options: sell it with the business, keep it and lease it back, or sell it separately.")],
+  "faq": [("A platform called me about buying my shop. What now?", "Listen, but do not negotiate alone. One buyer's first offer is rarely its best. Knowing who else is buying in your region gives you a reference point before you answer."),
+          ("Do I have to stay after the sale?", "Usually for a transition period, and sometimes longer if you keep a stake. How long, and in what role, is a term you can negotiate."),
+          ("What happens to my building?", "You can include it, keep it and lease it to the buyer, or sell it separately. Each changes your proceeds and taxes differently, so decide before going to market."),
+          ("How do I keep my techs through a sale?", "Buyers often fund retention bonuses for key techs. Planning who is told and when protects the team and the price.")],
+  "proof": "Chris spent three years leading acquisitions for a PE-backed services company, on the buyer's side of the table."},
+ "fls": {
+  "drivers": [("Recurring Inspection Revenue", "Inspection, testing and maintenance work that repeats every year is what buyers pay most for. Track it separately from installs."),
+              ("Deficiency-To-Repair Conversion", "Inspections that turn into repair work show a business that captures the full value of each customer."),
+              ("Service Mix", "Extinguisher, suppression, sprinkler, alarm and special hazard work each attract different buyers. Know your mix."),
+              ("Licenses And Certified Techs", "Buyers check who holds the licenses and NICET certifications, and whether they stay after the sale."),
+              ("Customer Concentration", "A broad base of commercial customers is worth more than a few large accounts."),
+              ("Local Relationships", "Standing with local fire authorities and general contractors is hard for a new entrant to copy.")],
+  "faq": [("Should I sell to a national consolidator or a smaller platform?", "National consolidators usually bring you under their brand; smaller platforms more often keep your name and your role. Decide which matters more to you before talks start, because it shapes which buyers to approach."),
+          ("Will my techs and license holder stay?", "Buyers will ask. Retention agreements and a plan for who holds the licenses after closing protect the deal."),
+          ("How is inspection revenue valued versus installs?", "Recurring inspection and service revenue is valued well above project and install revenue. The more of your revenue repeats each year, the higher the multiple."),
+          ("What happens when my platform's owner sells?", "If you roll equity into a PE-backed platform, your second payout depends on that later sale. Look at how long the owner has held the platform before you roll.")],
+  "proof": "Chris spent three years leading acquisitions for a PE-backed services company, on the buyer's side of the table."},
+}
+NOT_YET = [("Stay Informed", "DRFT Deal Notes every Friday: the week's deals and what they mean for owners.", "/deal-notes/", "Get Deal Notes"),
+           ("See Where You Stand", "The free Exit Readiness Scorecard takes about 5 minutes.", "/exit-readiness-scorecard/", "Take The Scorecard"),
+           ("Get A Valuation Range", "A free estimate of what businesses like yours are trading for, given as a range.", "/business-valuation/", "Get A Free Estimate"),
+           ("Get Ready To Sell", "Exit Readiness: each month we go through your numbers the way a buyer would, and work on the value drivers above.", "/exit-readiness/", "See Exit Readiness"),
+           ("Growing By Acquisition?", "Buy-side help for owners who want to buy a competitor instead.", "/buy-side-advisory/", "See Buy-Side Help")]
+
+
+def core_drivers(key, name):
+    c = CORE[key]
+    cards = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in c["drivers"])
+    return f"""<section class="section"><div class="wrap"><h2 class="h3">What Buyers Pay For In {e(name)}</h2>
+  <p class="lead" style="font-size:16px;max-width:760px">What moves the price, and what you can do about it before a sale.</p>
+  <div class="cardgrid">{cards}</div>
+</div></section>"""
+
+
+def core_not_yet(key):
+    cards = "".join(f'<div class="card" style="background:#fff"><h3>{t}</h3><p>{d}</p><a class="link" href="{h}"><b>{l} &rarr;</b></a></div>' for t, d, h, l in NOT_YET)
+    return f"""<section class="section" id="not-yet" style="background:var(--cream)"><div class="wrap"><h2 class="h3">Not Selling Yet? Know Your Number Like PE Owners Do</h2>
+  <p class="lead" style="font-size:16px;max-width:760px">Private equity and corporate owners get a valuation read every quarter and see how their numbers compare with competitors, so they know when to push, fix or sell. Independent owners rarely get either. Start here.</p>
+  <div class="cardgrid">{cards}</div>
+</div></section>"""
+
+
+def core_faq(key, name):
+    c = CORE[key]
+    qs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c["faq"])
+    return f"""<section class="section" style="padding-top:0"><div class="wrap two">
+  <div><h2 class="h3">Owner Questions</h2><div class="faq">{qs}</div></div>
+  <div><h2 class="h3">Why Work With Chris</h2><p class="lead" style="font-size:16px">{c["proof"]} Before that, leveraged loan underwriting at Allied Irish Banks. 7+ years in banking and 40+ buy-side and sell-side transactions closed, including deals done at prior firms.</p>
+  <div class="actions"><a class="btn" href="/sell-side-advisory/">See How A Sale Works With DRFT</a><a class="btn btn-ghost" href="/chris-mahder/">About Chris</a></div></div>
+</div></section>"""
+
+
 def lead_form(name, slug):
     opts = "".join(f"<option>{s}</option>" for s in dp.STATES)
     inds = "".join(f'<option{" selected" if i[2] == name else ""}>{e(i[2])}</option>' for i in dp.INDUSTRIES)
@@ -209,6 +307,16 @@ def industry_page(ind, deals, plats, s, posts):
             f'<a class="post" href="{local_post(p)}"><span class="d"><b>{datetime.date.fromisoformat(p["date"]).strftime("%d")}</b><span>{datetime.date.fromisoformat(p["date"]).strftime("%b")}</span></span>'
             f'<span class="b"><b>{e(p["title"])}</b><span>{e(p["summary"])}</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>' for p in posts[:4])
         posts_html = f'<section class="section" style="padding-top:0"><div class="wrap"><h2 class="h3">{e(name)} Deal Write-Ups</h2><div class="posts">{items}</div></div></section>'
+    core = key in CORE
+    if core:
+        hero_actions = f'<div class="actions"><a class="btn" href="/sell-side-advisory/">Thinking About Selling? See How It Works</a><a class="btn btn-ghost" href="#not-yet">Not Selling Yet? Start Here</a></div><p><a href="#buyer-list"><b>Get the buyers active in your state &rarr;</b></a> &nbsp;&middot;&nbsp; <a href="{TRACKER}/{slug}/">Open the live {e(name)} tracker &rarr;</a></p>'
+    else:
+        hero_actions = f'<div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="{TRACKER}/{slug}/">Open The Live {e(name)} Tracker</a></div>'
+    drivers_html = core_drivers(key, name) if core else ""
+    not_yet_html = core_not_yet(key) if core else ""
+    faq_html = core_faq(key, name) if core else ""
+    after_form = ('<a href="/sell-side-advisory/"><b>Thinking about a sale? See how DRFT runs one &rarr;</b></a>' if core
+                  else f'<a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>')
     body = f"""<section class="page-hero">
   <div class="wrap">
     <div class="crumbs"><a href="/industries/">Industries</a> &nbsp;/&nbsp; <a href="/industries/#{slugify(group)}">{group}</a> &nbsp;/&nbsp; {e(name)}</div>
@@ -216,13 +324,14 @@ def industry_page(ind, deals, plats, s, posts):
     <h1>Selling {article(name)} {e(name)} Business</h1>
     <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers announced {s['total']} US {e(noun)} acquisitions so far this year. {e(lead)}</p>
     {caveat}
-    <div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="{TRACKER}/{slug}/">Open The Live {e(name)} Tracker</a></div>
+    {hero_actions}
     {f'<p><a href="{GUIDE[key]}/"><b>How buyers value {article(name).lower()} {e(name)} business, and how to prepare &rarr;</b></a></p>' if key in GUIDE else ""}
   </div>
 </section>
 <section class="band on-navy"><div class="wrap"><div class="stats">
   <div><b>{s['total']}</b>Deals announced in {YEAR}</div><div><b>{s['buyers']}</b>Active buyers</div><div><b>{s['states']}</b>States with a deal</div><div><b>{len(s['window'])}</b>Platforms in the 4&ndash;6 year exit window</div>
 </div><p class="livelink"><a href="{TRACKER}/{slug}/">Every {e(name)} deal, updated as they are announced, on the live DRFT Deal Tracker &rarr;</a></p></div></section>
+{drivers_html}
 <section class="section"><div class="wrap two">
   <div><h2 class="h3">Most Active Buyers</h2><p class="lead" style="font-size:16px">Ranked by {YEAR} deals, with who owns them.</p>
   <div class="scroll"><table><thead><tr><th>Buyer</th><th>Owner</th><th class="num">Deals</th></tr></thead><tbody>{rows}</tbody></table></div></div>
@@ -233,6 +342,7 @@ def industry_page(ind, deals, plats, s, posts):
   <div><a class="btn" href="/sell-side-advisory/">How We Work</a></div></div>
   <div><div class="minis">{steps}</div></div>
 </div></section>
+{not_yet_html}
 <section class="section"><div class="wrap"><h2 class="h3">The Hold Clock</h2>
   <p class="lead" style="font-size:16px;max-width:760px;margin:8px 0 20px">How long each platform's private equity owner has held it. Owners usually sell in 4 to 6 years, and platforms in that window often push for growth before their own sale.</p>
   <div class="scroll"><table><thead><tr><th>Platform</th><th>Owner</th><th>Since</th><th class="num">Years</th><th class="num">{YEAR} Deals</th><th style="padding-left:16px">Stage</th></tr></thead><tbody>{hold_rows or '<tr><td colspan="6">No platform investment dates published yet.</td></tr>'}</tbody></table></div>
@@ -243,11 +353,12 @@ def industry_page(ind, deals, plats, s, posts):
   <p style="font-size:14px;color:var(--soft);margin-top:12px">Sources include company press releases and {e(srcs)}. <a href="{TRACKER}/{slug}/"><b>See the full tracker page &rarr;</b></a></p>
 </div></section>
 {posts_html}
+{faq_html}
 <section class="section on-navy" id="buyer-list"><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
   <h2 class="h2">Get The Buyers Active In Your State</h2>
   <p class="lead" style="max-width:760px">Tell us your state and we'll send the {e(noun)} buyers that have bought near you, who owns them, and how long they've held. Free, from an M&amp;A advisor who has closed 40+ deals.</p>
   {lead_form(name, slug)}
-  <a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>
+  {after_form}
 </div></section>"""
     title = f"Selling {article(name)} {name} Business: Who Is Buying in {YEAR} | DRFT Advisory"
     desc = f"{s['total']} US {noun} acquisitions in {YEAR}: the most active buyers, {'what they are buying' if s['by_cat'] else 'where they are buying'}, and which PE platforms are in their exit window."
