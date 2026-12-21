@@ -251,7 +251,7 @@ def core_not_yet(key):
 
 
 # One bio used everywhere (industry pages; /start/ carries the same text).
-BIO = "DRFT brings larger-company M&amp;A quality to small business owners and takes on a limited number of engagements at a time. Before founding DRFT, Chris was VP of M&amp;A at a high-growth, multi-location site services and waste company. He has sat on the buyer&#x27;s side of the table and knows what buyers look for."
+BIO = "DRFT brings large-cap investment banking quality to small business owners. If your goal is to sell to a public company or private equity, balance the scales with an advisor who has negotiated from all sides of the table. Before founding DRFT, Chris was VP of M&amp;A at a high-growth, multi-location site services and waste company. He has sat on the buyer&#x27;s side and knows what buyers look for."
 
 
 def core_faq(key, name):
