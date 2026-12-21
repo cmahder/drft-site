@@ -496,3 +496,11 @@ table.stack td:first-child[data-label]::after{content:""}
 .hero-cv li{font-size:15px;line-height:1.4;color:rgba(255,255,255,.75)}
 .hero-cv li b{display:block;color:#fff;font-weight:600}
 @media (max-width:560px){.hero-cv{grid-template-columns:1fr}}
+/* Phones: intro, Learn More, video, then experience */
+@media (max-width:760px){
+.hero-v2 .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:18px}
+.hero-v2 .hero-copy{display:contents}
+.hero-v2 .actions{order:1}
+.hero-v2 .vhome{order:2;flex:none;width:240px;margin:14px auto}
+.hero-v2 .hero-cv{order:3}
+}
