@@ -458,3 +458,33 @@ table.stack td:first-child[data-label]::after{content:""}
 .vr-flag p:last-child{margin:0}
 .vr-flag .vr-flag-h{font-weight:700;color:var(--navy);font-size:18px}
 .vtool a.btn:not(.ghost){color:#fff}
+
+/* Homepage hero v2: headline + proof + video; buyer lookup in its own band below */
+.hero-v2 .wrap{align-items:center}
+.hero-v2 h1{font-size:clamp(34px,4.3vw,56px);line-height:1.04;letter-spacing:-1.5px;max-width:none}
+.hero-v2 p{max-width:680px}
+.hero-v2 .hero-copy{flex:1 1 600px}
+.hero-proof{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px;color:rgba(255,255,255,.88)}
+.hero-proof b{color:var(--gold);font-size:20px}
+.hero-v2 .actions{align-items:center;gap:20px}
+.hero-link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hero-v2 .vhome{flex:0 1 300px}
+.buyers-band{padding:72px 0;background:var(--cream)}
+.buyers-band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.buyers-copy{flex:1 1 360px;display:flex;flex-direction:column;gap:16px}
+.buyers-copy p{font-size:18px;color:var(--soft);max-width:460px}
+.buyers-band .lookup{box-shadow:0 18px 48px rgba(15,36,64,.14)}
+@media (max-width:760px){.hero-v2 .vhome{max-width:240px;margin:0 auto}.buyers-band{padding:48px 0}}
+.hero-v2 p.hero-sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.82);max-width:640px;margin:0}
+.hero-v2 .hero-copy{gap:18px}
+.hero-v2 p.hero-lead{font-size:19px;line-height:1.5;color:rgba(255,255,255,.9);max-width:660px;margin:0}
+.hero-v2 p.hero-ind{font-size:15px;color:rgba(255,255,255,.75);max-width:660px;margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+
+/* We've Walked The Yard: prep (left) + execution card (right) */
+.yard-kicker{font-size:13px!important;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)!important;margin:0}
+.exec-card{flex:1 1 420px;background:rgba(15,36,64,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:16px;backdrop-filter:blur(2px)}
+.exec-card h3{font-size:24px;line-height:1.25;margin:0;color:#fff}
+.exec-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.exec-card li{position:relative;padding-left:26px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.86)}
+.exec-card li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:2px;background:var(--gold)}
+.exec-card li b{color:#fff}
