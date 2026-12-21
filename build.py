@@ -1074,6 +1074,11 @@ def main():
     total = sum(s["total"] for _, s in all_stats); home = HERE / "index.html"
     h = re.sub(r"\d+ deals tracked in " + str(YEAR), f"{total} deals tracked in {YEAR}", home.read_text())
     home.write_text(re.sub(r"\d+ Deals Tracked In " + str(YEAR), f"{total} Deals Tracked In {YEAR}", h))
+    for sp in ("sell-side-advisory", "lp/sell"):
+        f = HERE / sp / "index.html"
+        if f.exists() and 'id="process"' not in f.read_text():
+            f.write_text(re.sub(r'<section class="([^"]*)">(<div class="wrap"><div class="prose"><h2 class="h3">The Process, With Timelines)',
+                                r'<section class="\1" id="process">\2', f.read_text(), count=1))
     st = HERE / "start" / "index.html"
     st_t = re.sub(r"\d+ deals (tracked|announced) in " + str(YEAR), lambda m: f"{total} deals {m.group(1)} in {YEAR}", st.read_text())
     st.write_text(re.sub(r"<b>\d+</b>deals tracked in " + str(YEAR), f"<b>{total}</b>deals tracked in {YEAR}", st_t))
