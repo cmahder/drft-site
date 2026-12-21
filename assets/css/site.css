@@ -510,3 +510,5 @@ table.stack td:first-child[data-label]::after{content:""}
 #vf2-slot{margin:24px 0 32px}
 .vf .money.pct input{padding-left:12px}
 .vf .money.pct i:first-child,.vf .money.pct i:last-child{left:auto;right:12px}
+#sc-start[hidden]{display:none}
+.vr-flag[hidden]{display:none}

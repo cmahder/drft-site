@@ -110,7 +110,7 @@ PLACEMENTS = {
             [("J5BtTLE_W2E", "Presentation Matters", "3:07"), ("PDeTEc0o1l8", "How a Buyer Reads Your P&L", "3:12"),
              ("4rjru8O52b0", "From Net Income to Adj. EBITDA", "14:25"), ("BfeE0dDJtAE", "Personal Add-Backs", "5:47"),
              ("M9po7lE0m04", "Owner Compensation and Rent", "6:54")],
-            ("Take The Free Exit Readiness Assessment", "/exit-readiness-scorecard/"))),
+            ("Take The Free Exit Readiness Assessment", "/exit-readiness/#program"))),
         ("The seven areas buyers look at", "after", feature(
             "LhBCRwm_x7w", "Your Biggest Customer Built Your Business. Now It Could Cost You.", "Customer Concentration", "Is One Customer Too Big A Share Of Your Sales?",
             "The customer that helped you grow can become the first thing a buyer worries about. If one account is a large share of revenue, buyers will price in that risk, so it is worth addressing before you go to market.",

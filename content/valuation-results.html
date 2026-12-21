@@ -3,10 +3,11 @@
 <p class="lede">Answer a few questions about your business and your value range will show here.</p>
 <p><a class="btn" href="/business-valuation/#valuation-form">Start my free valuation</a></p></div></div>
 <form class="vf" id="vf2" name="valuation-details" method="POST" data-netlify="true" netlify-honeypot="company_url" hidden novalidate>
-<input type="hidden" name="form-name" value="valuation-details"><input type="hidden" name="name"><input type="hidden" name="email"><input type="hidden" name="website"><input type="hidden" name="industry_name"><input type="hidden" name="sales_this_year"><input type="hidden" name="profit_this_year"><input type="hidden" name="wide_low"><input type="hidden" name="wide_high"><input type="hidden" name="result_status"><input type="hidden" name="result_low"><input type="hidden" name="result_high">
+<input type="hidden" name="form-name" value="valuation-details"><input type="hidden" name="name"><input type="hidden" name="email"><input type="hidden" name="industry_name"><input type="hidden" name="sales_this_year"><input type="hidden" name="profit_this_year"><input type="hidden" name="example_low"><input type="hidden" name="example_high"><input type="hidden" name="result_status"><input type="hidden" name="result_low"><input type="hidden" name="result_high">
 <p class="hidden"><label>Leave this empty <input name="company_url"></label></p>
-<fieldset><legend>Want a tighter range?</legend>
-<p class="soft" style="margin:0">Eight quick questions, about two minutes. Rough answers are fine.</p>
+<fieldset><legend>Get a range for your business</legend>
+<p class="soft" style="margin:0">Ten quick questions, about three minutes. Enter dollars in millions: $4.5mm is 4.5, and $450k is 0.45. Rough numbers are fine.</p>
+<div class="row"><label>Sales, this year<span class="money"><i>$</i><input name="rev3" inputmode="decimal" placeholder="4.5" required><i>mm</i></span></label><label>Annual profit <span>Adj. EBITDA, if you know it.</span><span class="money"><i>$</i><input name="eb2" inputmode="decimal" placeholder="0.8" required><i>mm</i></span></label></div>
 <div class="row"><label>Sales, last year<span class="money"><i>$</i><input name="rev2" inputmode="decimal" placeholder="0.0" required><i>mm</i></span></label><label>Sales, two years ago<span class="money"><i>$</i><input name="rev1" inputmode="decimal" placeholder="0.0" required><i>mm</i></span></label></div>
 <label>Who runs day-to-day operations?<select name="o1" required><option value="">Choose one</option><option value="no">I do</option><option value="yes">A manager or management team</option><option value="shared">Shared between me and a manager</option></select></label>
 <label>Who holds the key customer relationships?<select name="o2" required><option value="">Choose one</option><option value="yes">I do</option><option value="no">My office team</option><option value="shared">Shared between me and my office team</option></select></label>
@@ -14,29 +15,29 @@
 <label>Does the business need a license that only you hold?<select name="o4" required><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Do you work more than 50 hours a week in the business?<select name="o5" required><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Largest customer, as a percent of sales<span class="money pct"><input name="top_customer" inputmode="decimal" placeholder="15" required><i>%</i></span></label>
+<label>Company website <span>Optional.</span><input name="website" autocomplete="url" autocapitalize="none" placeholder="yourcompany.com"></label>
 <label id="x-techs" class="hidden">Field employee count <span>Optional. Technicians, installers, crew members and drivers.</span><input name="field_employees" inputmode="numeric"></label>
 <label id="x-capex" class="hidden">Annual capital spending (CapEx) <span>Optional. Equipment, machinery, vehicles and plant in a typical year.</span><span class="money"><i>$</i><input name="annual_capex" inputmode="decimal" placeholder="0.0"><i>mm</i></span></label>
 <label id="x-fleet" class="hidden">Fleet replacement value <span>Optional. What it would cost to replace the whole rental fleet today.</span><span class="money"><i>$</i><input name="fleet_value" inputmode="decimal" placeholder="0.0"><i>mm</i></span></label>
 </fieldset>
 <p class="err" id="vf2-err" role="alert"></p>
-<button class="btn" type="submit">Tighten my range</button>
+<button class="btn" type="submit">See my custom range</button>
 </form>
 <script src="/assets/js/valuation-tool.js"></script>
 <script>/* Sales per field employee grades (Chris, 2026-12-15): [weak below, strong at or above]. Same scale for all five service industries. */
 var DRFT_PER_EMP={};['res_svc_pest','res_svc_fire_safety','res_svc_plumbing','res_svc_landscaping','com_svc_diesel'].forEach(function(k){DRFT_PER_EMP[k]=[100000,200000]});
-function drftRenderValuation(el,input,fleet,wide){var V=window.DRFTValuation,w=wide?V.wide(wide):null,r=input?V.value(input):w,h='';
+function drftRenderValuation(el,input,fleet,ex){var V=window.DRFTValuation,w=ex?V.example(ex):null,r=input?V.value(input):w,h='';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function mm(x){return x>=1e6?'$'+(x/1e6).toFixed(1)+'mm':'$'+Math.round(x/1e3)+'k'}
 function pc(x){return Math.round(x*100)+'%'}
 if(r.status==='valued'){
 var nm=r.industry.replace(/ \(.*$/,'');if(!/^HVAC/.test(nm))nm=nm.charAt(0).toLowerCase()+nm.slice(1);var who=esc(nm)+' businesses';
-if(r.wide){h+='<p class="eyebrow">Your starting range</p><p class="vr-range">'+mm(r.range.low)+' to '+mm(r.range.high)+'</p>';
-h+='<p class="lede">We know this is a wide range. It only uses your industry, sales and profit. By our estimate, buyers pay about '+r.multiples.low+' to '+r.multiples.high+' times profit for '+who+' of your size.</p><div id="vf2-slot"></div>'}else{
-var tighter=w&&w.range&&(r.range.high-r.range.low)<(w.range.high-w.range.low);
-h+='<p class="eyebrow">'+(tighter?'Your tighter range':'Your updated range')+'</p><p class="vr-range">'+mm(r.range.low)+' to '+mm(r.range.high)+'</p>';
-if(w&&w.range)h+='<p class="note" style="margin:0 0 12px">Your starting range was '+mm(w.range.low)+' to '+mm(w.range.high)+'.</p>';
+if(r.example){h+='<p class="eyebrow">What a typical business your size is worth</p><p class="vr-range">'+mm(r.range.low)+' to '+mm(r.range.high)+'</p>';
+h+='<p class="lede">Picture '+(/^(HVAC|equipment)/i.test(nm)?'an ':'a ')+esc(nm)+' business with about '+mm(r.sales)+' in sales and a '+pc(r.margin)+' profit margin. We estimate it would sell for '+mm(r.range.low)+' to '+mm(r.range.high)+', or about '+r.multiples.low+' to '+r.multiples.high+' times profit.</p><p>Your business is not the average one. Give us a little more and we will dial it in.</p><div id="vf2-slot"></div>'}else{
+h+='<p class="eyebrow">Your custom range</p><p class="vr-range">'+mm(r.range.low)+' to '+mm(r.range.high)+'</p>';
+if(w&&w.range)h+='<p class="note" style="margin:0 0 12px">The typical business we showed you first was '+mm(w.range.low)+' to '+mm(w.range.high)+'.</p>';
 h+='<p class="lede">Based on your answers, your business sits in '+esc(r.position)+' of the range buyers pay for '+who+' of your size'+(r.discounts.length?', before the adjustments below':'')+'.</p>'}
-if(!r.wide){h+='<h2 style="margin-top:28px">What your answers changed</h2><ul class="vr-list">';
+if(!r.example){h+='<h2 style="margin-top:28px">What your answers changed</h2><ul class="vr-list">';
 h+='<li><b>Growth and margin.</b> Sales '+(r.growth<0?'fell about '+pc(-r.growth):'grew about '+pc(r.growth))+' a year, and '+(r.marginBasis==='ebitda_less_capex'?'profit after CapEx':'profit')+' is about '+pc(r.margin)+' of sales. Together they put you in '+esc(r.position)+' of the range for your industry and size.</li>';
 var own=0,cust=1;r.discounts.forEach(function(d){if(/^Owner/.test(d.label))own=d.discount;else cust*=1-d.discount});cust=1-cust;
 if(input.ownerDependence)h+='<li><b>How much the business depends on you.</b> '+(own?'Buyers would see a business that leans on you, which lowers the range by about '+pc(own)+'.':'Your answers show a business that can run without you, so nothing came off for this.')+'</li>';
@@ -59,20 +60,21 @@ h+='<div class="vr-cta" style="margin-top:36px"><div><h2>Talk it through with Ch
 h+='<p class="vr-disc">'+esc(V.disclaimer)+'</p>';
 el.innerHTML=h}
 (function(){var KEY='drft_valuation',V=window.DRFTValuation,vr=document.getElementById('vr'),f=document.getElementById('vf2'),d=null;try{d=JSON.parse(sessionStorage.getItem(KEY))}catch(x){}
-if(!V||!d||!(d.wide||d.input))return;
+if(!V||!d||!(d.ex||d.input))return;
 function num(s){s=String(s).toLowerCase().replace(/[$,\s]/g,'');var neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[()\-]/g,'');var k=1;
 if(/m$/.test(s)){k=1e6;s=s.replace(/m+$/,'')}else if(/k$/.test(s)){k=1e3;s=s.slice(0,-1)}
 if(!/^\d*\.?\d+$/.test(s))return NaN;var x=parseFloat(s)*k;return neg?-x:x}
 function mm(s){var t=String(s).toLowerCase().replace(/[$,\s]/g,'').replace(/mm$/,'m');var x=num(t);if(isNaN(x))return x;if(/[km]$/.test(t)||Math.abs(x)>=10000)return x;return x*1e6}
-function show(){drftRenderValuation(vr,d.input,d.fleet,d.wide);var slot=document.getElementById('vf2-slot');if(slot){slot.appendChild(f);f.hidden=false}}
-show();if(!d.wide)return;
-var E=f.elements,err=document.getElementById('vf2-err'),id=d.wide.profileId,sales=d.wide.sales,eb=d.wide.adjustedEbitda;
+function show(){drftRenderValuation(vr,d.input,d.fleet,d.ex);var slot=document.getElementById('vf2-slot');if(slot){slot.appendChild(f);f.hidden=false}}
+show();if(!d.ex)return;
+var E=f.elements,err=document.getElementById('vf2-err'),id=d.ex.industry;
 function on(k,list){if(list.indexOf(id)>=0)document.getElementById(k).className=''}
 on('x-techs',['res_svc_pest','res_svc_fire_safety','res_svc_plumbing','res_svc_landscaping','com_svc_diesel']);on('x-capex',['com_mfr_building_products','res_mfr_structural']);on('x-fleet',['com_svc_equipment_rental']);
 f.addEventListener('submit',function(ev){ev.preventDefault();err.textContent='';
 function bad(k,m){err.textContent=m;E[k].focus()}
-var need=['rev2','rev1','o1','o2','o3','o4','o5','top_customer'];
-for(var i=0;i<need.length;i++){if(!E[need[i]].value.trim())return bad(need[i],'Please answer all eight questions. Rough answers are fine.')}
+var need=['rev3','eb2','rev2','rev1','o1','o2','o3','o4','o5','top_customer'];
+for(var i=0;i<need.length;i++){if(!E[need[i]].value.trim())return bad(need[i],'Please answer all ten questions. Rough answers are fine.')}
+var sales=mm(E.rev3.value),eb=mm(E.eb2.value);if(!(sales>0))return bad('rev3','Please enter sales as a number, for example 4.5.');if(isNaN(eb))return bad('eb2','Please enter profit as a number, for example 0.8.');if(eb>=sales)return bad('eb2','Profit should be less than sales. Please check both numbers.');
 var r1=mm(E.rev1.value),r2=mm(E.rev2.value);if(!(r2>0))return bad('rev2','Please enter sales as a number, for example 4.2.');if(!(r1>0))return bad('rev1','Please enter sales as a number, for example 4.0.');
 var top=parseFloat(E.top_customer.value.replace('%',''));if(!(top>=0&&top<=100))return bad('top_customer','Largest customer should be a percent between 0 and 100.');
 function own(k){var v=E[k].value;return v==='shared'?.5:v==='yes'}
@@ -80,9 +82,9 @@ var input={profileId:id,revenue:[r1,r2,sales],adjustedEbitda:[eb,eb],ownerDepend
 if((t=E.field_employees.value.trim())){t=parseFloat(t.replace(/,/g,''));if(!(t>=1))return bad('field_employees','Please enter a number of employees, or leave it blank.');fleet={techs:t,perTech:sales/t}}
 if((c=E.annual_capex.value.trim())){c=mm(c);if(!(c>=0))return bad('annual_capex','Please enter CapEx in millions of dollars, or leave it blank.');fleet={capex:c,capexPct:c/sales};input.annualCapex=c}
 if((v=E.fleet_value.value.trim())){v=mm(v);if(!(v>0))return bad('fleet_value','Please enter fleet value in millions of dollars, or leave it blank.');fleet={value:v,ratio:sales/v}}
-var r=V.value(input),w=V.wide(d.wide);if(r.status==='input_error'){err.textContent=r.message;return}
-var who=d.who||{};['name','email','website','industry_name'].forEach(function(k){E[k].value=who[k]||''});
-E.sales_this_year.value=sales;E.profit_this_year.value=eb;E.wide_low.value=w.range.low;E.wide_high.value=w.range.high;E.result_status.value=r.status;E.result_low.value=r.range?r.range.low:'';E.result_high.value=r.range?r.range.high:'';
+var r=V.value(input),w=V.example(d.ex);if(r.status==='input_error'){err.textContent=r.message;return}
+var who=d.who||{};['name','email','industry_name'].forEach(function(k){E[k].value=who[k]||''});
+E.sales_this_year.value=sales;E.profit_this_year.value=eb;E.example_low.value=w.range.low;E.example_high.value=w.range.high;E.result_status.value=r.status;E.result_low.value=r.range?r.range.low:'';E.result_high.value=r.range?r.range.high:'';
 d.input=input;d.fleet=fleet;try{sessionStorage.setItem(KEY,JSON.stringify(d))}catch(x){}
 var body=new URLSearchParams(new FormData(f)).toString(),b=f.querySelector('button');b.disabled=true;b.textContent='Working...';
 function go(){show();vr.scrollIntoView()}

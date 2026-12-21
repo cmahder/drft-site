@@ -227,7 +227,7 @@ CORE = {
   "proof": "Chris spent three years leading acquisitions for a PE-backed services company, on the buyer's side of the table."},
 }
 NOT_YET = [("Stay Informed", "DRFT Deal Notes every Friday: the week's deals and what they mean for owners.", "/deal-notes/", "Get Deal Notes"),
-           ("See Where You Stand", "The free Exit Readiness Scorecard takes about 5 minutes.", "/exit-readiness-scorecard/", "Take The Scorecard"),
+           ("See Where You Stand", "The free Exit Readiness Scorecard takes about 5 minutes.", "/exit-readiness/#program", "Take The Scorecard"),
            ("Get A Valuation Range", "A free estimate of what businesses like yours are trading for, given as a range.", "/business-valuation/", "Get A Free Estimate"),
            ("Get Ready To Sell", "Exit Readiness: each month we go through your numbers the way a buyer would, and work on the value drivers above.", "/exit-readiness/", "See Exit Readiness"),
            ("Growing By Acquisition?", "Buy-side help for owners who want to buy a competitor instead.", "/buy-side-advisory/", "See Buy-Side Help")]
@@ -474,7 +474,7 @@ def fix(inner):
     """Rewrite links and image addresses inside a fragment."""
     def href(m):
         h = m.group(1)
-        if h.startswith("https://forms.drftadvisory.com/exit-readiness"): h = "/exit-readiness-scorecard/"
+        if h.startswith("https://forms.drftadvisory.com/exit-readiness"): h = "/exit-readiness/#program"
         if h in ("#contact", "/#contact"): h = "/contact/"
         elif h.startswith("/") and not h.startswith("//"):
             path, sep, frag = h.partition("#")
@@ -626,7 +626,7 @@ def VAL_SECTION():
     """The valuation survey (moved here from deals.drftadvisory.com/valuation). Form and scripts live in content/valuation-form.html."""
     form = (HERE / "content" / "valuation-form.html").read_text()
     return ('<section class="section tight" id="valuation-form"><div class="wrap narrow vtool" id="vf-box"><h2 class="h3">Start My Free Valuation</h2>'
-            '<p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers. About a minute, and rough numbers are fine.</p>'
+            '<p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers. Four quick answers to start.</p>'
             + form + '</div></section>')
 
 
@@ -652,6 +652,8 @@ def content_page(p, all_stats, faq):
     btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for k, (h, inner) in enumerate(links[:3]))
     imgs = "".join(img(a) for t, a, inner in after if t == "img")
     crumbs = crumbs_for(url, h1)
+    if url == "/exit-readiness":
+        btns = '<a class="btn" href="#program">Get Started</a>' + btns.replace('class="btn"', 'class="btn btn-ghost"', 1)
     if url == "/sell-side-advisory":
         btns += '<a class="btn btn-ghost" href="/business-valuation/">Get A Confidential Valuation</a>'
     aside = hero_aside(url) if url in SERVICE_PAGES else ""
@@ -674,10 +676,8 @@ def content_page(p, all_stats, faq):
 </div></div></section>"""
     body = hero + band
     if url == "/exit-readiness":
-        body += """<section class="section tight" id="program"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">The Exit Readiness Program</h2>
-<div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for six months</div></div>
-<ul style="flex:1 1 420px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul>
-<a class="btn" href=\"""" + BOOK + """\">Book A Call To Start</a></div></div></section>"""
+        import scorecard
+        body += scorecard.program_section()
     if url == "/business-valuation":
         body += VAL_SECTION()
     rest = secs[1:]
@@ -907,7 +907,7 @@ def resources_page():
 <p style="font-size:14px;color:var(--soft);margin:0;flex:1 1 100%">We'll only use this to send you DRFT Advisory resources. No spam. <a href="/privacy/">Privacy Policy</a>.</p>
 </form>"""
     items = [("Deal Tracker", f"Who is buying in {len(dp.INDUSTRIES)} industries: the most active buyers, where they are buying and the latest deals.", TRACKER + "/", "Open the live tracker"),
-             ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "/exit-readiness-scorecard/", "Take the scorecard"),
+             ("Exit Readiness Scorecard", "Not ready to talk yet? Score yourself first with the free scorecard.", "/exit-readiness/#program", "Take the scorecard"),
              ("Confidential Valuation", "A confidential, high-level valuation based on how buyers in your industry price deals. No cost, no obligation.", "/business-valuation/", "Start my free valuation"),
              ("Industry Maps", "Maps tracking private equity consolidation and geographic competition across industries we cover.", "/industry-maps/", "View the maps"),
              ("DRFT Deal Notes", "A roundup of announced deals across the industries we cover, with our take.", "/deal-notes/", "Read the latest"),
@@ -982,10 +982,6 @@ def not_found():
     return page("Page Not Found | DRFT Advisory", "Page not found.", body, "/404.html", active="", nopop=True)
 
 
-PROGRAM = """<div class="program" style="margin:8px 0 20px"><div><div class="price">$500</div><div>per month, for six months</div></div>
-<ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul></div>"""
-
-
 def privacy_page():
     """Same policy text as deals.drftadvisory.com/privacy/."""
     secs = """<section class="section tight"><div class="wrap narrow"><div class="prose">
@@ -1020,24 +1016,20 @@ def privacy_page():
                        "DRFT Advisory Privacy Policy", "Effective December 15, 2026", secs, active="About", nopop=True)
 
 
-def scorecard_page():
-    import scorecard
-    return simple_page("/exit-readiness-scorecard/", "Exit Readiness Scorecard | DRFT Advisory", "Answer a few quick questions and get your Exit Readiness Score out of 100, plus where buyers would see risk.",
-                       "Exit Readiness Scorecard", "What Would Buyers Think Of Your Business?",
-                       "Answer a few quick questions and get your Exit Readiness Score out of 100, plus where buyers would see risk. About 3 minutes. Your answers are confidential and never shared.",
-                       scorecard.sections(), active="Sell Your Business", nopop=True)
+PROGRAM = """<div class="program" style="margin:8px 0 20px"><div><div class="price">$500</div><div>per month, for six months</div></div>
+<ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what's going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul></div>"""
 
 
 def build_extra(all_stats_list, all_deals, tracker_posts):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
-    write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page()); write("/business-valuation/results", valuation_results_page())
+    write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/business-valuation/results", valuation_results_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     import scorecard
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM,
-          form=scorecard.start_form("lp-exit-readiness", "Get Started") + '<script src="/assets/js/start-form.js" defer></script>'))
+          form=scorecard.start_form("lp-exit-readiness", "Send") + '<script src="/assets/js/start-form.js" defer></script>'))
     (HERE / "404.html").write_text(not_found())
-    with open(HERE / "_redirects", "a") as f: f.write("/about /start/ 302!\n/chris-mahder /start/ 302!\n/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
+    with open(HERE / "_redirects", "a") as f: f.write("/exit-readiness-scorecard /exit-readiness/ 302!\n/about /start/ 302!\n/chris-mahder /start/ 302!\n/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 
 
 CAL_RE = re.compile(r'<a([^>]*?)href="https://calendly\.com/[^"]*"([^>]*)>(.*?)</a>', re.S)

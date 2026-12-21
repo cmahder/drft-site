@@ -7,14 +7,12 @@ Each choice is (label, points). Points of None mean the question is not scored.
 """
 from html import escape as e
 
-BOOK = "https://calendly.com/chris-drftadvisory/drft-intro"
+BOOK = "/start/"
 
 # Same industries as the valuation form, plus Other.
 INDUSTRIES = ["Building products distribution", "Building products manufacturing", "Diesel and fleet repair", "Equipment rental", "Fire safety",
               "Heavy materials (aggregates, cement, ready-mix, asphalt)", "HVAC, plumbing and electrical", "Landscaping", "Pest control",
               "Specialty distribution", "Other"]
-TIMING = ["Within 1 year", "1 to 3 years", "3+ years", "Just curious"]
-
 # (step title, [(field name, question, help text, [(choice, points)])])
 STEPS = [
     ("Financials And Revenue", [
@@ -70,9 +68,9 @@ def _question(name, q, help_text, choices):
     return f'<fieldset class="sc-q"><legend>{e(q)}</legend>{f"<p class=sc-help>{e(help_text)}</p>" if help_text else ""}<div class="sc-opts">{opts}</div></fieldset>'
 
 
-def start_form(name, button, next_url="/exit-readiness-scorecard/"):
-    """The shared first step. Same fields, order and wording as the valuation form, plus sale timing."""
-    hidden = "".join(f'<input type="hidden" name="{n}">' for n in ("annual_sales", "ebitda", "qualified", "utm_source", "utm_campaign", "utm_content"))
+def start_form(name, button, next_url="/exit-readiness/#program"):
+    """The shared first step. Name, email, industry and website only. Chris screens leads by hand, so nobody is turned away."""
+    hidden = "".join(f'<input type="hidden" name="{n}">' for n in ("utm_source", "utm_campaign", "utm_content"))
     opts = lambda xs: "".join(f"<option>{e(x)}</option>" for x in xs)
     return f"""<form class="vf" name="{name}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/" data-start="{next_url}" novalidate>
 <input type="hidden" name="form-name" value="{name}">{hidden}
@@ -80,13 +78,20 @@ def start_form(name, button, next_url="/exit-readiness-scorecard/"):
 <div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label></div>
 <label>Industry<select name="industry" required><option value="">Choose one</option>{opts(INDUSTRIES)}</select></label>
 <label>Company website <span>No website? Your company name is fine.</span><input name="website" required autocomplete="url" autocapitalize="none" placeholder="yourcompany.com"></label>
-<div class="row"><label>Annual sales <span>This year, roughly.</span><span class="money"><i>$</i><input name="sales" inputmode="decimal" placeholder="4.5" required><i>mm</i></span></label><label>Annual profit <span>Adj. EBITDA, if you know it.</span><span class="money"><i>$</i><input name="profit" inputmode="decimal" placeholder="0.8" required><i>mm</i></span></label></div>
-<label>When might you consider selling?<select name="sale_timing" required><option value="">Choose one</option>{opts(TIMING)}</select></label>
-<p class="note" style="margin:0">Rough numbers are fine. Enter them in millions: $4.5mm is 4.5, and $450k is 0.45.</p>
 <p class="err" role="alert"></p>
 <button class="btn" type="submit">{e(button)}</button>
 <p class="note" style="margin:0">Your answers go to DRFT Advisory only. <a href="/privacy/">Privacy Policy</a>.</p>
 </form>"""
+
+
+def program_section():
+    """The program, its form and the scorecard, all on /exit-readiness/. The old scorecard page and the deals-site program page redirect here."""
+    return f"""<section class="section tight" id="program"><div class="wrap two" id="sc-start" style="align-items:flex-start"><div><h2 class="h3">The Exit Readiness Program</h2>
+<p class="lead" style="font-size:18px">Work with your M&amp;A advisor before you hire one. Spend six months working with DRFT on your business, then decide whether to move forward with a sale.</p>
+<div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for six months</div></div>
+<ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what is going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li><li>If you later sell with DRFT, the fees are credited against our success fee.</li></ul></div></div>
+<div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:6px">Get Started</h2><p style="margin:0 0 16px">Tell us who you are and Chris will reply within one business day.</p>{start_form("exit-readiness-start", "Send")}</div></div></div>
+{sections()}"""
 
 
 def sections():
@@ -98,11 +103,10 @@ def sections():
         steps.append(f'<section class="sc-step" data-step{"" if i == 0 else " hidden"}><p class="sc-count">Step {i + 1} of {total}</p><h2 class="h3">{e(title)}</h2>'
                      f'{"".join(_question(*q) for q in qs)}<div class="sc-nav">{back}{fwd}</div></section>')
     hidden = "".join(f'<input type="hidden" name="{n}">' for n in (
-        "first_name", "last_name", "email", "company", "industry", "annual_sales", "ebitda", "sales", "profit", "sale_timing",
-        "score", "band", "qualified", "utm_source", "utm_campaign", "utm_content"))
+        "first_name", "last_name", "email", "industry", "website",
+        "score", "band", "utm_source", "utm_campaign", "utm_content"))
     bands = "".join(f'<template data-band="{lo}" data-name="{e(n)}">{e(m)}</template>' for lo, n, m in BANDS)
-    return f"""<section class="section tight"><div class="wrap narrow">
-<div id="sc-start"><h2 class="h3" style="margin-bottom:16px">Start With The Basics</h2>{start_form("exit-readiness-start", "Start My Scorecard")}</div>
+    return f"""<div class="wrap narrow">
 <form class="sc" id="scorecard" hidden name="{FORM}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/" data-run-stay="{e(str(RUN_STAY))}" novalidate>
 <input type="hidden" name="form-name" value="{FORM}">{hidden}
 <p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
@@ -118,8 +122,9 @@ def sections():
 <h2 class="h3" id="sc-band"></h2><p class="lead" id="sc-msg" style="font-size:18px"></p>
 <div class="sc-video"><iframe src="https://www.youtube-nocookie.com/embed/nxAN681X_o8" title="A message from Chris Mahder" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <h3 class="h3" style="font-size:22px">Want A Second Opinion?</h3>
-<p>DRFT Advisory offers a free, confidential Exit Readiness Review. We'll look at your business the way a buyer would, give you a high-level value range, and show you what would raise it. No obligation.</p>
-<p><a class="btn" href="{BOOK}">Book A Free 15-Minute Call With Chris</a></p>
+<p>Want help raising your score? The Exit Readiness program is $500 per month for six months, and the fees are credited if you later sell with DRFT.</p>
+<p>The first conversation is a free, confidential Exit Readiness Review. We'll look at your business the way a buyer would, give you a high-level value range, and show you what would raise it. No obligation.</p>
+<p><a class="btn" href="{BOOK}">Learn More</a></p>
 <p>Or call Chris Mahder at <a href="tel:6155415243">(615) 541-5243</a>.</p>
 <p class="sc-help">This scorecard is a general self-assessment and is not a valuation, or tax, legal or financial advice.</p>
 </div>

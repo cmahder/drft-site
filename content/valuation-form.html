@@ -5,38 +5,29 @@
 <fieldset><legend>Get your range</legend>
 <div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label></div>
 <label>Industry<select name="industry" required><option value="">Choose one</option></select></label>
-<label>Company website <span>No website? Your company name is fine.</span><input name="website" required autocomplete="url" autocapitalize="none" placeholder="yourcompany.com"></label>
-<div class="row"><label>Annual sales <span>This year, roughly.</span><span class="money"><i>$</i><input name="rev3" inputmode="decimal" placeholder="4.5" required><i>mm</i></span></label><label>Annual profit <span>Adj. EBITDA, if you know it.</span><span class="money"><i>$</i><input name="eb2" inputmode="decimal" placeholder="0.8" required><i>mm</i></span></label></div>
-<p class="note" style="margin:0">Rough numbers are fine. Enter them in millions: $4.5mm is 4.5, and $450k is 0.45. Profit means before interest, taxes, depreciation and amortization.</p>
+<label>Annual sales<select name="annual_sales" required><option value="">Choose a range</option><option>Under $2mm</option><option>$2mm to $5mm</option><option>$5mm to $10mm</option><option>$10mm to $25mm</option><option>$25mm+</option></select></label>
 </fieldset>
 <p class="err" id="vf-err" role="alert"></p>
 <button class="btn" type="submit">See my range</button>
 <p class="note" style="margin:0">Your answers go to DRFT Advisory only, so Chris can follow up about your valuation. Nothing is shared with buyers. <a href="/privacy/">Privacy Policy</a>.</p>
 <noscript><p class="note">This form needs JavaScript. <a href="/start/">Learn more &rarr;</a> instead.</p></noscript>
 </form>
-<p class="note">Industry not listed, or rather talk it through? <a href="/start/">Learn more &rarr;</a></p></div></section>
+<p class="note">Rather talk it through? <a href="/start/">Learn more &rarr;</a></p></div></section>
 <script src="/assets/js/valuation-tool.js"></script>
 <script>(function(){var V=window.DRFTValuation,f=document.getElementById('vf');if(!V||!f)return;
 var ind=f.elements.industry,err=document.getElementById('vf-err'),q=new URLSearchParams(location.search);
 ['utm_source','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))f.elements[k].value=q.get(k)});
-V.industries.forEach(function(i){var o=document.createElement('option');o.value=i.profileId;o.textContent=i.label;ind.appendChild(o)});
-function num(s){s=String(s).toLowerCase().replace(/[$,\s]/g,'');var neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[()\-]/g,'');var k=1;
-if(/m$/.test(s)){k=1e6;s=s.replace(/m+$/,'')}else if(/k$/.test(s)){k=1e3;s=s.slice(0,-1)}
-if(!/^\d*\.?\d+$/.test(s))return NaN;var x=parseFloat(s)*k;return neg?-x:x}
-function mm(s){var t=String(s).toLowerCase().replace(/[$,\s]/g,'').replace(/mm$/,'m');var x=num(t);if(isNaN(x))return x;if(/[km]$/.test(t)||Math.abs(x)>=10000)return x;return x*1e6}
+V.industries.forEach(function(i){var o=document.createElement('option');o.value=i.profileId;o.textContent=i.label;ind.appendChild(o)});ind.appendChild(new Option('Other','other'));
 f.addEventListener('submit',function(ev){ev.preventDefault();err.textContent='';var E=f.elements;
 function bad(k,m){err.textContent=m;E[k].focus()}
-var need=['name','email','industry','website','rev3','eb2'];
+var need=['name','email','industry','annual_sales'];
 for(var i=0;i<need.length;i++){if(!E[need[i]].value.trim())return bad(need[i],'Please fill in every box.')}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(E.email.value.trim()))return bad('email','Please enter a valid email address.');
-var sales=mm(E.rev3.value),eb=mm(E.eb2.value);
-if(!(sales>0))return bad('rev3','Please enter sales as a number, for example 4.5.');
-if(isNaN(eb))return bad('eb2','Please enter profit as a number, for example 0.8.');
-var wide={profileId:ind.value,sales:sales,adjustedEbitda:eb},r=V.wide(wide);if(r.status==='input_error')return bad('eb2',r.message);
+var ex={industry:ind.value,salesRange:E.annual_sales.value},r=V.example(ex);if(r.status==='input_error')return bad('industry',r.message);
 E.industry_name.value=ind.options[ind.selectedIndex].text;E.result_status.value=r.status;E.result_low.value=r.range?r.range.low:'';E.result_high.value=r.range?r.range.high:'';
-var stored=false;try{sessionStorage.setItem('drft_valuation',JSON.stringify({wide:wide,who:{name:E.name.value.trim(),email:E.email.value.trim(),website:E.website.value.trim(),industry_name:E.industry_name.value}}));stored=true}catch(x){}
+var stored=false;try{sessionStorage.setItem('drft_valuation',JSON.stringify({ex:ex,who:{name:E.name.value.trim(),email:E.email.value.trim(),industry_name:E.industry_name.value}}));stored=true}catch(x){}
 var b=f.querySelector('button');b.disabled=true;b.textContent='Working...';
 function m(x){return x>=1e6?'$'+(x/1e6).toFixed(1)+'mm':'$'+Math.round(x/1e3)+'k'}
 function go(){try{if(window.fbq)fbq('track','Lead')}catch(x){}
-if(stored){location.href='/business-valuation/results/'}else{b.textContent='Done';err.textContent=r.range?'Your range is '+m(r.range.low)+' to '+m(r.range.high)+'.':r.message}}
+if(stored){location.href='/business-valuation/results/'}else{b.textContent='Done';err.textContent=r.range?'A typical business your size is worth about '+m(r.range.low)+' to '+m(r.range.high)+'.':r.message}}
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(go,go)})})();</script>

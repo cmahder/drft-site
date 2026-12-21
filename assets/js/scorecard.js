@@ -78,14 +78,13 @@
     var n = d.name.split(/\s+/), E = form.elements;
     E.first_name.value = n.shift();
     E.last_name.value = n.join(" ");
-    E.company.value = d.website;
-    ["email", "industry", "annual_sales", "ebitda", "sales", "profit", "sale_timing", "qualified", "utm_source", "utm_campaign", "utm_content"].forEach(function (k) { E[k].value = d[k] || ""; });
-    document.getElementById("sc-hello").textContent = (d.from === "lp-exit-readiness" ? "Thanks, we have your request. Chris will reply within one business day. While you wait, see where you stand: " : "Thanks. Now ") + "eleven quick questions, then your score.";
+    ["email", "industry", "website", "utm_source", "utm_campaign", "utm_content"].forEach(function (k) { E[k].value = d[k] || ""; });
+    document.getElementById("sc-hello").innerHTML = "<b>Thanks, Chris has your request</b> and will reply within one business day. Want to see where you stand in the meantime? Answer eleven quick questions to get your Exit Readiness Score. This part is optional.";
     document.getElementById("sc-start").hidden = true;
     form.hidden = false;
     show(0);
   };
   var saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem("drft_start")); } catch (x) {}
+  try { saved = JSON.parse(sessionStorage.getItem("drft_start")); sessionStorage.removeItem("drft_start"); } catch (x) {}
   if (saved && saved.email) window.drftScorecard(saved);
 })();
