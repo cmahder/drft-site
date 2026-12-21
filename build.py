@@ -256,7 +256,7 @@ def core_faq(key, name):
     return f"""<section class="section" style="padding-top:0"><div class="wrap two">
   <div><h2 class="h3">Owner Questions</h2><div class="faq">{qs}</div></div>
   <div><h2 class="h3">Why Work With Chris</h2><p class="lead" style="font-size:16px">{c["proof"]} Before that, leveraged loan underwriting at Allied Irish Banks. 7+ years in banking and 40+ buy-side and sell-side transactions closed, including deals done at prior firms.</p>
-  <div class="actions"><a class="btn" href="/sell-side-advisory/">See How A Sale Works With DRFT</a><a class="btn btn-ghost" href="/chris-mahder/">About Chris</a></div></div>
+  <div class="actions"><a class="btn" href="/start/">See How A Sale Works With DRFT</a><a class="btn btn-ghost" href="/chris-mahder/">About Chris</a></div></div>
 </div></section>"""
 
 
@@ -309,13 +309,13 @@ def industry_page(ind, deals, plats, s, posts):
         posts_html = f'<section class="section" style="padding-top:0"><div class="wrap"><h2 class="h3">{e(name)} Deal Write-Ups</h2><div class="posts">{items}</div></div></section>'
     core = key in CORE
     if core:
-        hero_actions = f'<div class="actions"><a class="btn" href="/sell-side-advisory/">Thinking About Selling? See How It Works</a><a class="btn btn-ghost" href="#not-yet">Not Selling Yet? Start Here</a></div><p><a href="#buyer-list"><b>Get the buyers active in your state &rarr;</b></a> &nbsp;&middot;&nbsp; <a href="{TRACKER}/{slug}/">Open the live {e(name)} tracker &rarr;</a></p>'
+        hero_actions = f'<div class="actions"><a class="btn" href="/start/">Thinking About Selling? See How It Works</a><a class="btn btn-ghost" href="#not-yet">Not Selling Yet? Start Here</a></div><p><a href="#buyer-list"><b>Get the buyers active in your state &rarr;</b></a> &nbsp;&middot;&nbsp; <a href="{TRACKER}/{slug}/">Open the live {e(name)} tracker &rarr;</a></p>'
     else:
         hero_actions = f'<div class="actions"><a class="btn" href="#buyer-list">Get The Buyers Active In Your State</a><a class="btn btn-ghost" href="{TRACKER}/{slug}/">Open The Live {e(name)} Tracker</a></div>'
     drivers_html = core_drivers(key, name) if core else ""
     not_yet_html = core_not_yet(key) if core else ""
     faq_html = core_faq(key, name) if core else ""
-    after_form = ('<a href="/sell-side-advisory/"><b>Thinking about a sale? See how DRFT runs one &rarr;</b></a>' if core
+    after_form = ('<a href="/start/"><b>Thinking about a sale? See how DRFT runs one &rarr;</b></a>' if core
                   else f'<a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>')
     body = f"""<section class="page-hero">
   <div class="wrap">
@@ -339,7 +339,7 @@ def industry_page(ind, deals, plats, s, posts):
 </div></section>
 <section class="section on-navy"><div class="wrap two">
   <div><h2 class="h3" style="color:#fff">How DRFT Runs A Sale</h2><p class="lead">One advisor on your deal from the first call to closing. You see every offer, and we coordinate with your attorney and accountant.</p>
-  <div><a class="btn" href="/sell-side-advisory/">How We Work</a></div></div>
+  <div><a class="btn" href="/start/">How We Work</a></div></div>
   <div><div class="minis">{steps}</div></div>
 </div></section>
 {not_yet_html}
@@ -1030,7 +1030,7 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
     (HERE / "404.html").write_text(not_found())
-    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /sell-side-advisory/#process 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
+    with open(HERE / "_redirects", "a") as f: f.write("/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 
 
 def main():
@@ -1074,6 +1074,9 @@ def main():
     total = sum(s["total"] for _, s in all_stats); home = HERE / "index.html"
     h = re.sub(r"\d+ deals tracked in " + str(YEAR), f"{total} deals tracked in {YEAR}", home.read_text())
     home.write_text(re.sub(r"\d+ Deals Tracked In " + str(YEAR), f"{total} Deals Tracked In {YEAR}", h))
+    st = HERE / "start" / "index.html"
+    st_t = re.sub(r"\d+ deals (tracked|announced) in " + str(YEAR), lambda m: f"{total} deals {m.group(1)} in {YEAR}", st.read_text())
+    st.write_text(re.sub(r"<b>\d+</b>deals tracked in " + str(YEAR), f"<b>{total}</b>deals tracked in {YEAR}", st_t))
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
 
