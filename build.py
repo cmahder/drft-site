@@ -1158,6 +1158,52 @@ def no_em_dash(html):
     return "".join(parts)
 
 
+# Spell out the less common abbreviations once per page (first use in paragraph or list text). Common ones (M&A, EBITDA, HVAC, CEO) stay as is.
+SPELL_OUT = [
+    ("PE", "private equity"), ("LOI", "letter of intent"), ("LOIs", "letters of intent"), ("QoE", "quality of earnings"),
+    ("LBM", "lumber and building materials"), ("R&R", "repair and remodel"), ("MRO", "maintenance, repair and operations"),
+    ("LTM", "last twelve months"), ("NDA", "nondisclosure agreement"), ("OEM", "original equipment manufacturer"),
+    ("OEMs", "original equipment manufacturers"), ("OEC", "original equipment cost"), ("CPA", "certified public accountant"),
+    ("NAHB", "National Association of Home Builders"), ("ARA", "American Rental Association"),
+    ("NICET", "National Institute for Certification in Engineering Technologies"), ("ATRI", "American Transportation Research Institute"),
+]
+
+
+def spell_out(html):
+    done = set(); low = html.lower()
+    def fix_text(t):
+        for ab, full in SPELL_OUT:
+            if ab in done or full.lower() + " (" + ab.lower() + ")" in low:
+                continue
+            esc = re.escape(ab).replace("&", "&(?:amp;)?")
+            for m in re.finditer(r"(?<![\w&;(-])" + esc + r"(?![\w&-])", t):
+                before, after = t[:m.start()], t[m.end():]
+                if re.match(r"\s+(Journal|Supply|Holdings|Inc|LLC)\b", after) or re.search(r"\b(US|U\.S\.)\s+$", before):
+                    continue                                   # part of a name, e.g. LBM Journal, US LBM
+                if before.count("(") > before.count(")"):
+                    continue                                   # already inside parentheses
+                word = full
+                if re.search(r"(^|[.!?:]\s+)$", before) or (not before.strip() and t is not None):
+                    word = word[0].upper() + word[1:]          # sentence start
+                art = re.search(r"\b(an?|An?)\s+$", before)
+                if art:
+                    vowel = word[0].lower() in "aeiou"
+                    new = ("an" if vowel else "a"); new = new.capitalize() if art.group(1)[0] == "A" else new
+                    before = before[:art.start(1)] + new + before[art.end(1):]
+                if re.search(r"\bunder\s+$", before) and ab == "NDA":
+                    before = before + "a "
+                t = before + word + " (" + m.group(0) + ")" + after
+                done.add(ab); break
+        return t
+    def fix_block(m):
+        parts = re.split(r"(<[^>]+>)", m.group(0))
+        return "".join(x if x.startswith("<") else fix_text(x) for x in parts)
+    body_at = html.find("<main") if "<main" in html else html.find("<body")
+    head, body = html[:body_at], html[body_at:]
+    body = re.sub(r"<(p|li)\b[^>]*>.*?</\1>", fix_block, body, flags=re.S)
+    return head + body
+
+
 TRACK_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;"
             "var h=a.getAttribute('href');if(/calendly\\.com/.test(h))fbq('track','Contact',{method:'calendly'});"
             "else if(/^tel:/.test(h))fbq('track','Contact',{method:'phone'});else if(/^mailto:/.test(h))fbq('track','Contact',{method:'email'})},true);</script>")
@@ -1264,7 +1310,7 @@ def main():
         t = f.read_text(); thanks_pg = f.parts[-2:] == ("thanks", "index.html")
         if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
             t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
-        t2 = add_tracking(no_em_dash(fix_links(t)), thanks_pg)
+        t2 = add_tracking(spell_out(no_em_dash(fix_links(t))), thanks_pg)
         if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
