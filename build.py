@@ -40,6 +40,7 @@ TRACK_FOR = [("/commercial-services/fire-life-safety", "fls"), ("/home-services/
              ("/building-products", "bp-dist"), ("/specialty-distribution/foodservice", "food"), ("/specialty-distribution", "spec-dist"),
              ("/home-services/pest-control", "pest"), ("/commercial-services/pest-control", "pest"), ("/home-services/garage-service", "garage")]
 GROUP_OF = {k: g for g, ks in GROUPS for k in ks}
+import outlook
 # One page per industry, at drftadvisory.com/<slug>/. The old guide pages below are no longer built; _redirects sends them to the industry page.
 IND_URL = lambda slug: f"/{slug}/"
 RETIRED = {"/home-services": "/industries/", "/commercial-services": "/industries/", "/industrials": "/industries/",
@@ -360,6 +361,7 @@ def industry_page(ind, deals, plats, s, posts):
   <div><b>{s['total']}</b>Deals announced in {YEAR}</div><div><b>{s['buyers']}</b>Active buyers</div><div><b>{s['states']}</b>States with a deal</div><div><b>{len(s['window'])}</b>Platforms in the 4&ndash;6 year exit window</div>
 </div><p class="livelink"><a href="{TRACKER}/{slug}/">Every {e(name)} deal, updated as they are announced, on the live DRFT Deal Tracker &rarr;</a></p></div></section>
 {drivers_html}
+{outlook.section(key, name)}
 <section class="section"><div class="wrap two">
   <div><h2 class="h3">Most Active Buyers</h2><p class="lead" style="font-size:16px">Ranked by {YEAR} deals, with who owns them.</p>
   <div class="scroll"><table><thead><tr><th>Buyer</th><th>Owner</th><th class="num">Deals</th></tr></thead><tbody>{rows}</tbody></table></div></div>
