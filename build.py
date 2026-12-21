@@ -1293,7 +1293,7 @@ def main():
     posts = dp.load_posts()
     D = json.loads((HERE / "content" / "airo.json").read_text())
     for key, pre in SEGMENTS.items():
-        SEG_PAGES[key] = [(p["url"] + "/", re.sub(r"\s*[|-]\s*DRFT.*$", "", p.get("title") or p["url"].rsplit("/", 1)[-1].replace("-", " ").title()))
+        SEG_PAGES[key] = [(p["url"] + "/", (p.get("title") or p["url"].rsplit("/", 1)[-1].replace("-", " ").title()).split("|")[0].strip())
                           for p in D["pages"] if p.get("html") and p["url"].startswith(pre) and p["url"] + "/" != pre and p["url"] not in RETIRED
                           and p["url"][len(pre):].count("/") == 0]
     all_stats = []; all_deals = []
