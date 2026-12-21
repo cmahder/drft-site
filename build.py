@@ -1057,6 +1057,19 @@ def calendly_to_start(html):
 
 
 
+
+TRACK_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;"
+            "var h=a.getAttribute('href');if(/calendly\\.com/.test(h))fbq('track','Contact',{method:'calendly'});"
+            "else if(/^tel:/.test(h))fbq('track','Contact',{method:'phone'});else if(/^mailto:/.test(h))fbq('track','Contact',{method:'email'})},true);</script>")
+
+
+def add_tracking(html, is_thanks=False):
+    """Meta pixel (same pixel as deals.drftadvisory.com) on every page; Lead on the shared form thank-you page; Contact on booking, phone and email clicks."""
+    if "fbevents.js" in html or "</head>" not in html:
+        return html
+    extra = "<script>fbq('track','Lead');</script>" if is_thanks else ""
+    return html.replace("</head>", dp.PIXEL_TAG + TRACK_JS + extra + "\n</head>", 1)
+
 def refresh_home_data(all_stats, all_deals):
     """Top strip (date, buyers, states) and the buyer lookup figures on the hand-written home page follow the tracker data."""
     grp = lambda d: (d.get("parent") or "").strip() or d["buyer"]
@@ -1145,6 +1158,14 @@ def main():
         t = f.read_text()
         if "calendly.com" in t:
             f.write_text(calendly_to_start(t))
+    for f in HERE.rglob("*.html"):
+        if ".git" in f.parts or "content" in f.parts:
+            continue
+        t = f.read_text(); thanks_pg = f.parts[-2:] == ("thanks", "index.html")
+        if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
+            t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
+        t2 = add_tracking(t, thanks_pg)
+        if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))
 
