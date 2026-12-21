@@ -122,8 +122,8 @@ PLACEMENTS = {
             "Cash at close, seller notes, earnouts and rollover equity are not worth the same. Chris ranks every piece of a purchase price, so you can compare letters of intent on what you will actually receive.",
             ("Book A Call", BOOK))),
     ],
-    "commercial-services/fire-life-safety/index.html": [
-        ("What Buyers Look For", "before", feature(
+    "fire-life-safety/index.html": [
+        ("Most Active Buyers", "before", feature(
             "LCjAVI-fZKE", "Ranking 10 Fire Safety Companies", "Watch", "Ranking 10 Fire Safety Companies",
             "Which fire safety businesses draw the most buyer interest? Chris ranks ten and explains what buyers want.")),
     ],

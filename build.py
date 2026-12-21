@@ -40,6 +40,18 @@ TRACK_FOR = [("/commercial-services/fire-life-safety", "fls"), ("/home-services/
              ("/building-products", "bp-dist"), ("/specialty-distribution/foodservice", "food"), ("/specialty-distribution", "spec-dist"),
              ("/home-services/pest-control", "pest"), ("/commercial-services/pest-control", "pest"), ("/home-services/garage-service", "garage")]
 GROUP_OF = {k: g for g, ks in GROUPS for k in ks}
+# One page per industry, at drftadvisory.com/<slug>/. The old guide pages below are no longer built; _redirects sends them to the industry page.
+IND_URL = lambda slug: f"/{slug}/"
+RETIRED = {"/home-services": "/industries/", "/commercial-services": "/industries/", "/industrials": "/industries/",
+           "/home-services/pest-control": "/pest-control/", "/commercial-services/pest-control": "/pest-control/",
+           "/home-services/fire-safety": "/fire-life-safety/", "/commercial-services/fire-life-safety": "/fire-life-safety/",
+           "/home-services/garage-service": "/garage-door-service/", "/home-services/hvac-plumbing-electrical": "/hvac/",
+           "/commercial-services/fleet-diesel-repair": "/diesel-fleet-repair/", "/commercial-services/equipment-rental": "/equipment-rental/",
+           "/specialty-distribution/foodservice": "/foodservice-distribution/", "/specialty-distribution": "/specialty-distribution/",
+           "/building-products/distribution": "/building-products-distribution/", "/building-products/manufacturing": "/building-products-manufacturing/"}
+# Narrower segment pages linked from each industry page.
+SEGMENTS = {"bp-dist": "/building-products/", "bp-mfg": "/building-products/manufacturing/", "spec-dist": "/specialty-distribution/"}
+SEG_PAGES = {}
 STEPS = [("01", "Free Consultation And Valuation", "2&ndash;4 weeks"), ("02", "Preparation And Marketing Materials", "4&ndash;6 weeks"),
          ("03", "Buyer Outreach And Negotiation", "6&ndash;12 weeks"), ("04", "Due Diligence And Close", "About 3 months from signed LOI")]
 CAVEATS = {"diesel": "<b>This is a floor, not a ceiling.</b> These are announced deals only. Most diesel and fleet repair shop sales are small, private and never announced, so the real number is likely much higher."}
@@ -330,7 +342,7 @@ def industry_page(ind, deals, plats, s, posts):
     <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers announced {s['total']} US {e(noun)} acquisitions so far this year. {e(lead)}</p>
     {caveat}
     {hero_actions}
-    {f'<p><a href="{GUIDE[key]}/"><b>How buyers value {article(name).lower()} {e(name)} business, and how to prepare &rarr;</b></a></p>' if key in GUIDE else ""}
+    {('<p class="segs"><b>Segments we cover:</b> ' + " &middot; ".join(f'<a href="{u}">{e(n)}</a>' for u, n in SEG_PAGES.get(key, [])) + '</p>') if SEG_PAGES.get(key) else ""}
   </div>
 </section>
 <section class="band on-navy"><div class="wrap"><div class="stats">
@@ -367,7 +379,7 @@ def industry_page(ind, deals, plats, s, posts):
 </div></section>"""
     title = f"Selling {article(name)} {name} Business: Who Is Buying in {YEAR} | DRFT Advisory"
     desc = f"{s['total']} US {noun} acquisitions in {YEAR}: the most active buyers, {'what they are buying' if s['by_cat'] else 'where they are buying'}, and which PE platforms are in their exit window."
-    return page(title, desc, body, f"/industries/{slug}/")
+    return page(title, desc, body, IND_URL(slug))
 
 
 def hub(all_stats):
@@ -378,7 +390,7 @@ def hub(all_stats):
         for k in keys:
             if k not in BY_KEY: continue
             ind = BY_KEY[k]; s = next(s for i, s in all_stats if i[0] == k)
-            cards += (f'<a class="icard" href="/industries/{ind[1]}/"><b>{e(ind[2])}</b><span class="nums"><span><b>{s["total"]}</b>deals</span><span><b>{s["buyers"]}</b>buyers</span><span><b>{s["states"]}</b>states</span></span>'
+            cards += (f'<a class="icard" href="{IND_URL(ind[1])}"><b>{e(ind[2])}</b><span class="nums"><span><b>{s["total"]}</b>deals</span><span><b>{s["buyers"]}</b>buyers</span><span><b>{s["states"]}</b>states</span></span>'
                       f'<span class="take">{e(dp.takeaway(s))}</span><span class="go">See who is buying &rarr;</span></a>')
         sections += f'<div id="{slugify(g)}" style="scroll-margin-top:24px"><h2 class="h3" style="margin-bottom:20px">{g}</h2><div class="icards">{cards}</div></div>'
     body = f"""<section class="page-hero"><div class="wrap">
@@ -478,7 +490,6 @@ def fix(inner):
         if h in ("#contact", "/#contact"): h = "/contact/"
         elif h.startswith("/") and not h.startswith("//"):
             path, sep, frag = h.partition("#")
-            if path in ("/hvac", "/plumbing", "/electrical"): path = "/home-services/hvac-plumbing-electrical"
             if path == "/youtube": path = "/blog"
             path = {"/blog/accel-kkr-point-of-rental": "/blog/accel-kkr-point-of-rental-investment", "/blog/opifex-synergy-advantage-equipment-rental": "/blog/opifex-synergy-advantage-permian-deal-review",
                     "/blog/qxo-deal-review-part-5": "/blog"}.get(path.rstrip("/"), path)
@@ -672,7 +683,7 @@ def content_page(p, all_stats, faq):
         s = all_stats[key]; ind = BY_KEY[key]
         band = f"""<section class="band on-navy"><div class="wrap"><div class="stats">
   <div><b>{s['total']}</b>{e(ind[2])} deals announced in {YEAR}</div><div><b>{s['buyers']}</b>Active buyers</div><div><b>{s['states']}</b>States with a deal</div>
-  <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="/industries/{ind[1]}/">See Who Is Buying</a></div>
+  <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="{IND_URL(ind[1])}">See Who Is Buying</a></div>
 </div></div></section>"""
     body = hero + band
     if url == "/exit-readiness":
@@ -787,13 +798,15 @@ def build_content(all_stats):
     D = json.loads((HERE / "content" / "airo.json").read_text())
     n = 0
     for p in D["pages"]:
-        if not p.get("html"): continue
+        if not p.get("html") or p["url"] in RETIRED: continue
         write(p["url"], content_page(p, all_stats, D["faq"])); n += 1
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
     for k, pp in enumerate(posts):
         write(pp["url"], post_page(pp, [o for o in posts if o is not pp and o["cat"] == pp["cat"]] + [o for o in posts if o is not pp and o["cat"] != pp["cat"]]))
     write("/blog", blog_index(posts)); write("/contact", contact_page())
-    (HERE / "_redirects").write_text("/hvac /home-services/hvac-plumbing-electrical/ 301\n/plumbing /home-services/hvac-plumbing-electrical/ 301\n/electrical /home-services/hvac-plumbing-electrical/ 301\n/youtube /blog/ 302\n")
+    red = "".join(f"/industries/{i[1]} {IND_URL(i[1])} 301\n" for i in dp.INDUSTRIES)
+    red += "".join(f"{old} {new} 301\n" for old, new in RETIRED.items() if old.rstrip("/") + "/" != new)
+    (HERE / "_redirects").write_text(red + "/youtube /blog/ 302\n")
     print(f"content pages {n}, posts {len(posts)}")
 
 
@@ -826,9 +839,9 @@ def deal_tracker_page(all_stats, all_deals, posts):
     recent = sorted([(d, ind) for ind, ds in all_deals for d in ds if d["date_precision"] == "day"], key=lambda x: x[0]["announced"], reverse=True)[:20]
     rec = "".join(
         f'<div class="deal"><div><span>{dp.fmt_date(d)}</span> &nbsp;<b>{e(d["buyer"])}</b> bought {e(d["target"])}' + (f' ({e(", ".join(x for x in [d["city"], d["state"]] if x))})' if d["state"] else "")
-        + f'</div><div><a href="/industries/{ind[1]}/">{e(ind[2])}</a>' + (f' &middot; <a href="{e(d["source_url"])}" rel="nofollow noopener" target="_blank">Source</a>' if d["source_url"].startswith("http") else "") + "</div></div>" for d, ind in recent)
+        + f'</div><div><a href="{IND_URL(ind[1])}">{e(ind[2])}</a>' + (f' &middot; <a href="{e(d["source_url"])}" rel="nofollow noopener" target="_blank">Source</a>' if d["source_url"].startswith("http") else "") + "</div></div>" for d, ind in recent)
     bars_html = '<div class="bars">' + "".join(
-        f'<a class="barrow" href="/industries/{ind[1]}/"><span class="lab">{e(ind[2])}</span><span class="track"><i style="width:{s["total"] / max(x["total"] for _, x in all_stats) * 100:.1f}%"></i></span><b>{s["total"]}</b></a>'
+        f'<a class="barrow" href="{IND_URL(ind[1])}"><span class="lab">{e(ind[2])}</span><span class="track"><i style="width:{s["total"] / max(x["total"] for _, x in all_stats) * 100:.1f}%"></i></span><b>{s["total"]}</b></a>'
         for ind, s in sorted(all_stats, key=lambda x: -x[1]["total"])) + "</div>"
     items = "".join(
         f'<a class="post" href="{local_post(p)}"><span class="d"><b>{datetime.date.fromisoformat(p["date"]).strftime("%d")}</b><span>{datetime.date.fromisoformat(p["date"]).strftime("%b")}</span></span>'
@@ -1081,6 +1094,9 @@ ALWAYS_FIXES = [
 
 
 def fix_links(html):
+    html = re.sub(r'href="/industries/([a-z-]+)/', lambda m: f'href="/{m.group(1)}/', html)
+    for old, new in sorted(RETIRED.items(), key=lambda x: -len(x[0])):
+        if old.rstrip("/") + "/" != new: html = html.replace(f'href="{old}/"', f'href="{new}"').replace(f'href="{old}/#', f'href="{new}#')
     for a, b in ALWAYS_FIXES + (LINK_FIXES if ABOUT_HIDDEN else []):
         html = re.sub(a, b, html, flags=re.I)
     return html
@@ -1275,12 +1291,17 @@ def refresh_home_data(all_stats, all_deals):
 
 def main():
     posts = dp.load_posts()
+    D = json.loads((HERE / "content" / "airo.json").read_text())
+    for key, pre in SEGMENTS.items():
+        SEG_PAGES[key] = [(p["url"] + "/", re.sub(r"\s*[|-]\s*DRFT.*$", "", p.get("title") or p["url"].rsplit("/", 1)[-1].replace("-", " ").title()))
+                          for p in D["pages"] if p.get("html") and p["url"].startswith(pre) and p["url"] + "/" != pre and p["url"] not in RETIRED
+                          and p["url"][len(pre):].count("/") == 0]
     all_stats = []; all_deals = []
     for ind in dp.INDUSTRIES:
         deals, plats = dp.load(ind[0]); all_deals.append((ind, deals))
         s = dp.stats(deals, plats)
         all_stats.append((ind, s))
-        d = HERE / "industries" / ind[1]; d.mkdir(parents=True, exist_ok=True)
+        d = HERE / ind[1]; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(industry_page(ind, deals, plats, s, [p for p in posts if p["ind"][0] == ind[0]]))
         print(f"{ind[2]}: {s['total']} deals, {s['buyers']} buyers, {s['states']} states")
     (HERE / "industries" / "index.html").write_text(hub(all_stats))
