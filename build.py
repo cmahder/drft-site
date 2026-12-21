@@ -953,7 +953,7 @@ def referral_page():
                        "Know An Owner Thinking About Selling?", "We also work with referral partners including accountants, attorneys and wealth managers who serve business owners.", secs, active="About", nopop=True)
 
 
-def landing_page(path, form_name, src, D, extra=""):
+def landing_page(path, form_name, src, D, extra="", form=""):
     p = next(x for x in D["pages"] if x["url"] == src)
     secs = re.findall(r"<section>(.*?)</section>", p["html"], flags=re.S)
     nodes = top(secs[0])
@@ -969,7 +969,7 @@ def landing_page(path, form_name, src, D, extra=""):
     faq = "".join(f"<details><summary>{e(q)}</summary>{''.join(f'<p>{e(x)}</p>' for x in a.split(chr(10) * 2))}</details>" for q, a in D["faq"].get(src, [])[:3])
     body = f"""<section class="page-hero"><div class="wrap two" style="align-items:flex-start">
   <div><h1 style="font-size:clamp(34px,4.2vw,48px)">{e(h1)}</h1><p class="lead">{lead}</p>{extra}{f'<ul class="ticks">{bullets}</ul>' if bullets else ''}</div>
-  <div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:16px">Start With A Confidential Conversation</h2>{contact_form(form_name)}</div></div>
+  <div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:16px">Start With A Confidential Conversation</h2>{form or contact_form(form_name)}</div></div>
 </div></section>
 <section class="band on-navy"><div class="wrap"><div class="stats"><div><b>40+</b>M&amp;A transactions closed</div><div><b>{sum(1 for _ in dp.INDUSTRIES)}</b>Industries tracked</div><div><b>Free</b>15-minute consultation</div></div></div></section>
 {f'<section class="section tight"><div class="wrap narrow"><h2 class="h3">Frequently Asked Questions</h2><div class="faq">{faq}</div></div></section>' if faq else ''}"""
@@ -1033,7 +1033,9 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
     write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/exit-readiness-scorecard", scorecard_page()); write("/business-valuation/results", valuation_results_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
-    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM))
+    import scorecard
+    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM,
+          form=scorecard.start_form("lp-exit-readiness", "Get Started") + '<script src="/assets/js/start-form.js" defer></script>'))
     (HERE / "404.html").write_text(not_found())
     with open(HERE / "_redirects", "a") as f: f.write("/about /start/ 302!\n/chris-mahder /start/ 302!\n/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
 

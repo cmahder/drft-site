@@ -1,39 +1,22 @@
 """Exit Readiness Scorecard as a Netlify form.
 
-Questions, answer choices, points, score bands and result copy are the same as
-the Tally form "DRFT Exit Readiness Scorecard" that this page replaces.
+Two steps. start_form() asks who they are and posts as "exit-readiness-start"
+(assets/js/start-form.js); the ad page /lp/exit-readiness/ uses the same fields.
+Then the scoring questions post as "exit-readiness-scorecard" with the score.
 Each choice is (label, points). Points of None mean the question is not scored.
 """
 from html import escape as e
 
 BOOK = "https://calendly.com/chris-drftadvisory/drft-intro"
 
-INDUSTRIES = ["Building Products – Manufacturing", "Building Products – Roofing, Windows & Siding Distribution",
-              "Building Products – Lumber & Building Materials (LBM)", "Building Products – Installation (Roofing, Insulation, Flooring, etc.)",
-              "Distribution – Plumbing, HVAC & Electrical Supply", "Distribution – Industrial, MRO & Fasteners",
-              "Distribution – Hardscape, Landscape & Irrigation Supply", "Distribution – Other",
-              "Commercial Services – Fire & Life Safety", "Commercial Services – Equipment Rental", "Commercial Services – Diesel & Fleet Repair",
-              "Commercial Services – Site Services (Portable Restrooms, Fencing, Storage)",
-              "Home Services – HVAC", "Home Services – Plumbing", "Home Services – Electrical", "Home Services – Pest Control", "Home Services – Other",
-              "Other Industry"]
-
-STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia",
-          "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota",
-          "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina",
-          "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah",
-          "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
+# Same industries as the valuation form, plus Other.
+INDUSTRIES = ["Building products distribution", "Building products manufacturing", "Diesel and fleet repair", "Equipment rental", "Fire safety",
+              "Heavy materials (aggregates, cement, ready-mix, asphalt)", "HVAC, plumbing and electrical", "Landscaping", "Pest control",
+              "Specialty distribution", "Other"]
+TIMING = ["Within 1 year", "1 to 3 years", "3+ years", "Just curious"]
 
 # (step title, [(field name, question, help text, [(choice, points)])])
 STEPS = [
-    ("About Your Business", [
-        ("annual_sales", "Roughly what are your annual sales?", "",
-         [("Under $2mm", None), ("$2mm to $5mm", None), ("$5mm to $10mm", None), ("$10mm to $25mm", None), ("$25mm+", None)]),
-        ("ebitda", "Roughly what is your annual profit (EBITDA)?",
-         "Profit before interest, taxes, depreciation and amortization, plus anything personal you run through the business. A rough guess is fine.",
-         [("Under $500K", None), ("$500K to $1mm", None), ("$1mm to $3mm", None), ("$3mm+", None), ("Not sure", None)]),
-        ("sale_timing", "When might you consider selling?", "",
-         [("Within 1 year", None), ("1 to 3 years", None), ("3+ years", None), ("Just curious", None)]),
-    ]),
     ("Financials And Revenue", [
         ("financials", "How are your financial statements prepared?", "",
          [("CPA-reviewed or audited for 3+ years, and they match my tax returns", 10), ("Prepared in-house, or they don't cleanly match my tax returns", 5),
@@ -87,37 +70,45 @@ def _question(name, q, help_text, choices):
     return f'<fieldset class="sc-q"><legend>{e(q)}</legend>{f"<p class=sc-help>{e(help_text)}</p>" if help_text else ""}<div class="sc-opts">{opts}</div></fieldset>'
 
 
+def start_form(name, button, next_url="/exit-readiness-scorecard/"):
+    """The shared first step. Same fields, order and wording as the valuation form, plus sale timing."""
+    hidden = "".join(f'<input type="hidden" name="{n}">' for n in ("annual_sales", "ebitda", "qualified", "utm_source", "utm_campaign", "utm_content"))
+    opts = lambda xs: "".join(f"<option>{e(x)}</option>" for x in xs)
+    return f"""<form class="vf" name="{name}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/" data-start="{next_url}" novalidate>
+<input type="hidden" name="form-name" value="{name}">{hidden}
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label></div>
+<label>Industry<select name="industry" required><option value="">Choose one</option>{opts(INDUSTRIES)}</select></label>
+<label>Company website <span>No website? Your company name is fine.</span><input name="website" required autocomplete="url" autocapitalize="none" placeholder="yourcompany.com"></label>
+<div class="row"><label>Annual sales <span>This year, roughly.</span><span class="money"><i>$</i><input name="sales" inputmode="decimal" placeholder="4.5" required><i>mm</i></span></label><label>Annual profit <span>Adj. EBITDA, if you know it.</span><span class="money"><i>$</i><input name="profit" inputmode="decimal" placeholder="0.8" required><i>mm</i></span></label></div>
+<label>When might you consider selling?<select name="sale_timing" required><option value="">Choose one</option>{opts(TIMING)}</select></label>
+<p class="note" style="margin:0">Rough numbers are fine. Enter them in millions: $4.5mm is 4.5, and $450k is 0.45.</p>
+<p class="err" role="alert"></p>
+<button class="btn" type="submit">{e(button)}</button>
+<p class="note" style="margin:0">Your answers go to DRFT Advisory only. <a href="/privacy/">Privacy Policy</a>.</p>
+</form>"""
+
+
 def sections():
-    total = len(STEPS) + 1
+    total = len(STEPS)
     steps = []
     for i, (title, qs) in enumerate(STEPS):
-        first = ""
-        if i == 0:
-            first = (f'<div class="sc-q"><label class="sc-label" for="sc-industry">What does your company do?</label><select id="sc-industry" name="industry" required>'
-                     f'<option value="">Select one</option>{"".join(f"<option>{e(x)}</option>" for x in INDUSTRIES)}</select></div>')
         back = '<button class="btn btn-ghost" type="button" data-back>Back</button>' if i else ""
+        fwd = '<button class="btn" type="button" data-next>Next</button>' if i < total - 1 else '<button class="btn" type="submit">See My Score</button>'
         steps.append(f'<section class="sc-step" data-step{"" if i == 0 else " hidden"}><p class="sc-count">Step {i + 1} of {total}</p><h2 class="h3">{e(title)}</h2>'
-                     f'{first}{"".join(_question(*q) for q in qs)}<div class="sc-nav">{back}<button class="btn" type="button" data-next>Next</button></div></section>')
-    contact = f"""<section class="sc-step" data-step hidden><p class="sc-count">Step {total} of {total}</p><h2 class="h3">Where Should We Send Your Score?</h2>
-<p class="sc-help"><b>Your score is ready.</b> Tell us where to send it. Your results are confidential.</p>
-<div class="sc-fields">
-<div class="field"><label for="sc-first">First name</label><input id="sc-first" name="first_name" required autocomplete="given-name"></div>
-<div class="field"><label for="sc-last">Last name</label><input id="sc-last" name="last_name" required autocomplete="family-name"></div>
-<div class="field"><label for="sc-co">Company name</label><input id="sc-co" name="company" required autocomplete="organization"></div>
-<div class="field"><label for="sc-email">Email</label><input id="sc-email" type="email" name="email" required autocomplete="email"></div>
-<div class="field"><label for="sc-phone">Phone (optional)</label><input id="sc-phone" type="tel" name="phone" autocomplete="tel"></div>
-<div class="field"><label for="sc-state">State</label><select id="sc-state" name="state" required><option value="">Select your state</option>{"".join(f"<option>{e(x)}</option>" for x in STATES)}</select></div>
-</div>
-<p class="sc-help">Your answers go to DRFT Advisory only. <a href="/privacy/">Privacy Policy</a>.</p>
-<div class="sc-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn" type="submit">See My Score</button></div></section>"""
-    hidden = "".join(f'<input type="hidden" name="{n}">' for n in ("score", "band", "qualified", "utm_source", "utm_campaign", "utm_content"))
+                     f'{"".join(_question(*q) for q in qs)}<div class="sc-nav">{back}{fwd}</div></section>')
+    hidden = "".join(f'<input type="hidden" name="{n}">' for n in (
+        "first_name", "last_name", "email", "company", "industry", "annual_sales", "ebitda", "sales", "profit", "sale_timing",
+        "score", "band", "qualified", "utm_source", "utm_campaign", "utm_content"))
     bands = "".join(f'<template data-band="{lo}" data-name="{e(n)}">{e(m)}</template>' for lo, n, m in BANDS)
     return f"""<section class="section tight"><div class="wrap narrow">
-<form class="sc" id="scorecard" name="{FORM}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/" data-run-stay="{e(str(RUN_STAY))}" novalidate>
+<div id="sc-start"><h2 class="h3" style="margin-bottom:16px">Start With The Basics</h2>{start_form("exit-readiness-start", "Start My Scorecard")}</div>
+<form class="sc" id="scorecard" hidden name="{FORM}" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/" data-run-stay="{e(str(RUN_STAY))}" novalidate>
 <input type="hidden" name="form-name" value="{FORM}">{hidden}
 <p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<p class="lead" id="sc-hello" style="font-size:18px;margin:0 0 20px"></p>
 <div class="sc-bar" aria-hidden="true"><i></i></div>
-{"".join(steps)}{contact}
+{"".join(steps)}
 <p class="sc-error" role="alert" hidden>Please answer each question on this step.</p>
 </form>
 {bands}
@@ -133,4 +124,4 @@ def sections():
 <p class="sc-help">This scorecard is a general self-assessment and is not a valuation, or tax, legal or financial advice.</p>
 </div>
 </div></section>
-<script src="/assets/js/scorecard.js" defer></script>"""
+<script src="/assets/js/scorecard.js" defer></script><script src="/assets/js/start-form.js" defer></script>"""

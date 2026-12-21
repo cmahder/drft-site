@@ -9,12 +9,6 @@
   var runStay = JSON.parse(form.getAttribute("data-run-stay"));
   var at = 0;
 
-  // Carry ad tracking values from the page address into the submission.
-  var q = new URLSearchParams(location.search);
-  ["utm_source", "utm_campaign", "utm_content"].forEach(function (k) {
-    if (q.get(k)) form.elements[k].value = q.get(k);
-  });
-
   function show(i, quiet) {
     at = i;
     steps.forEach(function (s, n) { s.hidden = n !== i; });
@@ -64,11 +58,8 @@
     ev.preventDefault();
     if (!complete(steps[at])) return;
     var n = score(), b = band(n);
-    // Same test as before: sales of $2mm or more, or EBITDA of $1mm or more.
-    var qualified = index("annual_sales") >= 1 || [2, 3].indexOf(index("ebitda")) >= 0 ? 1 : 0;
     form.elements.score.value = n;
     form.elements.band.value = b.name;
-    form.elements.qualified.value = qualified;
     var body = new URLSearchParams(new FormData(form)).toString();
     var done = function () {
       document.getElementById("sc-num").textContent = n;
@@ -82,5 +73,19 @@
     fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).then(done, done);
   });
 
-  show(0, true);
+  // Called once the first step is done (start-form.js), or on load when they came from the ad page.
+  window.drftScorecard = function (d) {
+    var n = d.name.split(/\s+/), E = form.elements;
+    E.first_name.value = n.shift();
+    E.last_name.value = n.join(" ");
+    E.company.value = d.website;
+    ["email", "industry", "annual_sales", "ebitda", "sales", "profit", "sale_timing", "qualified", "utm_source", "utm_campaign", "utm_content"].forEach(function (k) { E[k].value = d[k] || ""; });
+    document.getElementById("sc-hello").textContent = (d.from === "lp-exit-readiness" ? "Thanks, we have your request. Chris will reply within one business day. While you wait, see where you stand: " : "Thanks. Now ") + "eleven quick questions, then your score.";
+    document.getElementById("sc-start").hidden = true;
+    form.hidden = false;
+    show(0);
+  };
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("drft_start")); } catch (x) {}
+  if (saved && saved.email) window.drftScorecard(saved);
 })();
