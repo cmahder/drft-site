@@ -25,8 +25,8 @@ YEAR = dp.AS_OF.year
 UPDATED = dp.AS_OF.strftime("%B %-d, %Y")
 GROUPS = [
     ("Building Products", ["bp-dist", "bp-mfg"]),
-    ("Home And Trade Services", ["hvac", "plumbing", "electrical", "pest", "pool", "garage"]),
     ("Commercial And Site Services", ["fls", "landscape", "waste", "cleaning", "rental", "diesel"]),
+    ("Home And Trade Services", ["hvac", "plumbing", "electrical", "pest", "pool", "garage"]),
     ("Specialty Distribution", ["spec-dist", "food"]),
 ]
 BY_KEY = {i[0]: i for i in dp.INDUSTRIES}
