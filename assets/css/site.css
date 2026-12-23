@@ -589,8 +589,7 @@ a.card .go{margin-top:auto;font-weight:700;color:var(--navy)}
 .has-askbar .site-footer{padding-bottom:104px}
 .has-askbar .erpop{bottom:92px}
 @media (max-width:720px){
-  .nav .nav-pair{flex:1 1 100%;margin-top:6px}
-  .nav .nav-pair a.btn,.askbar .btn{flex:1 1 0;padding:12px 8px;font-size:15px;white-space:nowrap}
+  .askbar .btn{flex:1 1 0;padding:12px 8px;font-size:15px;white-space:nowrap}
   .actions[data-pair]{flex-wrap:nowrap;gap:8px;width:100%}.actions[data-pair] .btn{flex:1 1 0;padding:14px 6px;font-size:15px}
   .actions[data-pair]:has([href="#valuation-form"]){flex-direction:column}
   .askbar{gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
@@ -598,6 +597,27 @@ a.card .go{margin-top:auto;font-weight:700;color:var(--navy)}
   .has-askbar .erpop{bottom:12px}
   .ask{padding:20px}.ask .btn[type=submit]{width:100%}
 }
-@media (max-width:360px){.nav .nav-pair a.btn,.askbar .btn{font-size:14px;padding:12px 4px}}
+@media (max-width:360px){.askbar .btn{font-size:14px;padding:12px 4px}}
 @media (prefers-reduced-motion:reduce){.askbar{transition:none}}
 @media print{.askbar{display:none}}
+
+/* phone menu: links collapse behind a button; the contact pair stays in the bottom bar */
+.menu-btn{display:none}
+@media (max-width:820px){
+  .site-header .wrap{padding-top:12px;padding-bottom:12px;gap:0 16px}
+  .menu-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--navy);cursor:pointer;border-radius:8px}
+  .on-navy .menu-btn{color:#fff}
+  .menu-btn span,.menu-btn span:before,.menu-btn span:after{content:"";display:block;width:24px;height:2px;border-radius:1px;background:currentColor;transition:transform .2s}
+  .menu-btn span{position:relative}.menu-btn span:before,.menu-btn span:after{position:absolute;left:0}
+  .menu-btn span:before{top:-8px}.menu-btn span:after{top:8px}
+  .menu-open .menu-btn span{background:transparent}
+  .menu-open .menu-btn span:before,.menu-open .menu-btn span:after{background:currentColor}
+  .menu-open .menu-btn span:before{transform:translateY(8px) rotate(45deg)}.menu-open .menu-btn span:after{transform:translateY(-8px) rotate(-45deg)}
+  .site-header .nav{display:none;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:0;margin-top:10px}
+  .site-header.menu-open .nav{display:flex}
+  .site-header .nav a{padding:13px 0;font-size:17px;border-top:1px solid var(--line)}
+  .on-navy .nav a:not(.btn){border-color:rgba(255,255,255,.2)}
+  .site-header .nav .nav-pair{display:none}
+}
+@media (max-width:820px) and (scripting:none){.menu-btn{display:none}.site-header .nav{display:flex}}
+@media (prefers-reduced-motion:reduce){.menu-btn span:before,.menu-btn span:after{transition:none}}

@@ -10,6 +10,15 @@
   // page path|placement, sent with questions and added to booking links, so each button can be compared
   function placeOf(el) { var p = el.closest("[data-pair]"); return p ? p.getAttribute("data-pair") : "page"; }
 
+  // ---- phone menu
+  var menuBtn = header.querySelector(".menu-btn");
+  function menu(on) { header.classList.toggle("menu-open", on); menuBtn.setAttribute("aria-expanded", on ? "true" : "false"); }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () { menu(!header.classList.contains("menu-open")); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && header.classList.contains("menu-open")) { menu(false); menuBtn.focus(); } });
+    document.addEventListener("click", function (ev) { if (!header.contains(ev.target)) menu(false); });
+  }
+
   // ---- floating bar
   var navPair = header.querySelector("[data-pair]"), bar = document.createElement("div");
   bar.className = "askbar"; bar.setAttribute("data-pair", "floating-bar");

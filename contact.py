@@ -21,8 +21,8 @@ INDUSTRIES = [("fire-life-safety", "Fire & Life Safety"), ("hvac", "HVAC"), ("pl
               ("pest-control", "Pest Control"), ("pool-service", "Pool Service"), ("garage-door-service", "Garage Door Service"),
               ("commercial-cleaning", "Commercial Cleaning"), ("foodservice-distribution", "Foodservice Distribution")]
 SLUGS = {s for s, _ in INDUSTRIES}
-PLACEHOLDER = "A buyer approached me. How should I respond?"
-PLACEHOLDER_VALUATION = "I've been told my business is worth 5x EBITDA. Is that realistic?"
+PLACEHOLDER = "What might my business be worth?"
+MENU_BTN = '<button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>'
 
 
 def ask(ghost=False):
@@ -40,7 +40,6 @@ def pair(where, cls="actions"):
 
 def ask_form(path):
     opts = "".join(f"<option>{_h.escape(n)}</option>" for _, n in INDUSTRIES)
-    ph = PLACEHOLDER_VALUATION if path == "/business-valuation/" else PLACEHOLDER
     return f"""<!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
 <button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
 <form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
@@ -50,7 +49,7 @@ def ask_form(path):
 <div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
 <div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
 <div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option>{opts}<option>Other</option></select></div>
-<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="{_h.escape(ph, quote=True).replace('&#x27;', "'")}"></textarea></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="{PLACEHOLDER}"></textarea></div>
 <p class="ask-err" role="alert"></p>
 <button class="btn" type="submit">Send My Question</button>
 <p class="note">Confidential. No obligation. I'll respond personally by email.</p>
@@ -68,6 +67,9 @@ def apply(t, path):
 
     # menu
     t = sub(r'<a class="btn" href="[^"]*">[^<]*</a>(\s*</nav>)', lambda m: pair("nav", "nav-pair") + m.group(1), t, 1)
+    # phone menu button (hidden on desktop)
+    if 'class="menu-btn"' not in t:
+        t = t.replace('<nav class="nav"', MENU_BTN + '<nav class="nav" id="menu"', 1)
     # closing calls to action
     t = sub(r'<div class="side">(\s*)' + START_BTN, lambda m: '<div class="side">' + m.group(1) + pair("page-end", "side-pair"), t)
 

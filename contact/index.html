@@ -17,7 +17,7 @@
 <header class="site-header light">
   <div class="wrap">
     <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
-    <nav class="nav" aria-label="Main">
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav class="nav" id="menu" aria-label="Main">
       <a href="/sell-side-advisory/">Sell Your Business</a>
       <a href="/industries/">Industries</a>
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
@@ -51,7 +51,7 @@
 <div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
 <div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
 <div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
-<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="A buyer approached me. How should I respond?"></textarea></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="What might my business be worth?"></textarea></div>
 <p class="ask-err" role="alert"></p>
 <button class="btn" type="submit">Send My Question</button>
 <p class="note">Confidential. No obligation. I'll respond personally by email.</p>
