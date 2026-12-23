@@ -701,7 +701,7 @@ def content_page(p, all_stats, faq):
     body = hero + band
     if url == "/exit-readiness":
         import scorecard
-        body += scorecard.program_section()
+        body += scorecard.trust_section() + scorecard.program_section()
     if url == "/business-valuation":
         body += VAL_SECTION()
     rest = secs[1:]
@@ -979,7 +979,7 @@ def referral_page():
                        "Know An Owner Thinking About Selling?", "We also work with referral partners including accountants, attorneys and wealth managers who serve business owners.", secs, active="About", nopop=True)
 
 
-def landing_page(path, form_name, src, D, extra="", form=""):
+def landing_page(path, form_name, src, D, extra="", form="", proof=""):
     p = next(x for x in D["pages"] if x["url"] == src)
     secs = re.findall(r"<section>(.*?)</section>", p["html"], flags=re.S)
     nodes = top(secs[0])
@@ -997,7 +997,7 @@ def landing_page(path, form_name, src, D, extra="", form=""):
   <div><h1 style="font-size:clamp(34px,4.2vw,48px)">{e(h1)}</h1><p class="lead">{lead}</p>{extra}{f'<ul class="ticks">{bullets}</ul>' if bullets else ''}</div>
   <div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:16px">Start With A Confidential Conversation</h2>{form or contact_form(form_name)}</div></div>
 </div></section>
-<section class="band on-navy"><div class="wrap"><div class="stats"><div><b>40+</b>M&amp;A transactions closed</div><div><b>{sum(1 for _ in dp.INDUSTRIES)}</b>Industries tracked</div><div><b>Free</b>15-minute consultation</div></div></div></section>
+{proof or f'<section class="band on-navy"><div class="wrap"><div class="stats"><div><b>40+</b>M&amp;A transactions closed</div><div><b>{sum(1 for _ in dp.INDUSTRIES)}</b>Industries tracked</div><div><b>Free</b>15-minute consultation</div></div></div></section>'}
 {f'<section class="section tight"><div class="wrap narrow"><h2 class="h3">Frequently Asked Questions</h2><div class="faq">{faq}</div></div></section>' if faq else ''}"""
     return page(p["title"], p["desc"], body, path, active="", bare=True)
 
@@ -1052,7 +1052,7 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/business-valuation/results", valuation_results_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     import scorecard
-    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=PROGRAM,
+    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=scorecard.BYLINE + PROGRAM, proof=scorecard.trust_section(),
           form=scorecard.start_form("lp-exit-readiness", "Send") + '<script src="/assets/js/start-form.js" defer></script>'))
     (HERE / "404.html").write_text(not_found())
     with open(HERE / "_redirects", "a") as f: f.write("/exit-readiness-scorecard /exit-readiness/ 302!\n/about /start/ 302!\n/chris-mahder /start/ 302!\n/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
