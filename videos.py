@@ -109,7 +109,8 @@ PLACEMENTS = {
             "Learn how a prospective buyer will evaluate your financial statements before you enter the market.",
             [("J5BtTLE_W2E", "Presentation Matters", "3:07"), ("PDeTEc0o1l8", "How a Buyer Reads Your P&L", "3:12"),
              ("4rjru8O52b0", "From Net Income to Adj. EBITDA", "14:25"), ("BfeE0dDJtAE", "Personal Add-Backs", "5:47"),
-             ("M9po7lE0m04", "Owner Compensation and Rent", "6:54")],
+             ("M9po7lE0m04", "Owner Compensation and Rent", "6:54"),
+             ("8cSpoNsjnpw", "One-Time Items", "")],
             ("Take The Free Exit Readiness Assessment", "/exit-readiness/#program"))),
         ("The seven areas buyers look at", "after", feature(
             "LhBCRwm_x7w", "Your Biggest Customer Built Your Business. Now It Could Cost You.", "Customer Concentration", "Is One Customer Too Big A Share Of Your Sales?",
