@@ -20,7 +20,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 TRACKER = "https://deals.drftadvisory.com"
 RESOURCES = "https://resources.drftadvisory.com"
 MAIN = "https://drftadvisory.com"
-BOOK = "https://calendly.com/chris-drftadvisory/drft-intro"  # every BOOK link is rewritten to Learn More -> /start/ by calendly_to_start()
+BOOK = "https://calendly.com/chris-drftadvisory/drft-intro"  # rewritten by calendly_to_start(), then contact.py adds the live contact buttons
 YEAR = dp.AS_OF.year
 UPDATED = dp.AS_OF.strftime("%B %-d, %Y")
 GROUPS = [
@@ -40,6 +40,7 @@ TRACK_FOR = [("/commercial-services/fire-life-safety", "fls"), ("/home-services/
              ("/building-products", "bp-dist"), ("/specialty-distribution/foodservice", "food"), ("/specialty-distribution", "spec-dist"),
              ("/home-services/pest-control", "pest"), ("/commercial-services/pest-control", "pest"), ("/home-services/garage-service", "garage")]
 GROUP_OF = {k: g for g, ks in GROUPS for k in ks}
+import contact
 import outlook
 # One page per industry, at drftadvisory.com/<slug>/. The old guide pages below are no longer built; _redirects sends them to the industry page.
 IND_URL = lambda slug: f"/{slug}/"
@@ -354,7 +355,7 @@ def industry_page(ind, deals, plats, s, posts):
     not_yet_html = core_not_yet(key) if core else ""
     faq_html = core_faq(key, name) if core else ""
     after_form = ('<a href="/start/"><b>Thinking about a sale? See how DRFT runs one &rarr;</b></a>' if core
-                  else f'<a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>')
+                  else f'<a href="{BOOK}"><b>Or book a 15-minute call with Chris &rarr;</b></a>')
     body = f"""<section class="page-hero">
   <div class="wrap">
     <div class="crumbs"><a href="/industries/">Industries</a> {f'&nbsp;/&nbsp; <a href="/industries/#{slugify(group)}">{group}</a> ' if group != name else ""}&nbsp;/&nbsp; {e(name)}</div>
@@ -433,7 +434,7 @@ def hub(all_stats):
 
 def thanks():
     body = f"""<section class="page-hero"><div class="wrap"><div class="eyebrow">Request Received</div><h1>Thanks. We Have Your Request.</h1>
-<p class="lead" style="max-width:720px">Chris will reply within one business day. If you would rather talk it through, book a 20-minute call.</p>
+<p class="lead" style="max-width:720px">Chris will reply within one business day. If you would rather talk it through, book a 15-minute call.</p>
 <div class="actions"><a class="btn" href="{BOOK}">Book A Call</a><a class="btn btn-ghost" href="/industries/">Back To Industries</a></div></div></section>"""
     return page("Thanks | DRFT Advisory", "Your request was received.", body, "/thanks/", active="", nopop=True)
 
@@ -739,7 +740,7 @@ def crumbs_for(url, title):
 def VAL_SECTION():
     """The valuation survey (moved here from deals.drftadvisory.com/valuation). Form and scripts live in content/valuation-form.html."""
     form = (HERE / "content" / "valuation-form.html").read_text()
-    return ('<section class="section tight" id="valuation-form"><div class="wrap narrow vtool" id="vf-box"><h2 class="h3">Start My Free Valuation</h2>'
+    return ('<section class="section tight" id="valuation-form"><div class="wrap narrow vtool" id="vf-box"><h2 class="h3">Get My Free Valuation</h2>'
             '<p class="lead" style="font-size:17px;margin:8px 0 20px">Confidential. Nothing is shared with buyers. Four quick answers to start.</p>'
             + form + '</div></section>')
 
@@ -982,7 +983,7 @@ def deal_tracker_page(all_stats, all_deals, posts):
   <h2 class="h2">Get The Buyers Active In Your State</h2>
   <p class="lead" style="max-width:760px">Tell us your industry and state and we'll send the buyers that have bought near you, who owns them, and how long they've held. Free, from an M&amp;A advisor who has closed 40+ deals.</p>
   {lead_form(dp.INDUSTRIES[0][2], "deal-tracker")}
-  <a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>
+  <a href="{BOOK}"><b>Or book a 15-minute call with Chris &rarr;</b></a>
 </div></section>
 <section class="section tight"><div class="wrap narrow"><p class="note">Updated {UPDATED}. Deals are US acquisitions announced in {YEAR} that DRFT Advisory found in company press releases and trade press; each one links to its source. Prices and multiples are rarely disclosed for these deals, so none are shown. A business that does more than one trade can appear under each industry it serves; totals count it once per industry. Not investment, legal or tax advice.</p></div></section>"""
     return page(f"Who Is Buying Service and Industrial Businesses in {YEAR} | DRFT Deal Tracker", f"{total} US acquisitions tracked across {len(all_stats)} industries in {YEAR}: the most active buyers, where they are buying and the latest deals.", body, "/deal-tracker/", active="Deal Tracker")
@@ -1165,10 +1166,12 @@ CAL_RE = re.compile(r'<a([^>]*?)href="https://calendly\.com/[^"]*"([^>]*)>(.*?)<
 
 
 def calendly_to_start(html):
-    """Booking lives only on /start/. Every other Calendly link becomes a Learn More link to /start/."""
+    """Older Calendly links in the converted copy become Learn More links to /start/; contact.py then adds the
+    "Ask Chris a Question" and "Schedule a Call" pair where it belongs."""
     def sub(m):
         pre, post, inner = m.group(1), m.group(2), m.group(3)
         attrs = pre + post
+        if "data-book" in attrs: return m.group(0)  # current booking links (contact.py) stay as they are
         text = re.sub(r"<[^>]+>", "", inner).strip()
         if not text:
             new_inner = inner
@@ -1490,6 +1493,7 @@ def main():
         if thanks_pg:  # no Exit Readiness pop-up right after someone submits a form
             t = re.sub(r'<script src="/assets/js/popup\.js"[^>]*></script>\n?', "", t)
         t2 = add_utm(add_tracking(expand_contractions(no_em_dash(fix_links(t))), thanks_pg))
+        t2 = contact.apply(t2, contact.page_path(f))
         if t2 != t: f.write_text(t2)
     print("sitemap urls", write_sitemap())
     print("total", sum(s["total"] for _, s in all_stats))

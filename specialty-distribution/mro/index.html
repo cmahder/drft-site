@@ -17,13 +17,13 @@
 <header class="site-header light">
   <div class="wrap">
     <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
-    <nav class="nav" aria-label="Main">
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav class="nav" id="menu" aria-label="Main">
       <a href="/sell-side-advisory/">Sell Your Business</a>
       <a href="/industries/" aria-current="page"><b>Industries</b></a>
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
       <a href="/blog/">Insights</a>
       <a href="https://resources.drftadvisory.com/">Resources</a>
-      <a class="btn" href="/start/">Learn More</a>
+      <div class="nav-pair" data-pair="nav"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
     </nav>
   </div>
 </header>
@@ -32,7 +32,7 @@
     <div class="eyebrow">Specialty Distribution</div>
     <h1>MRO Distribution M&amp;A Advisory</h1>
     <p class="lead">Own an MRO or industrial supply business? Your customers order fasteners, safety gear, cutting tools, bearings and consumables week after week to keep their plants running. That repeat, non-discretionary demand is exactly what buyers look for, and public distributors and private equity platforms have been buying regional MRO houses steadily. We help MRO distribution owners understand what their business is worth and sell to the buyer who will pay the most for it, confidentially.</p>
-    <div class="actions"><a class="btn" href="/business-valuation/">Request a Confidential Valuation</a></div>
+    <div class="actions" data-pair="hero"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div><p><a href="/business-valuation/"><b>Request a Confidential Valuation &rarr;</b></a></p>
     
     
   </div></section><section class="band on-navy"><div class="wrap"><div class="stats">
@@ -56,6 +56,20 @@
 <p>Recurring revenue, VMI and vending programs, category margins and supplier lines organized before buyers see them.</p></div><div class="card"><h3>Buyer Outreach</h3>
 <p>A targeted, confidential approach to the right national, regional and specialty buyers.</p></div><div class="card"><h3>Negotiation and Close</h3>
 <p>Managing diligence, supplier approvals, deal terms and the transition.</p></div></div></div></section><section class="section tight"><div class="wrap narrow"><h2 class="h3">Frequently Asked Questions</h2><div class="faq"><details><summary>How do buyers value an MRO distribution business?</summary><p>Mostly on profitability, and on how steady and defensible that profit is. Recurring orders, on-site inventory programs, technical capability and a diversified customer base raise value. Heavy dependence on a few plants or on you personally lowers it.</p></details><details><summary>Do VMI and vending programs make my business worth more?</summary><p>Usually, yes. They tie you into how customers run their operations, which makes accounts much harder to lose. Track how much revenue runs through these programs and how long those customers have stayed.</p></details><details><summary>Who buys MRO distributors?</summary><p>Public industrial distributors, private equity-backed regional platforms, and specialty distributors focused on categories like pumps, bearings or safety. Each one values a different part of your business.</p></details><details><summary>How does customer concentration affect my sale?</summary><p>If a few plants make up a large share of revenue, buyers will look closely at those relationships: contract terms, how long you've served them, who owns the relationship and the outlook for their industry. Concentration does not prevent a sale, but it can affect price and structure.</p></details><details><summary>Will my customers and employees find out I&#x27;m selling?</summary><p>Not unless you choose to tell them. We run a confidential process, share your name only with qualified buyers under a nondisclosure agreement, and plan any announcement with you.</p></details><details><summary>What should I do now if I might sell in the next few years?</summary><p>Track revenue and margin by customer, category and program, grow your on-site inventory programs, clean up aged inventory, document supplier agreements and rebates, and build a sales and operations team that does not depend on you.</p></details></div></div></section><section class="section tight"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">Explore More</div><div class="chips"><a class="chip" href="/specialty-distribution/">← Specialty Distribution Overview</a><a class="chip" href="/specialty-distribution/electrical/">Electrical Distribution</a><a class="chip" href="/foodservice-distribution/">Foodservice Equipment &amp; Supply</a><a class="chip" href="/industry-maps/">Industry Maps</a></div></div></section><section class="cta on-navy long"><div class="wrap"><div style="flex:1 1 520px"><h2>Thinking about selling your MRO distribution business?</h2><div style="margin-top:16px"><p class="lead">Start with a confidential conversation. We'll tell you what your business is worth, who the likely buyers are, and what the process looks like, with no obligation.</p></div></div><div class="side"><a class="btn" href="/business-valuation/">Request a Confidential Valuation</a></div></div></section>
+<!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
+<button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
+<form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="ask-chris"><input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page" value="/specialty-distribution/mro/"><input type="hidden" name="placement"><input type="hidden" name="subject" value="New question from drftadvisory.com">
+<div class="ask-top"><b class="ask-h" id="ask-h" tabindex="-1">Ask Chris a Question</b><span>Chris replies personally by email.</span></div>
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="What might my business be worth?"></textarea></div>
+<p class="ask-err" role="alert"></p>
+<button class="btn" type="submit">Send My Question</button>
+<p class="note">Confidential. No obligation. I'll respond personally by email.</p>
+</form></div><!--/ask-->
 <footer class="site-footer on-navy">
   <div class="wrap">
     <div class="cols">
@@ -74,6 +88,7 @@
   </div>
 </footer>
 <script src="/assets/js/popup.js" defer></script>
+<script src="/assets/js/ask.js" defer></script>
 <script src="/assets/js/utm.js" defer></script>
 </body>
 </html>

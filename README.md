@@ -12,7 +12,9 @@ The DRFT Advisory site, live at drftadvisory.com (www redirects to it). preview.
 - All page and post images are stored in `assets/img/site/` (WebP, max 1600px wide), copied from the old Airo site. Nothing loads from drftadvisory.com/airo-assets any more.
 - `_redirects` (written by `build.py`) sends the old `/industries/<slug>/` addresses and the retired Home Services, Commercial Services and guide pages to the matching industry page. See `RETIRED` in `build.py`.
 - `outlook.py` holds the Industry Outlook section (third-party outlook, tailwinds, headwinds, sources) for each industry page. Update it when the sources publish new forecasts.
-- Forms (`buyer-list`, `contact`, `valuation`, `valuation-details`, `referral`, `lp-sell`, `lp-exit-readiness`, `exit-readiness-start`, `exit-readiness-scorecard`) are Netlify forms.
+- Contact options: `contact.py` puts "Ask Chris a Question" and "Schedule a Call" in the menu, page heroes, closing sections and at the end of posts, plus the question form (`ask-chris`) on every page. `build.py` runs it last; run `python3 contact.py` by itself after editing it. `assets/js/ask.js` opens the form and shows the floating bar once the menu is out of view. Every booking link is the 15-minute Calendly link.
+- Tracking: each question carries `page` and `placement`. Booking links carry `utm_term=<page>|<placement>`, shown on the booking in Calendly. Meta pixel events: `QuestionFormOpened` and `QuestionSubmitted`.
+- Forms (`ask-chris`, `buyer-list`, `contact`, `valuation`, `valuation-details`, `referral`, `lp-sell`, `lp-exit-readiness`, `exit-readiness-start`, `exit-readiness-scorecard`) are Netlify forms.
 - `assets/js/utm.js` keeps ad tags (`utm_source`, `utm_campaign`, `utm_content`) for the visit and fills them into every form and Calendly link. `add_utm()` in `build.py` adds the script and the hidden fields to every page.
 - `assets/js/popup.js` is the Exit Readiness slide-in. It shows once per visit after scrolling and stays away for 7 days once closed. Pages opt out with `data-nopop` on `<body>`.
 - `/lp/sell/` and `/lp/exit-readiness/` are ad landing pages with no menu.

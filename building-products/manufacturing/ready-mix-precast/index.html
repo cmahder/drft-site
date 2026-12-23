@@ -17,13 +17,13 @@
 <header class="site-header light">
   <div class="wrap">
     <a href="/" aria-label="DRFT Advisory home"><img src="/assets/img/drft-logo.png" alt="DRFT Advisory" width="218" height="32"></a>
-    <nav class="nav" aria-label="Main">
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav class="nav" id="menu" aria-label="Main">
       <a href="/sell-side-advisory/">Sell Your Business</a>
       <a href="/industries/" aria-current="page"><b>Industries</b></a>
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
       <a href="/blog/">Insights</a>
       <a href="https://resources.drftadvisory.com/">Resources</a>
-      <a class="btn" href="/start/">Learn More</a>
+      <div class="nav-pair" data-pair="nav"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
     </nav>
   </div>
 </header>
@@ -39,6 +39,20 @@
   <div><b>34</b>Building Products Manufacturing deals announced in 2026</div><div><b>31</b>Active buyers</div><div><b>19</b>States with a deal</div>
   <div style="border-top-color:transparent;display:flex;align-items:center"><a class="btn" href="/building-products-manufacturing/">See Who Is Buying</a></div>
 </div></div></section><section class="section tight"><div class="wrap narrow"><h2 class="h3">Frequently Asked Questions</h2><div class="faq"><details><summary>How do buyers value a ready-mix or precast business?</summary><p>Buyers apply a multiple to adjusted EBITDA and weight it for plant location, fleet condition, customer mix, and competitive position. Ready-mix businesses with strong local market positions and diversified end-market exposure typically earn the highest multiples. Precast manufacturers with proprietary products or long-term project relationships also command premiums.</p></details><details><summary>How important is plant and fleet condition?</summary><p>Very. Ready-mix trucks and batch plants are capital-intensive assets, and buyers will estimate the replacement cost carefully. A well-maintained fleet and plant with documented service records supports a higher multiple and reduces the risk of post-closing capital surprises.</p></details><details><summary>How does end-market mix affect value?</summary><p>Infrastructure work (roads, bridges, utilities) tends to be the most stable and often commands a premium. Residential and commercial work are higher volume but more cyclical. A diversified mix across all three end markets is the most attractive profile.</p></details><details><summary>Who buys ready-mix and precast businesses?</summary><p>Large national aggregates and building materials companies, regional ready-mix consolidators, and private equity platforms are all active buyers. Strategic buyers often value your plant location, fleet, and customer relationships. PE buyers focus on management depth and bolt-on potential.</p></details><details><summary>What should I do to prepare for a sale?</summary><p>Document your fleet maintenance records, get financials reviewed or audited, and address any environmental or permitting issues before going to market. Buyers will conduct thorough environmental diligence on concrete operations.</p></details></div></div></section><section class="section tight"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">Explore More</div><div class="chips"><a class="chip" href="/building-products/manufacturing/concrete-masonry/">← Concrete &amp; Masonry</a><a class="chip" href="/building-products/manufacturing/cement/">Cement, Mortar &amp; Stucco</a><a class="chip" href="/building-products/manufacturing/aggregates/">Aggregates</a></div></div></section><section class="cta on-navy"><div class="wrap"><div style="flex:1 1 520px"><h2>Ready to Explore a Sale?</h2><div style="margin-top:16px"><p class="lead">Start with a confidential conversation. We will tell you what your business is worth, who the likely buyers are, and what the process looks like, no obligation.</p></div></div><div class="side"><a class="btn" href="/business-valuation/">Request a Confidential Valuation</a></div></div></section>
+<!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
+<button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
+<form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="ask-chris"><input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page" value="/building-products/manufacturing/ready-mix-precast/"><input type="hidden" name="placement"><input type="hidden" name="subject" value="New question from drftadvisory.com">
+<div class="ask-top"><b class="ask-h" id="ask-h" tabindex="-1">Ask Chris a Question</b><span>Chris replies personally by email.</span></div>
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="What might my business be worth?"></textarea></div>
+<p class="ask-err" role="alert"></p>
+<button class="btn" type="submit">Send My Question</button>
+<p class="note">Confidential. No obligation. I'll respond personally by email.</p>
+</form></div><!--/ask-->
 <footer class="site-footer on-navy">
   <div class="wrap">
     <div class="cols">
@@ -57,6 +71,7 @@
   </div>
 </footer>
 <script src="/assets/js/popup.js" defer></script>
+<script src="/assets/js/ask.js" defer></script>
 <script src="/assets/js/utm.js" defer></script>
 </body>
 </html>
