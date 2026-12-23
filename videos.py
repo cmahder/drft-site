@@ -97,7 +97,8 @@ PLACEMENTS = {
         ("Frequently Asked Questions", "before", more("Go Deeper On Your Numbers", [
             ("Understanding Adj. EBITDA", "4rjru8O52b0", "From Net Income to Adj. EBITDA"),
             ("Personal expenses and adjustments", "BfeE0dDJtAE", "Personal Add-Backs"),
-            ("Normalizing owner compensation", "M9po7lE0m04", "Owner Comp and Rent")])),
+            ("Normalizing owner compensation", "M9po7lE0m04", "Owner Comp and Rent"),
+            ("Expenses that won't happen again", "8cSpoNsjnpw", "One-Time Items")])),
         ("Frequently Asked Questions", "before", feature(
             "e7ZwumACI5w", "An LOI After One Phone Call? You Don't Have to Sign It", "Unsolicited Offers", "Got An Offer You Didn't Ask For?",
             "A buyer who sends a letter of intent after one phone call is pricing your business before they really know it. Know what your business is worth before you respond, and don't sign anything on the first call.",
