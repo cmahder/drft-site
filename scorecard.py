@@ -86,11 +86,14 @@ def start_form(name, button, next_url="/exit-readiness/#program"):
 
 def program_section():
     """The program, its form and the scorecard, all on /exit-readiness/. The old scorecard page and the deals-site program page redirect here."""
-    return f"""<section class="section tight" id="program"><div class="wrap two" id="sc-start" style="align-items:flex-start"><div><h2 class="h3">The Exit Readiness Program</h2>
-<p class="lead" style="font-size:18px">Work with your M&amp;A advisor before you hire one. Spend six months working with DRFT on your business, then decide whether to move forward with a sale.</p>
-<div class="program"><div><div class="price">$500</div><div style="font-size:17px">per month, for six months</div></div>
-<ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what is going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li><li>If you later sell with DRFT, the fees are credited against our success fee.</li></ul></div></div>
-<div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:6px">Get Started</h2><p style="margin:0 0 16px">Tell us who you are and Chris will reply within one business day.</p>{start_form("exit-readiness-start", "Send")}</div></div></div>
+    return f"""<section class="section tight" id="program"><div class="wrap two" id="sc-start" style="align-items:flex-start"><div><h2 class="h3">Two Ways To Get Exit Ready</h2>
+<p class="lead" style="font-size:18px">Work with your M&amp;A advisor before you hire one. Start with one session or spend six months working with DRFT on your business, then decide whether to move forward with a sale.</p>
+<div class="program"><div style="flex:1 1 100%"><h3 class="h3" style="font-size:22px;margin:0 0 10px">One Strategy Session</h3><div class="price">$1,500</div><div style="font-size:17px">one time</div></div>
+<ul style="flex:1 1 260px"><li>You send me your financials and I review them before we meet.</li><li>We spend 90 minutes, one-on-one, on what a buyer would question and what to do about it.</li><li>You get a short written recap with a value range, the top buyer concerns and your next three moves.</li></ul></div>
+<div class="program"><div style="flex:1 1 100%"><h3 class="h3" style="font-size:22px;margin:0 0 10px">Six-Month Program</h3><div class="price">$500</div><div style="font-size:17px">per month, for six months</div></div>
+<ul style="flex:1 1 260px"><li>Call, text, or email me anytime about what is going on in the business.</li><li>You send me your numbers each month.</li><li>At month end, we sit down and go through the results the way a buyer would.</li></ul></div>
+<p style="margin:0">If you later sell with DRFT, the fees are credited against our success fee.</p></div>
+<div><div class="program" style="display:block"><h2 class="h3" style="margin-bottom:6px">Get Started</h2><p style="margin:0 0 16px">Not sure which one fits? Tell us who you are and Chris will reply within one business day.</p>{start_form("exit-readiness-start", "Send")}</div></div></div>
 {sections()}"""
 
 
@@ -122,7 +125,7 @@ def sections():
 <h2 class="h3" id="sc-band"></h2><p class="lead" id="sc-msg" style="font-size:18px"></p>
 <div class="sc-video"><iframe src="https://www.youtube-nocookie.com/embed/nxAN681X_o8" title="A message from Chris Mahder" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <h3 class="h3" style="font-size:22px">Want A Second Opinion?</h3>
-<p>Want help raising your score? The Exit Readiness program is $500 per month for six months, and the fees are credited if you later sell with DRFT.</p>
+<p>Want help raising your score? You can start with one strategy session for $1,500, or work with Chris for six months at $500 per month. The fees are credited if you later sell with DRFT.</p>
 <p>The first conversation is a free, confidential Exit Readiness Review. We'll look at your business the way a buyer would, give you a high-level value range, and show you what would raise it. No obligation.</p>
 <p><a class="btn" href="{BOOK}">Learn More</a></p>
 <p>Or call Chris Mahder at <a href="tel:6155415243">(615) 541-5243</a>.</p>
