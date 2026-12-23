@@ -53,6 +53,15 @@ RETIRED = {"/home-services": "/industries/", "/commercial-services": "/industrie
 # Narrower segment pages linked from each industry page.
 SEGMENTS = {"bp-dist": "/building-products/", "bp-mfg": "/building-products/manufacturing/", "spec-dist": "/specialty-distribution/"}
 SEG_PAGES = {}
+
+
+def seg_name(n):
+    """Page title cut down to the segment, e.g. "Sell Your Door Manufacturing Company" to "Door"."""
+    n = re.sub(r"^Sell Your (Truss or Wall Panel Plant)$", "Trusses & Wall Panels", n)
+    n = re.sub(r"^Sell Your | M&A.*$| (Manufacturers|Manufacturing|Products|Materials|Company|Business)\\b(?= M&A|$)", "", n)
+    n = re.sub(r" (Manufacturers|Manufacturing|Products|Materials|Distribution Business|Business|Company)$", "", re.sub(r" (Manufacturers|Manufacturing|Products)$", "", n)).strip()
+    return {"Door": "Doors", "Door Manufacturing": "Doors", "Window Manufacturing": "Windows", "Window": "Windows", "Cabinet": "Cabinets"}.get(n, n)
+
 STEPS = [("01", "Free Consultation And Valuation", "2&ndash;4 weeks"), ("02", "Preparation And Marketing Materials", "4&ndash;6 weeks"),
          ("03", "Buyer Outreach And Negotiation", "6&ndash;12 weeks"), ("04", "Due Diligence And Close", "About 3 months from signed LOI")]
 CAVEATS = {"diesel": "<b>This is a floor, not a ceiling.</b> These are announced deals only. Most diesel and fleet repair shop sales are small, private and never announced, so the real number is likely much higher."}
@@ -348,13 +357,13 @@ def industry_page(ind, deals, plats, s, posts):
                   else f'<a href="{BOOK}"><b>Or book a 20-minute call with Chris &rarr;</b></a>')
     body = f"""<section class="page-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="/industries/">Industries</a> &nbsp;/&nbsp; <a href="/industries/#{slugify(group)}">{group}</a> &nbsp;/&nbsp; {e(name)}</div>
+    <div class="crumbs"><a href="/industries/">Industries</a> {f'&nbsp;/&nbsp; <a href="/industries/#{slugify(group)}">{group}</a> ' if group != name else ""}&nbsp;/&nbsp; {e(name)}</div>
     <div class="eyebrow">{e(name)} &middot; {YEAR} Buyer Landscape</div>
     <h1>Selling {article(name)} {e(name)} Business</h1>
     <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers announced {s['total']} US {e(noun)} acquisitions so far this year. {e(lead)}</p>
     {caveat}
     {hero_actions}
-    {('<p class="segs"><b>Segments we cover:</b> ' + " &middot; ".join(f'<a href="{u}">{e(n)}</a>' for u, n in SEG_PAGES.get(key, [])) + '</p>') if SEG_PAGES.get(key) else ""}
+    {('<div class="segs"><b>Segments we cover</b><div class="chips">' + "".join(f'<a class="chip" href="{u}">{e(seg_name(n))}</a>' for u, n in SEG_PAGES.get(key, [])) + '</div></div>') if SEG_PAGES.get(key) else ""}
   </div>
 </section>
 <section class="band on-navy"><div class="wrap"><div class="stats">
@@ -589,7 +598,7 @@ def render_items(nodes):
             flush(); cur = [el("h3", inner)]; i += 1; continue
         piece = (img(a) if t == "img" else table(inner) if t == "table"
                  else f'<p>{el("a", inner).replace("<a ", chr(60) + "a class=" + chr(34) + "link" + chr(34) + " ", 1)}</p>' if t == "a"
-                 else el("p", inner, "note") if loose else el(t, inner))
+                 else el("p", inner, "note") if loose else el(t, inner, a.get("class", "") if a.get("class") == "sublabel" else "proc" if t == "ol" and "<li><b>" in inner else ""))
         if t == "a": piece = f'<p><a class="link" href="{fix(chr(104)+"ref=" + chr(34) + a.get("href", "") + chr(34))[6:-1]}">{fix(inner)}</a></p>'
         (cur if cur is not None else out).append(piece)
         i += 1
@@ -597,10 +606,72 @@ def render_items(nodes):
     return out, cards
 
 
+PAIR_SECTIONS = {"What Kills Deals, and How We Prevent It": 0, "Why preparation matters": 2}  # heading: plain paragraphs before the label/text pairs start
+
+
+def split_sections(markup):
+    """Top-level sections. Some captured pages nest one <section> inside another; split at every tag so neither is lost."""
+    return [s for s in re.split(r"</?section[^>]*>", markup) if s.strip()]
+
+
+def is_label(node, nxt):
+    """A short paragraph with no closing punctuation, followed by text or a list, was a small heading on the old site."""
+    t, a, inner = node
+    if t != "p" or "data-loose" in a or "<" in inner: return False
+    s = text_of(inner)
+    return bool(s) and len(s) <= 45 and s[-1] not in ".:?!" and ":" not in s and not re.match(r"(Updated|\(\d\)|[A-Z][a-z]+ \d{1,2}, \d{4})", s) and nxt is not None and nxt[0] in ("p", "ul", "ol")
+
+
+def tidy(nodes, title):
+    """Turn leftovers from the old site's layout back into headings, lists and cards."""
+    nodes = [n for n in nodes if not (n[0] == "p" and re.fullmatch(r"More coming soon|[A-Z][a-z]+ \d{1,2}, \d{4}", text_of(n[2])))]
+    if title in PAIR_SECTIONS:
+        out, seen = [], 0
+        for t, a, inner in nodes:
+            if t != "p": out.append((t, a, inner)); continue
+            k = seen - PAIR_SECTIONS[title]; seen += 1
+            out.append(("h3", {}, inner) if k >= 0 and k % 2 == 0 else (t, a, inner))
+        return out
+    real = any(n[0] == "h3" and not (i + 1 < len(nodes) and nodes[i + 1][0] == "table") for i, n in enumerate(nodes))  # a table's own heading does not count
+    out = []
+    for i, n in enumerate(nodes):
+        t, a, inner = n
+        if is_label(n, nodes[i + 1] if i + 1 < len(nodes) else None):
+            out.append(("p", {"class": "sublabel"}, inner) if real else ("h3", {}, inner)); continue
+        if t == "ol": inner = re.sub(r"<li>\s*\d+\s*<p>(.*?)</p>", r"<li><b>\1</b>", inner)
+        if t == "ul": inner = inner.replace("\u203a ", "").replace("&rsaquo; ", "")
+        out.append((t, a, inner))
+    return out
+
+
+def profile_table(nodes):
+    """The Typical Business Profile block: a heading, then label and value in turn."""
+    k = next((i for i, (t, a, x) in enumerate(nodes) if t == "h3" and text_of(x) == "Typical Business Profile"), None)
+    if k is None: return nodes, ""
+    j = k + 1
+    while j < len(nodes) and nodes[j][0] == "p" and "data-loose" in nodes[j][1]: j += 1
+    cells = [x for _, _, x in nodes[k + 1:j]]
+    if len(cells) < 4 or len(cells) % 2: return nodes, ""
+    rows = "".join(f"<div><dt>{fix(cells[i])}</dt><dd>{fix(cells[i + 1])}</dd></div>" for i in range(0, len(cells), 2))
+    return nodes[:k] + nodes[j:], f'<div class="profile"><h3>Typical Business Profile</h3><dl>{rows}</dl></div>'
+
+
+def author_section(nodes):
+    ps = [x for t, a, x in nodes if t == "p"]
+    link = next((a.get("href", "") for t, a, x in nodes if t == "a"), "")
+    photo = next((img(a) for t, a, x in nodes if t == "img"), "")
+    return (f'<section class="section tight"><div class="wrap"><div class="author">{photo}<div><div class="eyebrow">{fix(ps[0])}</div>'
+            f'<h2 class="h3">{fix(ps[1])}</h2><p class="role">{fix(ps[2])}</p>{"".join(el("p", x) for x in ps[3:])}'
+            f'<p><a class="link" href="{link}">Connect on LinkedIn</a></p></div></div></div></section>')
+
+
 def render_section(nodes, page, last):
     tags = [t for t, a, _ in nodes]
     h2s = [inner for t, a, inner in nodes if t == "h2"]
     title = text_of(h2s[0]) if h2s else ""
+    if any(t == "p" and text_of(x) == "About the Author" for t, a, x in nodes):
+        return author_section(nodes)
+    if title == "Explore More" and not any(t == "a" for t, a, x in nodes): return ""  # its links sit in the next section
     # FAQ
     if any(t == "h4" for t in tags):
         qa = dict((q.strip(), a) for q, a in page.get("faq_click", []))
@@ -620,20 +691,39 @@ def render_section(nodes, page, last):
     links = [(a.get("href", ""), inner) for t, a, inner in nodes if t == "a"]
     body_tags = [t for t in tags if t not in ("a", "h2")]
     # closing call to action
-    if h2s and links and len(body_tags) <= 2 and last and not any(t in ("h3", "ul", "ol", "table", "img") for t in tags):
+    if h2s and links and title != "Explore More" and len(body_tags) <= 2 and (last or title.lower().startswith("ready to explore a sale")) and not any(t in ("h3", "ul", "ol", "table", "img") for t in tags):
         ps = "".join(el("p", inner, "lead") for t, a, inner in nodes if t == "p")
         btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for k, (h, inner) in enumerate(links))
         return f'<section class="cta on-navy{" long" if len(title) > 28 else ""}"><div class="wrap"><div style="flex:1 1 520px"><h2>{e(title)}</h2><div style="margin-top:16px">{ps}</div></div><div class="side">{btns}</div></div></section>'
     # link list ("Explore More")
     if links and not any(t in ("h3", "ul", "ol", "table", "img") for t in tags) and len(links) >= 2 and len(body_tags) <= 1:
         label = title or next((text_of(inner) for t, a, inner in nodes if t == "p"), "")
+        label = label or "Explore More"
+        links = [(h, re.sub(r"^\s*<(p|span|div|strong|b)[^>]*>(.*?)</\1>\s*(?=<)", r"<h3>\2</h3>", x) if len(re.findall(r"<(?:p|span|div)\b", x)) > 1 and "<h3" not in x else x) for h, x in links]
+        if any("<h3" in inner for _, inner in links):  # links that carry a heading and a description are cards, not chips
+            cards = "".join(f'<a class="card" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">'
+                            + re.sub(r"(Learn more)\s*(?:→|&rarr;)?\s*$", r'<span class="go">\1 &rarr;</span>', fix(inner).strip()) + "</a>" for h, inner in links)
+            return f'<section class="section tight"><div class="wrap"><h2 class="h3">{e(label)}</h2><div class="cardgrid">{cards}</div></div></section>'
         chips = "".join(f'<a class="chip" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for h, inner in links)
         return f'<section class="section tight"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">{e(label)}</div><div class="chips">{chips}</div></div></section>'
     rest = [n for n in nodes if not (n[0] == "h2" and n[2] == (h2s[0] if h2s else None))]
+    if not h2s and len(rest) > 1 and rest[0][0] == "p" and rest[1][0] == "h3" and links:  # small promo: label, heading, text, buttons
+        ps = "".join(el("p", x) for t, a, x in rest[2:] if t == "p")
+        btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(x)}</a>' for k, (h, x) in enumerate(links))
+        return f'<section class="section tight"><div class="wrap"><div class="prose"><div class="eyebrow">{fix(rest[0][2])}</div><h2 class="h3">{fix(rest[1][2])}</h2>{ps}<div class="actions">{btns}</div></div></div></section>'
+    rest, profile = profile_table(tidy(rest, title))
     out, cards = render_items(rest)
-    grid = f'<div class="cardgrid">{"".join(f"<div class={chr(34)}card{chr(34)}>{chr(10).join(c)}</div>" for c in cards)}</div>' if cards else ""
+    # a table is too wide for a card, and closing text belongs under the grid, not inside the last card
+    below = []
+    for c in [c for c in cards if any("<table" in x for x in c)]:
+        cards.remove(c); below += c
+    if len(cards) >= 2 and not below:
+        most = max(sum(x.startswith("<p") for x in c) for c in cards[:-1])
+        while sum(x.startswith("<p") for x in cards[-1]) > max(most, 1) and cards[-1][-1].startswith("<p"): below.insert(0, cards[-1].pop())
+    long = len(cards) == 4 and sum(len(text_of("".join(c))) for c in cards) > 2400  # four long columns read better two by two
+    grid = f'<div class="cardgrid{" two-up" if long else ""}">{"".join(f"<div class={chr(34)}card{chr(34)}>{chr(10).join(c)}</div>" for c in cards)}</div>' if cards else ""
     head = f'<h2 class="h3">{fix(h2s[0])}</h2>' if h2s else ""
-    return f'<section class="section tight"><div class="wrap"><div class="prose">{head}{"".join(out)}</div>{grid}</div></section>'
+    return f'<section class="section tight"><div class="wrap"><div class="prose">{head}{"".join(out)}</div>{profile}{grid}{f"""<div class="prose after">{"".join(below)}</div>""" if below else ""}</div></section>'
 
 
 def crumbs_for(url, title):
@@ -662,20 +752,22 @@ def valuation_results_page():
 def content_page(p, all_stats, faq):
     url = p["url"]
     p["faq_click"] = faq.get(url, [])
-    secs = re.findall(r"<section>(.*?)</section>", p["html"], flags=re.S)
+    secs = split_sections(p["html"])
+    # the closing call to action goes last, after the "Explore More" links
+    if len(secs) > 2 and "Explore More" in secs[-1][:60] and re.match(r"\s*<h2>Ready to explore a sale", secs[-2], re.I): secs[-1], secs[-2] = secs[-2], secs[-1]
     hero_nodes = top(secs[0]) if secs else []
-    h1 = next((text_of(inner) for t, a, inner in hero_nodes if t == "h1"), p["title"].split("|")[0].strip())
+    h1 = next((text_of(inner) for t, a, inner in hero_nodes if t == "h1"), p["title"].split("|")[0].strip()).rstrip(".")
     before, after, seen = [], [], False
     for t, a, inner in hero_nodes:
         if t == "h1": seen = True; continue
         (after if seen else before).append((t, a, inner))
-    eyebrow = " &middot; ".join(fix(inner) for t, a, inner in before if t == "p" and text_of(inner))
+    eyebrow = " &middot; ".join(fix(inner) for t, a, inner in before if t == "p" and text_of(inner) not in ("", "/"))
     leads = [inner for t, a, inner in after if t == "p" and "data-loose" not in a]
     badges = [inner for t, a, inner in after if t == "p" and "data-loose" in a]
     links = [(a.get("href", ""), inner) for t, a, inner in after if t == "a" and not text_of(inner).startswith("←")]
     btns = "".join(f'<a class="btn{" btn-ghost" if k else ""}" href="{fix(chr(104)+"ref=" + chr(34) + h + chr(34))[6:-1]}">{fix(inner)}</a>' for k, (h, inner) in enumerate(links[:3]))
     imgs = "".join(img(a) for t, a, inner in after if t == "img")
-    crumbs = crumbs_for(url, h1)
+    crumbs = crumbs_for(url, re.sub(r" M&A Advisory$", "", h1))
     if url == "/exit-readiness":
         btns = '<a class="btn" href="#program">Get Started</a>' + btns.replace('class="btn"', 'class="btn btn-ghost"', 1)
     if url == "/sell-side-advisory":
@@ -724,8 +816,19 @@ def post_parts(post):
                 iso=datetime.datetime.strptime(date, "%b %d, %Y").date().isoformat())
 
 
+def is_banner(src):
+    """True for a very wide header image (a title banner), which must be shown whole or its words get cut off."""
+    f = HERE / src.lstrip("/")
+    if not f.is_file() or f.suffix != ".webp": return False
+    b = f.read_bytes()[:32]; n = lambda x: int.from_bytes(x, "little")
+    w, h = {b"VP8X": lambda: (n(b[24:27]) + 1, n(b[27:30]) + 1), b"VP8 ": lambda: (n(b[26:28]) & 16383, n(b[28:30]) & 16383),
+            b"VP8L": lambda: ((n(b[21:25]) & 16383) + 1, ((n(b[21:25]) >> 14) & 16383) + 1)}.get(b[12:16], lambda: (1, 1))()
+    return w / h > 1.82
+
+
 def post_card(pp):
-    tile = (f'<span class="tile-img"><img src="{fix(chr(115)+"rc=" + chr(34) + pp["img"]["src"] + chr(34))[5:-16]}" alt="" loading="lazy"></span>' if pp["img"]
+    src = fix(chr(115)+"rc=" + chr(34) + pp["img"]["src"] + chr(34))[5:-16] if pp["img"] else ""
+    tile = (f'<span class="tile-img{" banner" if is_banner(src) else ""}"><img src="{src}" alt="" loading="lazy"></span>' if pp["img"]
             else f'<span class="tile-img plain"><span>{e(pp["cat"])}</span></span>')
     return (f'<a class="pcard" href="{pp["url"]}" data-cat="{e(pp["cat"])}">{tile}<span class="meta"><b>{e(pp["cat"])}</b><span>{e(pp["date"])}</span></span>'
             f'<span class="ptitle">{e(pp["title"])}</span><span class="psum">{e(pp["summary"])}</span></a>')
