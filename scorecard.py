@@ -84,6 +84,32 @@ def start_form(name, button, next_url="/exit-readiness/#program"):
 </form>"""
 
 
+BYLINE = """<div class="byline"><img src="/assets/img/chris-mahder.jpg" alt="Chris Mahder" width="72" height="72"><div><b>You work directly with Chris Mahder</b><span>40+ M&amp;A transactions closed, $10Bn+ in deal value</span></div></div>"""
+
+
+def _deal(logo, name, line):
+    return f'<div class="pf-deal"><img src="/assets/img/deals/{logo}.webp" alt="{e(name)}" loading="lazy"><b>{e(name)}</b><span>{line}</span></div>'
+
+
+def trust_section():
+    """Who Chris is, the repeat-client story and a few closed deals. Used on /exit-readiness/ and /lp/exit-readiness/. Facts match /start/."""
+    deals = "".join(_deal(*d) for d in (
+        ("cornerstone", "Cornerstone Building Brands", "Buy-side, 2022. $5.8Bn"),
+        ("diversitech", "DiversiTech", "Sell-side, 2021. $2.2Bn"),
+        ("barrette", "Barrette Outdoor Living", "Sell-side, 2022. $1.9Bn"),
+        ("maxwell-septic", "Maxwell Septic", "Buy-side, 2024")))
+    return f"""<section class="section tight proof" id="who"><div class="wrap">
+<div class="pf-top"><img class="pf-photo" src="/assets/img/chris-mahder.jpg" alt="Chris Mahder, Managing Partner at DRFT Advisory" loading="lazy">
+<div class="pf-bio"><div class="eyebrow">Who You'll Work With</div><h2 class="h3">He Has Been The Buyer</h2>
+<p>Before founding DRFT, Chris Mahder was VP of M&amp;A at FusionSite, where he bought businesses from owners like you. Before that, he was an investment banker. He knows what buyers look for because he was the one looking.</p>
+<div class="pf-nums"><div><b>40+</b>M&amp;A transactions closed</div><div><b>$10Bn+</b>in deal value</div></div></div>
+<div class="pf-story"><div class="eyebrow">Repeat Client</div><h3 class="h3">He Bought Their Company. Then They Hired Him.</h3>
+<p>In 2024, Chris led the purchase of Maxwell Septic for FusionSite. When its owners decided to sell their diesel repair shop, Sumner County Truck &amp; Trailer Repair, they hired Chris to sell it. Gritworks Diesel Repair acquired it in 2026.</p></div></div>
+<div class="pf-deals">{deals}</div>
+<p class="note">A selection of closed deals. Includes transactions completed at prior firms.</p>
+</div></section>"""
+
+
 def program_section():
     """The program, its form and the scorecard, all on /exit-readiness/. The old scorecard page and the deals-site program page redirect here."""
     return f"""<section class="section tight" id="program"><div class="wrap two" id="sc-start" style="align-items:flex-start"><div><h2 class="h3">Two Ways To Get Exit Ready</h2>
