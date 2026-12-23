@@ -84,22 +84,24 @@ def start_form(name, button, next_url="/exit-readiness/#program"):
 </form>"""
 
 
-BYLINE = """<div class="byline"><img src="/assets/img/chris-mahder.jpg" alt="Chris Mahder" width="72" height="72"><div><b>You work directly with Chris Mahder</b><span>40+ M&amp;A transactions closed, $10Bn+ in deal value</span></div></div>"""
+BYLINE = """<div class="byline"><img src="/assets/img/chris-mahder-headshot.jpg" alt="Chris Mahder" width="72" height="72"><div><b>You work directly with Chris Mahder</b><span>40+ M&amp;A transactions closed, $10Bn+ in deal value</span></div></div>"""
 
 
 def _deal(logo, name, line):
     return f'<div class="pf-deal"><img src="/assets/img/deals/{logo}.webp" alt="{e(name)}" loading="lazy"><b>{e(name)}</b><span>{line}</span></div>'
 
 
-def trust_section():
-    """Who Chris is, the repeat-client story and a few closed deals. Used on /exit-readiness/ and /lp/exit-readiness/. Facts match /start/."""
+def trust_section(photo=True):
+    """Who Chris is, the repeat-client story and a few closed deals. Used on /exit-readiness/ and /lp/exit-readiness/. Facts match /start/.
+    photo=False on the ad page, where the byline at the top already shows him."""
+    pic = '<img class="pf-photo" src="/assets/img/chris-mahder-headshot.jpg" alt="Chris Mahder, Managing Partner at DRFT Advisory" loading="lazy">' if photo else ""
     deals = "".join(_deal(*d) for d in (
         ("cornerstone", "Cornerstone Building Brands", "Buy-side, 2022. $5.8Bn"),
         ("diversitech", "DiversiTech", "Sell-side, 2021. $2.2Bn"),
         ("barrette", "Barrette Outdoor Living", "Sell-side, 2022. $1.9Bn"),
         ("maxwell-septic", "Maxwell Septic", "Buy-side, 2024")))
     return f"""<section class="section tight proof" id="who"><div class="wrap">
-<div class="pf-top"><img class="pf-photo" src="/assets/img/chris-mahder.jpg" alt="Chris Mahder, Managing Partner at DRFT Advisory" loading="lazy">
+<div class="pf-top">{pic}
 <div class="pf-bio"><div class="eyebrow">Who You'll Work With</div><h2 class="h3">He Has Been The Buyer</h2>
 <p>Before founding DRFT, Chris Mahder was VP of M&amp;A at FusionSite, where he bought businesses from owners like you. Before that, he was an investment banker. He knows what buyers look for because he was the one looking.</p>
 <div class="pf-nums"><div><b>40+</b>M&amp;A transactions closed</div><div><b>$10Bn+</b>in deal value</div></div></div>

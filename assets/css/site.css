@@ -518,7 +518,7 @@ table.stack td:first-child[data-label]::after{content:""}
 
 /* proof block: who Chris is, repeat client, closed deals (scorecard.trust_section) */
 .byline{display:flex;align-items:center;gap:16px;margin:4px 0 16px}
-.byline img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.byline img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:3px solid var(--cream)}
 .byline b{display:block;color:var(--navy);font-size:18px}.byline span{font-size:16px;color:var(--soft)}
 .proof .pf-top{display:flex;flex-wrap:wrap;gap:32px 40px;align-items:flex-start}
 .pf-photo{width:170px;height:170px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:4px solid var(--cream)}
@@ -534,3 +534,5 @@ table.stack td:first-child[data-label]::after{content:""}
 @media (max-width:820px){.pf-deals{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-photo{width:120px;height:120px}.pf-deal{padding:16px 12px}}
 /* Exit Readiness ad page: keep the form beside the offer on desktop */
 @media (min-width:980px){.page-hero>.wrap.two:has(.byline){flex-direction:row;flex-wrap:nowrap;gap:48px}.page-hero>.wrap.two:has(.byline)>div{flex:1 1 0}}
+/* headshot in page copy: never full width */
+figure img[src*="chris-mahder-headshot"]{width:100%;max-width:300px;height:auto}

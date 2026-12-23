@@ -434,7 +434,7 @@ import json, re
 from html.parser import HTMLParser
 
 OLD_IMG = "https://drftadvisory.com"
-LOCAL_IMG = {"/airo-assets/images/team/chris-mahder-founder": "/assets/img/chris-mahder.jpg", "/airo-assets/images/pages/home/hero": "/assets/img/yard.jpg"}
+LOCAL_IMG = {"/airo-assets/images/team/chris-mahder-founder": "/assets/img/chris-mahder-headshot.jpg", "/airo-assets/images/pages/home/hero": "/assets/img/yard.jpg"}
 VOID = {"img", "br"}
 
 
@@ -1052,7 +1052,7 @@ def build_extra(all_stats_list, all_deals, tracker_posts):
     write("/deal-notes", deal_notes_page(posts)); write("/referral-partners", referral_page()); write("/privacy", privacy_page()); write("/business-valuation/results", valuation_results_page())
     write("/lp/sell", landing_page("/lp/sell/", "lp-sell", "/sell-side-advisory", D))
     import scorecard
-    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=scorecard.BYLINE + PROGRAM, proof=scorecard.trust_section(),
+    write("/lp/exit-readiness", landing_page("/lp/exit-readiness/", "lp-exit-readiness", "/exit-readiness", D, extra=scorecard.BYLINE + PROGRAM, proof=scorecard.trust_section(photo=False),
           form=scorecard.start_form("lp-exit-readiness", "Send") + '<script src="/assets/js/start-form.js" defer></script>'))
     (HERE / "404.html").write_text(not_found())
     with open(HERE / "_redirects", "a") as f: f.write("/exit-readiness-scorecard /exit-readiness/ 302!\n/about /start/ 302!\n/chris-mahder /start/ 302!\n/how-we-work /start/ 301\n/next-steps /start/ 301\n/nextsteps /start/ 301\n/deals https://deals.drftadvisory.com/ 301\n/deal-tracker https://deals.drftadvisory.com/ 301\n/deal-tracker/* https://deals.drftadvisory.com/ 301\n/resources https://resources.drftadvisory.com/ 301\n/resources/* https://resources.drftadvisory.com/ 301\n/data/Deal%20Notes%20-%20Late%20November%202026_2.pdf /downloads/DRFT-Deal-Notes-Late-November-2026.pdf 301\n")
@@ -1352,7 +1352,7 @@ def main():
             t = t.replace(card, 'can protect your price.</p><p><a class="link" href="#concentration">&#9654; Watch: Your biggest customer could cost you</a></p></div>', 1)
         f.write_text(t.replace("</body>", '<script src="/assets/js/video.js" defer></script>\n</body>', 1))
     about = HERE / "about" / "index.html"; t = about.read_text()
-    fig = '<figure><img src="/assets/img/chris-mahder.jpg" loading="lazy" alt="Chris Mahder, Managing Partner at DRFT Advisory"></figure>'
+    fig = '<figure><img src="/assets/img/chris-mahder-headshot.jpg" loading="lazy" alt="Chris Mahder, Managing Partner at DRFT Advisory"></figure>'
     if fig in t:
         vid = videos.player(*videos.INTRO, short=True)
         t = t.replace(fig, f'<div class="vabout">{fig}<div>{vid}<div class="vabout-cap">&#9654; Meet Chris Mahder</div></div></div>', 1)
