@@ -23,7 +23,7 @@
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
       <a href="/blog/">Insights</a>
       <a href="https://resources.drftadvisory.com/">Resources</a>
-      <a class="btn" href="/start/">Learn More</a>
+      <div class="nav-pair" data-pair="nav"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
     </nav>
   </div>
 </header>
@@ -77,7 +77,7 @@ if(fleet&&fleet.ratio)h+='<li>Your sales are about '+fleet.ratio.toFixed(2)+'x y
 if(r.stayOn)h+='<li>If you stay on through a transition, the range could be '+mm(r.stayOn.range.low)+' to '+mm(r.stayOn.range.high)+'. '+esc(r.stayOn.note)+'</li>';
 r.flags.forEach(function(x){h+='<li>'+esc(x)+'</li>'});
 h+='</ul>'}
-if(fleet&&fleet.value>0&&r.range&&fleet.value>r.range.high){h+='<div class="vr-flag"><p class="vr-flag-h">Your fleet might be worth more than the business on paper</p><p>You estimated your fleet would cost '+mm(fleet.value)+' to replace. That is above the top of your range, which is based on your earnings.</p><p>Expect valuation conversations with buyers to use both numbers: what your earnings support, and what your fleet is worth.</p><p><a class="btn" href="/start/">Learn More</a></p></div>'}
+if(fleet&&fleet.value>0&&r.range&&fleet.value>r.range.high){h+='<div class="vr-flag"><p class="vr-flag-h">Your fleet might be worth more than the business on paper</p><p>You estimated your fleet would cost '+mm(fleet.value)+' to replace. That is above the top of your range, which is based on your earnings.</p><p>Expect valuation conversations with buyers to use both numbers: what your earnings support, and what your fleet is worth.</p><p><a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></p></div>'}
 h+='<div class="vr-vid" id="valuation-video" style="margin-top:28px"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/fApFim205rw" title="Cash Is King" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><h3 style="margin-top:12px">Cash Is King</h3><p>Cash at close, seller notes, earnouts, escrow and rollover equity, ranked. The headline number is not what you take home.</p></div>';
 h+='<h2 style="margin-top:36px">Size and industry are only the start</h2><p class="sub">Your range comes from the big numbers. Buyers look at a lot more than that, and much of it does not show up in a short survey. Two businesses with the same sales and the same profit can sell for very different prices.</p><div class="grid2"><div><h3 style="color:var(--teal);margin:0 0 8px">What can push your value up</h3><ul class="vr-list"><li>Recurring or contract revenue that renews without a new sale</li><li>A management team that runs the business without you</li><li>Steady growth for three years or more</li><li>Margins above the norm for your industry</li><li>No single customer above 10% of sales</li><li>Clean monthly financials a buyer can trust</li><li>More than one location, or dense routes in your market</li><li>A trained, stable workforce with low turnover</li><li>Licenses, certifications or approvals that are hard to get</li></ul></div><div><h3 style="color:#b42318;margin:0 0 8px">What can push your value down</h3><ul class="vr-list"><li>You are the main salesperson or hold the key customer relationships</li><li>One customer or one supplier makes up a large share of the business</li><li>Sales that swing with one-time projects</li><li>Declining sales or shrinking margins</li><li>Messy books, or personal expenses mixed in with the business</li><li>Equipment or fleet that needs replacing soon</li><li>High turnover, or key employees who could walk out the door</li><li>Open legal, safety or environmental issues</li><li>Customer contracts that cannot transfer to a buyer</li></ul></div></div><div class="vr-vid" id="factors-video" style="margin-top:28px"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/NtPg2u1TkC4" title="Factors That Boost Your Valuation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><h3 style="margin-top:12px">Factors That Boost Your Valuation</h3><p>Twelve things buyers pay more for, plotted by how much each adds to value and how long it takes to build.</p></div><h2 style="margin-top:36px">Not sure your Adj. EBITDA is right?</h2><p class="sub">We just talked a lot about Adj. EBITDA. It is the main number buyers use to value lower middle market businesses and larger. If you are looking at your own financials and are not sure you are calculating it correctly, we have free tools to help. Start with the first three videos in our 8-part series, Getting Your P&amp;L Ready.</p><div class="vr-vids"><div class="vr-vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/J5BtTLE_W2E" title="Presentation Matters" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="part">Part 1 of 8</p><h3>Presentation Matters</h3><p>Same numbers, presented two ways. Why a clean P&amp;L and revenue chart shape a buyer&#x27;s first impression.</p></div><div class="vr-vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/PDeTEc0o1l8" title="How A Buyer Reads Your P&amp;L" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="part">Part 2 of 8</p><h3>How A Buyer Reads Your P&amp;L</h3><p>The questions a buyer asks, line by line, before they ever talk about price.</p></div><div class="vr-vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/4rjru8O52b0" title="From Net Income To Adj. EBITDA" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="part">Part 3 of 8</p><h3>From Net Income To Adj. EBITDA</h3><p>The most important number in a sale, and how to find the earnings your P&amp;L does not show.</p></div></div><p style="margin-top:18px"><a class="btn ghost" href="https://resources.drftadvisory.com">See all 8 parts and the free templates</a></p>';
 }else{
@@ -85,7 +85,7 @@ h+='<p class="eyebrow">Your valuation</p><h1>This one needs a conversation</h1><
 if(r.flags&&r.flags.length){h+='<ul class="vr-list">';r.flags.forEach(function(x){h+='<li>'+esc(x)+'</li>'});h+='</ul>'}
 h+='<div class="vr-vid" id="valuation-video"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/fApFim205rw" title="Cash Is King" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><h3 style="margin-top:12px">Cash Is King</h3><p>Cash at close, seller notes, earnouts, escrow and rollover equity, ranked. The headline number is not what you take home.</p></div>';
 }
-h+='<div class="vr-cta" style="margin-top:36px"><div><h2>Talk it through with Chris</h2><p>Whatever you think of the number, the next step is the same: a 20-minute call to walk through what drives it and what a buyer would look at first.</p></div><div><a class="btn" style="font-size:17px;padding:14px 22px" href="/start/">Learn More</a></div></div>';
+h+='<div class="vr-cta" style="margin-top:36px"><div><h2>An Optional 15-Minute Conversation</h2><p>Want to talk through your results? Schedule a quick call with Chris to discuss your valuation and what could move the number. It is optional.</p></div><div><a class="btn" style="font-size:17px;padding:14px 22px" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div></div>';
 h+='<p class="vr-disc">'+esc(V.disclaimer)+'</p>';
 el.innerHTML=h}
 (function(){var KEY='drft_valuation',V=window.DRFTValuation,vr=document.getElementById('vr'),f=document.getElementById('vf2'),d=null;try{d=JSON.parse(sessionStorage.getItem(KEY))}catch(x){}
@@ -118,6 +118,20 @@ d.input=input;d.fleet=fleet;try{sessionStorage.setItem(KEY,JSON.stringify(d))}ca
 var body=new URLSearchParams(new FormData(f)).toString(),b=f.querySelector('button');b.disabled=true;b.textContent='Working...';
 function go(){show();vr.scrollIntoView()}
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(go,go)})})();</script></div>
+<!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
+<button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
+<form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="ask-chris"><input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page" value="/business-valuation/results/"><input type="hidden" name="placement"><input type="hidden" name="subject" value="New question from drftadvisory.com">
+<div class="ask-top"><b class="ask-h" id="ask-h" tabindex="-1">Ask Chris a Question</b><span>Chris replies personally by email.</span></div>
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="A buyer approached me. How should I respond?"></textarea></div>
+<p class="ask-err" role="alert"></p>
+<button class="btn" type="submit">Send My Question</button>
+<p class="note">Confidential. No obligation. I'll respond personally by email.</p>
+</form></div><!--/ask-->
 <footer class="site-footer on-navy">
   <div class="wrap">
     <div class="cols">
@@ -136,6 +150,7 @@ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlenco
   </div>
 </footer>
 <script src="/assets/js/popup.js" defer></script>
+<script src="/assets/js/ask.js" defer></script>
 <script src="/assets/js/utm.js" defer></script>
 </body>
 </html>

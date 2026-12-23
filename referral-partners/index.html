@@ -23,7 +23,7 @@
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
       <a href="/blog/">Insights</a>
       <a href="https://resources.drftadvisory.com/">Resources</a>
-      <a class="btn" href="/start/">Learn More</a>
+      <div class="nav-pair" data-pair="nav"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
     </nav>
   </div>
 </header>
@@ -42,6 +42,20 @@
 <button class="btn" type="submit">Send</button>
 </form></div>
 </div></section>
+<!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
+<button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
+<form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="ask-chris"><input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page" value="/referral-partners/"><input type="hidden" name="placement"><input type="hidden" name="subject" value="New question from drftadvisory.com">
+<div class="ask-top"><b class="ask-h" id="ask-h" tabindex="-1">Ask Chris a Question</b><span>Chris replies personally by email.</span></div>
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="A buyer approached me. How should I respond?"></textarea></div>
+<p class="ask-err" role="alert"></p>
+<button class="btn" type="submit">Send My Question</button>
+<p class="note">Confidential. No obligation. I'll respond personally by email.</p>
+</form></div><!--/ask-->
 <footer class="site-footer on-navy">
   <div class="wrap">
     <div class="cols">
@@ -60,6 +74,7 @@
   </div>
 </footer>
 <script src="/assets/js/popup.js" defer></script>
+<script src="/assets/js/ask.js" defer></script>
 <script src="/assets/js/utm.js" defer></script>
 </body>
 </html>

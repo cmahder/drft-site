@@ -23,7 +23,7 @@
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
       <a href="/blog/">Insights</a>
       <a href="https://resources.drftadvisory.com/">Resources</a>
-      <a class="btn" href="/start/">Learn More</a>
+      <div class="nav-pair" data-pair="nav"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
     </nav>
   </div>
 </header>
@@ -34,7 +34,7 @@
     <h1>Selling A Building Products Manufacturing Business</h1>
     <p class="lead" style="max-width:720px">Private equity platforms and strategic buyers announced 34 US building products manufacturing acquisitions so far this year. No single buyer made more than 2.</p>
     
-    <div class="actions"><a class="btn" href="/start/">Thinking About Selling? See How It Works</a><a class="btn btn-ghost" href="#not-yet">Not Selling Yet? Start Here</a></div><p><a href="#buyer-list"><b>Get the buyers active in your state &rarr;</b></a> &nbsp;&middot;&nbsp; <a href="https://deals.drftadvisory.com/building-products-manufacturing/">Open the live Building Products Manufacturing tracker &rarr;</a></p>
+    <div class="actions" data-pair="hero"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div><p><a href="/start/"><b>See how a sale works &rarr;</b></a> &nbsp;&middot;&nbsp; <a href="#not-yet"><b>Not selling yet? Start here &rarr;</b></a></p><p><a href="#buyer-list"><b>Get the buyers active in your state &rarr;</b></a> &nbsp;&middot;&nbsp; <a href="https://deals.drftadvisory.com/building-products-manufacturing/">Open the live Building Products Manufacturing tracker &rarr;</a></p>
     <div class="segs"><b>Segments we cover</b><div class="chips"><a class="chip" href="/building-products/manufacturing/structure-framing/">Structure &amp; Framing</a><a class="chip" href="/building-products/manufacturing/concrete-masonry/">Concrete &amp; Masonry</a><a class="chip" href="/building-products/manufacturing/openings-security/">Openings &amp; Security</a><a class="chip" href="/building-products/manufacturing/building-envelope/">Building Envelope</a><a class="chip" href="/building-products/manufacturing/finishes/">Interior &amp; Outdoor Finishes</a><a class="chip" href="/building-products/manufacturing/lumber/">Lumber</a><a class="chip" href="/building-products/manufacturing/trusses-components/">Trusses &amp; Wall Panels</a><a class="chip" href="/building-products/manufacturing/drywall-framing/">Drywall &amp; Framing</a><a class="chip" href="/building-products/manufacturing/ready-mix-precast/">Ready-Mix &amp; Precast Concrete</a><a class="chip" href="/building-products/manufacturing/cement/">Cement, Mortar &amp; Stucco</a><a class="chip" href="/building-products/manufacturing/aggregates/">Aggregates</a><a class="chip" href="/building-products/manufacturing/doors/">Doors</a><a class="chip" href="/building-products/manufacturing/windows/">Windows</a><a class="chip" href="/building-products/manufacturing/building-hardware/">Building Hardware</a><a class="chip" href="/building-products/manufacturing/access-control/">Access Control</a><a class="chip" href="/building-products/manufacturing/insulation/">Insulation</a><a class="chip" href="/building-products/manufacturing/weatherproofing/">Weatherproofing</a><a class="chip" href="/building-products/manufacturing/cabinets/">Cabinets</a><a class="chip" href="/building-products/manufacturing/decking/">Decking &amp; Railing</a><a class="chip" href="/building-products/manufacturing/hardscape/">Hardscape</a></div></div>
   </div>
 </section>
@@ -93,6 +93,20 @@
 </form>
   <a href="/start/"><b>Thinking about a sale? See how DRFT runs one &rarr;</b></a>
 </div></section>
+<!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
+<button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
+<form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="ask-chris"><input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page" value="/building-products-manufacturing/"><input type="hidden" name="placement"><input type="hidden" name="subject" value="New question from drftadvisory.com">
+<div class="ask-top"><b class="ask-h" id="ask-h" tabindex="-1">Ask Chris a Question</b><span>Chris replies personally by email.</span></div>
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="A buyer approached me. How should I respond?"></textarea></div>
+<p class="ask-err" role="alert"></p>
+<button class="btn" type="submit">Send My Question</button>
+<p class="note">Confidential. No obligation. I'll respond personally by email.</p>
+</form></div><!--/ask-->
 <footer class="site-footer on-navy">
   <div class="wrap">
     <div class="cols">
@@ -111,6 +125,7 @@
   </div>
 </footer>
 <script src="/assets/js/popup.js" defer></script>
+<script src="/assets/js/ask.js" defer></script>
 <script src="/assets/js/utm.js" defer></script>
 </body>
 </html>

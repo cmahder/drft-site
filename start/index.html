@@ -18,6 +18,7 @@
 .st-copy h1{font-size:clamp(40px,5.6vw,68px);line-height:1;font-weight:700;letter-spacing:-2px;color:var(--navy)}
 .st-copy h1 em{font-style:normal;color:var(--gold-deep)}
 .st-copy .lead{max-width:560px}
+.st-val{font-size:15px}.st-val a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .st-facts{display:flex;flex-wrap:wrap;gap:16px 36px;padding-top:18px;border-top:1px solid var(--line);margin-top:6px}
 .st-facts div{font-size:14px;color:var(--soft)}
 .st-facts b{display:block;font-size:30px;line-height:1.1;color:var(--navy);letter-spacing:-.5px}
@@ -86,14 +87,10 @@
 .st-steps h3{font-size:20px;color:var(--navy);margin-bottom:6px}
 .st-steps p{font-size:16px;color:var(--soft)}
 
-/* follow-along booking button */
-.st-float{position:fixed;right:24px;bottom:24px;z-index:50;box-shadow:0 10px 30px rgba(15,36,64,.3);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
-.st-float.on{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .st-hero{padding:32px 0 40px}
   .ts-sec{padding-top:24px}
-  .st-float{left:16px;right:16px;bottom:16px}
   .ts{flex-basis:240px}
   .ts-tag{padding:8px 10px;letter-spacing:1px}
   .st-video{flex-basis:240px;max-width:240px}
@@ -114,7 +111,7 @@
       <a href="https://deals.drftadvisory.com/">Deal Tracker</a>
       <a href="/blog/">Insights</a>
       <a href="https://resources.drftadvisory.com/">Resources</a>
-      <a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A Call</a>
+      <div class="nav-pair" data-pair="nav"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
     </nav>
   </div>
 </header>
@@ -125,10 +122,22 @@
       <div class="eyebrow">Start Here</div>
       <h1>DRFT Advisory, <em>In Two Minutes.</em></h1>
       <p class="lead">We help owners of industrial and service businesses sell to the right buyer, at the right price. Watch the short intro from Chris, then look around. Everything on this page is free to use, whether you are selling next year or just curious.</p>
-      <div class="actions">
-        <a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A 15-Minute Call</a>
-        <a class="btn btn-ghost" href="/business-valuation/">Get A Confidential Valuation</a>
-      </div>
+      <div class="actions" data-pair="hero"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
+      <!--ask--><div class="ask" id="ask" role="region" aria-labelledby="ask-h" hidden>
+<button type="button" class="ask-x" aria-label="Close the question form">&times;</button>
+<form class="form stack" name="ask-chris" method="POST" data-netlify="true" netlify-honeypot="company_url" action="/thanks/">
+<input type="hidden" name="form-name" value="ask-chris"><input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page" value="/start/"><input type="hidden" name="placement"><input type="hidden" name="subject" value="New question from drftadvisory.com">
+<div class="ask-top"><b class="ask-h" id="ask-h" tabindex="-1">Ask Chris a Question</b><span>Chris replies personally by email.</span></div>
+<p class="hp"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="ask-name">First name</label><input id="ask-name" name="first_name" required autocomplete="given-name"></div>
+<div class="field"><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" required autocomplete="email"></div>
+<div class="field wide"><label for="ask-ind">Industry</label><select id="ask-ind" name="industry" required><option value="">Choose one</option><option>Fire &amp; Life Safety</option><option>HVAC</option><option>Plumbing</option><option>Electrical Services</option><option>Equipment Rental</option><option>Diesel &amp; Fleet Repair</option><option>Building Products Distribution</option><option>Building Products Manufacturing</option><option>Specialty Distribution</option><option>Commercial Landscaping</option><option>Solid Waste</option><option>Pest Control</option><option>Pool Service</option><option>Garage Door Service</option><option>Commercial Cleaning</option><option>Foodservice Distribution</option><option>Other</option></select></div>
+<div class="field wide"><label for="ask-msg">What's on your mind?</label><textarea id="ask-msg" name="question" rows="4" required placeholder="A buyer approached me. How should I respond?"></textarea></div>
+<p class="ask-err" role="alert"></p>
+<button class="btn" type="submit">Send My Question</button>
+<p class="note">Confidential. No obligation. I'll respond personally by email.</p>
+</form></div><!--/ask-->
+      <p class="st-val"><a href="/business-valuation/">Get a Confidential Valuation &rarr;</a></p>
       <div class="st-facts">
         <div><b>40+</b>M&amp;A transactions closed</div>
         <div><b>$10Bn+</b>in deal value</div>
@@ -326,10 +335,10 @@
 
 <section class="cta on-navy">
   <div class="wrap">
-    <div style="flex:1 1 520px"><h2>Let&#x27;s Find 15 Minutes.</h2><p class="lead" style="margin-top:14px">Pick a time that works, or call Chris directly.</p></div>
+    <div style="flex:1 1 520px"><h2>Start The Conversation.</h2><p class="lead" style="margin-top:14px">Ask a question by email, or pick a time for a 15-minute call.</p></div>
     <div class="side">
-      <a class="btn" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A Call</a>
-      <a class="btn btn-ghost" href="tel:6155415243">(615) 541-5243</a>
+      <div class="side-pair" data-pair="page-end"><a class="btn" href="/start/#ask" data-ask>Ask Chris a Question</a><a class="btn btn-ghost" href="https://calendly.com/chris-drftadvisory/drft-intro" data-book>Schedule a Call</a></div>
+      <div style="font-size:17px">Or call or text Chris: <a href="tel:6155415243"><b>(615) 541-5243</b></a></div>
     </div>
   </div>
 </section>
@@ -352,8 +361,6 @@
   </div>
 </footer>
 
-<a class="btn st-float" id="st-float" href="https://calendly.com/chris-drftadvisory/drft-intro">Book A 15-Minute Call</a>
-
 <script>
 (function () {
   // Duplicate the tombstones once so the strip loops without a gap.
@@ -363,13 +370,10 @@
     [].forEach.call(k.querySelectorAll("img"), function (i) { i.alt = ""; });
     t.appendChild(k);
   });
-  // Show the booking button once the hero has scrolled away.
-  var f = document.getElementById("st-float"), hero = document.getElementById("top");
-  function chk() { f.classList.toggle("on", hero.getBoundingClientRect().bottom < 0); }
-  window.addEventListener("scroll", chk, { passive: true }); chk();
 })();
 </script>
 <script src="/assets/js/video.js" defer></script>
+<script src="/assets/js/ask.js" defer></script>
 <script src="/assets/js/utm.js" defer></script>
 </body>
 </html>
