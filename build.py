@@ -6,7 +6,7 @@ Reads the tracker CSVs and write-ups in the drft-deal-pages repo (through its bu
 and writes industries/index.html, industries/<slug>/index.html and thanks/index.html here.
 The home page (index.html) is hand-written and is not touched.
 """
-import datetime, html, importlib.util, pathlib, sys
+import datetime, html, importlib.util, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC = pathlib.Path(sys.argv[1]).resolve()
@@ -51,6 +51,52 @@ RETIRED = {"/home-services": "/industries/", "/commercial-services": "/industrie
            "/commercial-services/fleet-diesel-repair": "/diesel-fleet-repair/", "/commercial-services/equipment-rental": "/equipment-rental/",
            "/specialty-distribution/foodservice": "/foodservice-distribution/", "/specialty-distribution": "/specialty-distribution/",
            "/building-products/distribution": "/building-products-distribution/", "/building-products/manufacturing": "/building-products-manufacturing/"}
+# Every article lives once, on deals.drftadvisory.com. The old /blog/<slug>/ pages are not built; _redirects sends them there (301).
+MOVED_POSTS = {
+    "/blog/accel-kkr-point-of-rental-investment": "/equipment-rental/accel-kkr-invests-in-point-of-rental/",
+    "/blog/alliant-power-family-machine-denver": "/diesel-fleet-repair/alliant-power-buys-family-machine/",
+    "/blog/anticimex-killers-portland-deal-review": "/pest-control/anticimex-fills-west-coast-gap-in-portland/",
+    "/blog/ara-equipment-rental-forecast-2026": "/equipment-rental/rental-forecast-rises-but-not-everywhere/",
+    "/blog/atlantis-pye-barker-fire-security-deal-review": "/fire-life-safety/two-fire-and-security-deals-two-ways-to-sell/",
+    "/blog/axn-growth-partners-northwest-arizona-deal-review": "/pest-control/axn-closes-two-northwest-arizona-deals/",
+    "/blog/bldr-investor-day-2026": "/building-products-distribution/bldr-investor-day-same-sales-target-five-years-later/",
+    "/blog/brightstar-mhg-trupar-deal-review": "/equipment-rental/mhg-adds-trupar/",
+    "/blog/building-products-distribution-ma-landscape": "/building-products-distribution/bp-distribution-ma-landscape/",
+    "/blog/carlisle-vision-2030-permatherm-deal-review": "/building-products-manufacturing/carlisle-vision-2030-permatherm/",
+    "/blog/class-8-truck-orders-fell-october-2026": "/diesel-fleet-repair/truck-orders-fell-36-percent-october/",
+    "/blog/core-main-harrington-deal-review": "/specialty-distribution/core-main-buys-harrington/",
+    "/blog/deal-notes-early-december-2026": "/deal-notes/deal-notes-early-december-2026/",
+    "/blog/deal-notes-late-november-2026": "/deal-notes/deal-notes-late-november-2026/",
+    "/blog/decks-docks-decking-superstore-deal-review": "/building-products-distribution/decks-docks-buys-decking-superstore/",
+    "/blog/equipment-rental-monthly-november-2026": "/equipment-rental/equipment-rental-monthly-november-2026/",
+    "/blog/event-rental-roll-ups-november-2026": "/equipment-rental/event-rental-roll-ups-november-2026/",
+    "/blog/fleet-value-vs-earnings-rental-yard-pricing": "/equipment-rental/fleet-value-vs-earnings/",
+    "/blog/guardian-alarm-multiguard-indiana": "/fire-life-safety/guardian-alarm-buys-multiguard/",
+    "/blog/home-depot-lowes-q3-2026": "/building-products-distribution/home-depot-lowes-q3-pro-spend-outpaces-homebuilders/",
+    "/blog/how-to-sell-a-middle-market-business": "/seller-guides/how-to-sell-a-middle-market-business/",
+    "/blog/ibp-old-dominion-group-deal-review": "/building-products-distribution/ibp-biggest-bet-old-dominion-group/",
+    "/blog/imperial-brady-mansfield-paper-deal-review": "/specialty-distribution/imperial-brady-to-buy-mansfield-paper/",
+    "/blog/linamar-genie-deal-review": "/equipment-rental/linamar-buys-genie/",
+    "/blog/opifex-synergy-advantage-permian-deal-review": "/equipment-rental/opifex-synergy-buys-advantage/",
+    "/blog/poolcorp-team-horner-deal-review": "/specialty-distribution/poolcorp-buys-team-horner/",
+    "/blog/qxo-beacon-deal-review-part-1": "/building-products-distribution/qxo-deal-review-part-1-beacon-only/",
+    "/blog/qxo-gms-deal-review-part-2": "/building-products-distribution/qxo-deal-review-part-2-the-gms-deal-that-got-away/",
+    "/blog/qxo-kodiak-topbuild-deal-review-part-3": "/building-products-distribution/qxo-deal-review-part-3-kodiak-and-topbuild/",
+    "/blog/qxo-legacy-beacon-turns-new-targets-part-4": "/building-products-distribution/qxo-deal-review-part-4-legacy-beacon-and-new-targets/",
+    "/blog/residential-construction-outlook-fall-2026": "/market-outlook/residential-construction-outlook-fall-2026/",
+    "/blog/rexel-gcg-deal-review": "/specialty-distribution/rexel-closes-gcg/",
+    "/blog/rollover-equity-what-partnering-with-a-platform-really-means": "/seller-guides/rollover-equity-what-partnering-with-a-platform-means/",
+    "/blog/sciens-firetron-houston-deal-review": "/fire-life-safety/sciens-buys-firetron/",
+    "/blog/solitude-bain-capital-deal-review": "/environmental-services/bain-capital-buys-solitude-lake-management/",
+    "/blog/storent-60mm-us-rental-expansion": "/equipment-rental/storent-raises-60mm-for-us-rental-yards/",
+    "/blog/sunbelt-830mm-specialty-bolt-ons": "/equipment-rental/sunbelt-830mm-specialty-bolt-ons/",
+    "/blog/white-cap-american-producers-supply-deal-review": "/building-products-distribution/white-cap-buys-american-producers-supply/",
+    "/blog/why-pest-control-companies-transact-at-premium-multiples": "/pest-control/why-pest-control-trades-at-premium-multiples/",
+    "/blog/your-techs-are-an-asset-diesel-shop-bench": "/diesel-fleet-repair/techs-are-an-asset/",
+    # older addresses of two of the same posts
+    "/blog/accel-kkr-point-of-rental": "/equipment-rental/accel-kkr-invests-in-point-of-rental/",
+    "/blog/opifex-synergy-advantage-equipment-rental": "/equipment-rental/opifex-synergy-buys-advantage/",
+}
 # Narrower segment pages linked from each industry page.
 SEGMENTS = {"bp-dist": "/building-products/", "bp-mfg": "/building-products/manufacturing/", "spec-dist": "/specialty-distribution/"}
 SEG_PAGES = {}
@@ -804,6 +850,12 @@ def content_page(p, all_stats, faq):
     return page(p["title"], p["desc"], body, url + "/", active=active, nopop=(url == "/exit-readiness"))
 
 
+def post_url(url):
+    """Address of a post: its page on the deals site when it has moved there."""
+    url = url.rstrip("/")
+    return TRACKER + MOVED_POSTS[url] if url in MOVED_POSTS else url + "/"
+
+
 def post_parts(post):
     cat, title, summary, date = post["meta"][0], post["meta"][1], post["meta"][2], post["meta"][3]
     read = next((m for m in post["meta"] if "min read" in m), "")
@@ -813,7 +865,7 @@ def post_parts(post):
     h = re.sub(r"^\s*<a href=\"/blog\">Back to Blog</a>", "", h)
     nodes = top(h)
     lead_img = next((a for t, a, _ in nodes[:2] if t == "img"), None)
-    return dict(cat=cat.title().replace("&Amp;", "&"), title=title, summary=summary, date=date, read=read, nodes=nodes, img=lead_img, url=post["url"] + "/",
+    return dict(cat=cat.title().replace("&Amp;", "&"), title=title, summary=summary, date=date, read=read, nodes=nodes, img=lead_img, url=post_url(post["url"]),
                 iso=datetime.datetime.strptime(date, "%b %d, %Y").date().isoformat())
 
 
@@ -918,11 +970,14 @@ def build_content(all_stats):
         if not p.get("html") or p["url"] in RETIRED: continue
         write(p["url"], content_page(p, all_stats, D["faq"])); n += 1
     posts = sorted([post_parts(x) for x in D["posts"]], key=lambda x: x["iso"], reverse=True)
+    for old in MOVED_POSTS: shutil.rmtree(HERE / old.strip("/"), ignore_errors=True)
     for k, pp in enumerate(posts):
+        if pp["url"].startswith(TRACKER): continue
         write(pp["url"], post_page(pp, [o for o in posts if o is not pp and o["cat"] == pp["cat"]] + [o for o in posts if o is not pp and o["cat"] != pp["cat"]]))
     write("/blog", blog_index(posts)); write("/contact", contact_page())
     red = "".join(f"/industries/{i[1]} {IND_URL(i[1])} 301\n" for i in dp.INDUSTRIES)
     red += "".join(f"{old} {new} 301\n" for old, new in RETIRED.items() if old.rstrip("/") + "/" != new)
+    red += "".join(f"{old} {TRACKER}{new} 301\n" for old, new in MOVED_POSTS.items())
     (HERE / "_redirects").write_text(red + "/youtube /blog/ 302\n")
     print(f"content pages {n}, posts {len(posts)}")
 
@@ -933,7 +988,7 @@ def local_post(p):
     global _BLOG
     if _BLOG is None:
         D = json.loads((HERE / "content" / "airo.json").read_text())
-        _BLOG = [(x["meta"][1], x["url"] + "/") for x in D["posts"]]
+        _BLOG = [(x["meta"][1], post_url(x["url"])) for x in D["posts"]]
     norm = lambda t: set(re.findall(r"[a-z0-9]+", t.lower())) - {"the", "a", "of", "and", "to", "for", "its", "in", "on"}
     a = norm(p["title"])
     best, score = None, 0
@@ -1216,6 +1271,7 @@ def fix_links(html):
     html = re.sub(r'href="/industries/([a-z-]+)/', lambda m: f'href="/{m.group(1)}/', html)
     for old, new in sorted(RETIRED.items(), key=lambda x: -len(x[0])):
         if old.rstrip("/") + "/" != new: html = html.replace(f'href="{old}/"', f'href="{new}"').replace(f'href="{old}/#', f'href="{new}#')
+    html = re.sub(r'href="(?:https://(?:www\.)?drftadvisory\.com)?(/blog/[a-z0-9-]+)/?(#[^"]*)?"', lambda m: f'href="{post_url(m.group(1))}{m.group(2) or ""}"' if m.group(1) in MOVED_POSTS else m.group(0), html)
     for a, b in ALWAYS_FIXES + (LINK_FIXES if ABOUT_HIDDEN else []):
         html = re.sub(a, b, html, flags=re.I)
     return html

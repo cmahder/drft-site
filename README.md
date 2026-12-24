@@ -9,6 +9,7 @@ The DRFT Advisory site, live at drftadvisory.com (www redirects to it). preview.
 - The buyer lookup figures are in `assets/js/lookup.js` (from the DRFT Deal Tracker, updated December 14, 2026).
 - Search: every page carries a canonical link to its drftadvisory.com address, and `build.py` writes `sitemap.xml`. Thank-you pages, the `/lp/` ad landing pages and the 404 page are marked noindex.
 - `content/airo.json` holds the copy captured from the current drftadvisory.com site (50 pages, 40 blog posts, FAQ answers). `build.py` turns it into the service, about, industry guide and blog pages at the same addresses as the old site.
+- Articles live once, on deals.drftadvisory.com. The old `/blog/<slug>/` posts 301 to their page there (`MOVED_POSTS` in `build.py`); `/blog/` stays as an index that links to them. Publish new articles only in `drft-deal-pages`.
 - All page and post images are stored in `assets/img/site/` (WebP, max 1600px wide), copied from the old Airo site. Nothing loads from drftadvisory.com/airo-assets any more.
 - `_redirects` (written by `build.py`) sends the old `/industries/<slug>/` addresses and the retired Home Services, Commercial Services and guide pages to the matching industry page. See `RETIRED` in `build.py`.
 - `outlook.py` holds the Industry Outlook section (third-party outlook, tailwinds, headwinds, sources) for each industry page. Update it when the sources publish new forecasts.
