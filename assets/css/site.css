@@ -78,6 +78,16 @@ h1,h2,h3,p{margin:0}
 .svc.primary .go{color:var(--cream)}
 a.svc:hover{color:inherit;transform:translateY(-2px);transition:transform .15s}
 
+/* owner testimonials (home) */
+.owners{padding:64px 0 88px}
+.owners .lead{margin-top:14px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 48px;margin-top:36px}
+.quote{margin:0;border-top:2px solid var(--gold);padding-top:24px;display:flex;flex-direction:column;gap:18px}
+.quote h3{font-size:24px;line-height:1.2;color:var(--navy)}
+.quote blockquote{margin:0;font-size:18px;line-height:1.6;color:var(--ink)}
+.quote figcaption{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--soft)}
+.quote figcaption b{font-size:16px;color:var(--navy)}
+
 /* process */
 .steps{margin-top:32px;border-bottom:1px solid var(--line)}
 .step{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;padding:22px 0;border-top:1px solid var(--line)}
