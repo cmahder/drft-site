@@ -267,7 +267,7 @@ CORE = {
   "faq": [("Who buys building products manufacturers?", "Larger strategic manufacturers adding product lines or regions, and private equity platforms building a group of related brands. Our live tracker shows who has been active this year."),
           ("Should I add new product lines before a sale?", "Be careful. Buyers usually value a business off one multiple. Adding a commodity line to a niche business can blur the story and lower the multiple on the whole company."),
           ("How do buyers treat a big-box customer?", "As both an asset and a risk. Long tenure and steady programs help; heavy concentration or recent program changes get discounted."),
-          ("Do I need audited financials?", "Not always, but clean monthly financials and a quality-of-earnings review before going to market protect your price.")],
+          ("Do I need audited financials?", "Not always, but clean monthly financials before going to market protect your price.")],
   "proof": "At Barclays, Chris covered building products and distribution companies in M&amp;A, debt and equity advisory."},
  "rental": {
   "drivers": [('End-Market Mix', 'Buyers look at which end markets your customers work in because it shapes utilization and rates. Infrastructure, industrial, utility, commercial and residential construction each move on their own cycle. Know your mix and how it has changed.'), ("Time Utilization", "How much of the fleet is on rent drives revenue per dollar of equipment. Buyers ask for it by category."),

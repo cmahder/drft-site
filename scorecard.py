@@ -54,7 +54,7 @@ STEPS = [
 # Points for "run without you" (row) by "stay on after a sale" (column), in the order the choices are listed above.
 RUN_STAY = [[10, 10, 10, 10], [10, 8, 5, 6], [7, 4, 0, 2]]
 
-BANDS = [(80, "Ready", "Your business should hold up well in front of buyers. Next steps: get a current valuation, think about timing, and consider a quality of earnings report before going to market."),
+BANDS = [(80, "Ready", "Your business should hold up well in front of buyers. Next steps: get a current valuation and think about timing before going to market."),
          (60, "Nearly ready", "You're close, but a few gaps could lower your price or slow a deal. Start with your weakest area. Most owners in this range are 6 to 18 months from being market-ready."),
          (40, "Work to do", "Buyers would likely discount for risk or ask for an earnout. Focus on clean financials and building a team that runs the business without you. Plan on 1 to 3 years of preparation for the best outcome."),
          (0, "Early stage", "Selling today would likely leave money on the table. Start with clean, accountant-prepared financials and a plan to reduce how much the business depends on you.")]
